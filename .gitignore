@@ -9,5 +9,8 @@ node_modules
 # agents
 /.claude
 
+# sync
+/content/changelogs
+
 # os
 .DS_Store
