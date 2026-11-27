@@ -107,6 +107,14 @@
     font-weight: 600;
     color: var(--ink-soft);
     text-decoration: none;
+    transition:
+      background-color var(--quick),
+      color var(--quick);
+  }
+
+  .tabs a:hover {
+    background: var(--hover);
+    color: var(--ink-strong);
   }
 
   .tabs a[aria-selected='true'] {

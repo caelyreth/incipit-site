@@ -256,6 +256,7 @@
 
   .table {
     overflow-x: auto;
+    overscroll-behavior-x: contain;
   }
 
   table {
@@ -281,6 +282,11 @@
 
   td a {
     text-decoration: none;
+  }
+
+  td a:hover {
+    text-decoration: underline;
+    color: var(--ink-strong);
   }
 
   .what,

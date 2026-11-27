@@ -63,8 +63,15 @@
     display: grid;
     grid-template-columns: 10rem minmax(0, 1fr);
     gap: 1.5rem;
-    padding: 1.1rem 0;
+    padding: 1.1rem 0.6rem;
+    margin-inline: -0.6rem;
+    border-radius: 6px;
     text-decoration: none;
+    transition: background-color var(--quick);
+  }
+
+  a:hover {
+    background: var(--hover);
   }
 
   time {

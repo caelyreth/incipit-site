@@ -34,6 +34,10 @@
 
   let theme = $state<ThemeChoice>('system')
   let open = $state(false)
+  let langOpen = $state(false)
+  let scrollY = $state(0)
+  let langMenu = $state<HTMLDetailsElement>()
+  const scrolled = $derived(scrollY > 0)
 
   $effect(() => {
     theme = readTheme()
@@ -42,6 +46,7 @@
   $effect(() => {
     void page.url.pathname
     open = false
+    langOpen = false
   })
 
   function cycleTheme() {
@@ -52,9 +57,28 @@
     theme = next
     applyTheme(next)
   }
+
+  function onKeyDown(event: KeyboardEvent) {
+    if (event.key === 'Escape') {
+      open = false
+      langOpen = false
+    }
+  }
+
+  function onPointerDown(event: PointerEvent) {
+    if (langOpen && langMenu && !langMenu.contains(event.target as Node)) {
+      langOpen = false
+    }
+  }
 </script>
 
-<header class="header sheet">
+<svelte:window
+  bind:scrollY
+  onkeydown={onKeyDown}
+  onpointerdown={onPointerDown}
+/>
+
+<header class="header sheet" class:scrolled>
   <div class="bar">
     <a class="home" href={localize('/', locale)} aria-label={t.chrome.home}>
       <Wordmark size="1.125rem" />
@@ -76,7 +100,7 @@
     </nav>
 
     <div class="tools">
-      <details class="languages">
+      <details class="languages" bind:this={langMenu} bind:open={langOpen}>
         <summary aria-label={t.chrome.language}>
           <svg viewBox="0 0 16 16" aria-hidden="true">
             <circle cx="8" cy="8" r="6.25" />
@@ -166,7 +190,12 @@
     width: min(100%, var(--column));
     margin-inline: auto;
     border-inline: 1px solid var(--hairline);
-    border-bottom: 1px solid var(--hairline);
+    border-bottom: 1px solid transparent;
+    transition: border-bottom-color var(--normal) var(--ease);
+  }
+
+  .header.scrolled {
+    border-bottom-color: var(--hairline);
   }
 
   .bar {
@@ -195,21 +224,21 @@
   }
 
   .pages a {
+    position: relative;
     display: block;
     padding: 0.35rem 0.65rem;
     border-radius: 6px;
     font-size: var(--text-sm);
     color: var(--ink-soft);
     text-decoration: none;
+    transition:
+      background-color var(--quick),
+      color var(--quick);
   }
 
   .pages a:hover {
-    background: var(--inset);
+    background: var(--hover);
     color: var(--ink-strong);
-  }
-
-  .pages a {
-    position: relative;
   }
 
   .pages a[aria-current='page'] {
@@ -259,12 +288,16 @@
     font-size: var(--text-sm);
     color: var(--ink-soft);
     cursor: pointer;
+    transition:
+      background-color var(--quick),
+      color var(--quick);
   }
 
   summary:hover,
+  details[open] > summary,
   .theme:hover,
   .toggle:hover {
-    background: var(--inset);
+    background: var(--hover);
     color: var(--ink-strong);
   }
 
@@ -299,16 +332,22 @@
     padding: 0.35rem 0.6rem;
     border-radius: 5px;
     font-size: var(--text-sm);
+    color: var(--ink-soft);
     text-decoration: none;
+    transition:
+      background-color var(--quick),
+      color var(--quick);
   }
 
   .languages a:hover {
-    background: var(--inset);
+    background: var(--hover);
+    color: var(--ink-strong);
   }
 
   .languages a[aria-current='true'] {
-    background: var(--inset);
+    background: var(--active);
     color: var(--ink-strong);
+    font-weight: 600;
   }
 
   .donate {
@@ -362,8 +401,12 @@
     }
 
     .pages a {
-      padding: 0.6rem 0;
+      padding: 0.6rem 0.75rem;
       font-size: var(--text-base);
+    }
+
+    .pages a[aria-current='page'] {
+      background: var(--active);
     }
 
     .pages a[aria-current='page']::after {

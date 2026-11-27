@@ -107,12 +107,12 @@
     --edge-surface: var(--footer-surface);
     --footer-secondary: color-mix(
       in oklab,
-      var(--footer-ink) 78%,
+      var(--footer-ink) 84%,
       var(--footer-surface)
     );
     --footer-muted: color-mix(
       in oklab,
-      var(--footer-ink) 62%,
+      var(--footer-ink) 82%,
       var(--footer-surface)
     );
     --footer-rule: color-mix(

@@ -347,8 +347,15 @@
   .posts a {
     display: grid;
     gap: 0.2rem;
-    padding: 0.75rem 0;
+    padding: 0.75rem 0.6rem;
+    margin-inline: -0.6rem;
+    border-radius: 6px;
     text-decoration: none;
+    transition: background-color var(--quick);
+  }
+
+  .posts a:hover {
+    background: var(--hover);
   }
 
   time {

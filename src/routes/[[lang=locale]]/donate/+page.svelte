@@ -78,11 +78,14 @@
     border-radius: var(--radius);
     background: var(--raised);
     text-decoration: none;
-    transition: border-color var(--quick);
+    transition:
+      background-color var(--quick),
+      border-color var(--quick);
   }
 
   a.way:hover {
-    border-color: var(--guide);
+    border-color: var(--track);
+    background: var(--hover);
   }
 
   .name {

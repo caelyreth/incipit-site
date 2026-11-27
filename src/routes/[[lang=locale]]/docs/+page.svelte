@@ -51,13 +51,19 @@
     grid-template-columns: 2.5rem minmax(0, 16rem) minmax(0, 1fr);
     align-items: baseline;
     gap: 1rem;
-    padding: 0.95rem 0.5rem;
+    padding: 0.95rem 0.6rem;
+    border-radius: 6px;
     text-decoration: none;
     transition: background-color var(--quick);
   }
 
   a:hover {
-    background: var(--inset);
+    background: var(--hover);
+  }
+
+  a:hover .number,
+  a:hover .description {
+    color: var(--ink);
   }
 
   .number {

@@ -109,14 +109,18 @@
     font-size: var(--text-sm);
     color: var(--ink-soft);
     text-decoration: none;
+    transition:
+      background-color var(--quick),
+      color var(--quick);
   }
 
   .chapters li a:hover {
-    background: var(--inset);
+    background: var(--hover);
+    color: var(--ink-strong);
   }
 
   .chapters li a[aria-current='page'] {
-    background: var(--inset);
+    background: var(--active);
     color: var(--ink-strong);
     font-weight: 600;
   }
@@ -159,10 +163,14 @@
     font-weight: 600;
     color: var(--ink-strong);
     text-decoration: none;
+    transition:
+      background-color var(--quick),
+      border-color var(--quick);
   }
 
   .turn a:hover {
-    border-color: var(--guide);
+    border-color: var(--track);
+    background: var(--hover);
   }
 
   .turn .next {

@@ -60,6 +60,8 @@
 
   main {
     min-height: calc(100svh - var(--header));
+    overflow-x: clip;
+    overscroll-behavior: none;
     outline: none;
   }
 

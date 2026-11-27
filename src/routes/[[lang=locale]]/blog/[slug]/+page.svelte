@@ -101,10 +101,14 @@
     font-weight: 600;
     color: var(--ink-strong);
     text-decoration: none;
+    transition:
+      background-color var(--quick),
+      border-color var(--quick);
   }
 
   .around a:hover {
-    border-color: var(--guide);
+    border-color: var(--track);
+    background: var(--hover);
   }
 
   .around .older {

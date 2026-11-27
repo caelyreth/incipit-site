@@ -71,10 +71,13 @@
     border-radius: 4px;
     font-size: var(--text-xs);
     color: var(--ink);
+    transition:
+      background-color var(--quick),
+      color var(--quick);
   }
 
   .copy:hover {
-    background: var(--subtle);
+    background: var(--hover);
     color: var(--ink-strong);
   }
 
@@ -82,6 +85,7 @@
     margin: 0;
     padding: 0.8rem 0.9rem;
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     font-size: var(--text-sm);
     line-height: 1.6;
     background: none !important;

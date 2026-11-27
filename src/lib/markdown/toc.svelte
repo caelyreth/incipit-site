@@ -61,11 +61,15 @@
   a {
     position: relative;
     display: block;
-    padding: 0.28rem 0 0.28rem 1rem;
+    padding: 0.28rem 0.6rem 0.28rem 1rem;
+    border-radius: 0 6px 6px 0;
     font-size: var(--text-sm);
     line-height: 1.35;
     color: var(--ink-soft);
     text-decoration: none;
+    transition:
+      color var(--quick),
+      background-color var(--quick);
   }
 
   a::before {
@@ -74,18 +78,32 @@
     left: -1px;
     top: 0.3rem;
     bottom: 0.3rem;
-    width: 1px;
+    width: 2px;
     background: var(--ink-strong);
     transform: scaleY(0);
-    transition: transform var(--normal) var(--ease);
+    transition:
+      transform var(--normal) var(--ease),
+      background-color var(--quick);
   }
 
-  a:hover,
-  a.active {
+  a:hover {
+    background: var(--hover);
     color: var(--ink-strong);
+  }
+
+  a:hover::before {
+    transform: scaleY(1);
+    background: var(--guide);
+  }
+
+  a.active {
+    background: var(--active);
+    color: var(--ink-strong);
+    font-weight: 600;
   }
 
   a.active::before {
     transform: scaleY(1);
+    background: var(--ink-strong);
   }
 </style>

@@ -62,10 +62,15 @@
     font-size: var(--text-xs);
     font-weight: 600;
     color: var(--ink-soft);
+    transition:
+      background-color var(--quick),
+      border-color var(--quick),
+      color var(--quick);
   }
 
   button:hover {
     color: var(--ink-strong);
-    border-color: var(--guide);
+    border-color: var(--track);
+    background: var(--hover);
   }
 </style>
