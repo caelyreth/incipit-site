@@ -107,6 +107,63 @@ export const en = {
     choose: 'Your system',
     first: 'The first pages',
   },
+  home: {
+    kicker: 'A writing app for macOS, Windows and Linux',
+    slogan: ['Where every', 'page', 'begins'],
+    begin: 'Begin',
+    free: 'Free software',
+    turn: 'Turn the page',
+    shaping: {
+      title: 'The page shapes itself',
+      body: 'Write Markdown and it takes its shape as you type: a heading the moment you type its #, a phrase italic as you close it. What you typed is what is kept. Choose whether the marks stay in sight.',
+      marks: 'Formatting marks',
+      shown: 'Shown',
+      hidden: 'Hidden',
+      shownCaption: 'The asterisks stay in sight.',
+      hiddenCaption: 'Only the formatting shows.',
+    },
+    cjk: {
+      title: 'Set like a book, in every script',
+      body: 'Chinese, Japanese and Korean are set with the care Latin gets: full-width punctuation on CJK lines, a space kept where CJK meets Latin, and every CJK character counted.',
+      typeset: 'Typeset',
+      typed: 'As typed',
+      spacing: 'CJK–Latin spacing',
+      punctuation: 'Full-width punctuation',
+      count: '{words} words · {cjk} CJK',
+    },
+    field: {
+      title: 'A field, not a folder tree',
+      body: 'Every sheet at once, set out in bands. Ask for something, by words or by a key, and the field gathers what answers. Ask for nothing new, and nothing moves.',
+      search: 'Words, or $ for keys',
+      matches: 'Matches',
+      pinned: 'Pinned',
+      others: 'The rest',
+    },
+    formulas: {
+      title: 'Formulas, in TeX or Typst',
+      body: 'Between dollar signs a formula sits in the line; between two, it stands on its own. Write it in whichever you know. It is set the same.',
+    },
+    local: {
+      title: 'Yours, on this computer',
+      body: 'No account, and no server keeping a copy. Your notebook is a folder: backed up on its own, each backup verified before it is kept, and every word yours to export as Markdown or PDF.',
+      verified: 'verified',
+      facts: [
+        [
+          'Saved as you type',
+          'Nothing to save, nothing to lose when it stops.',
+        ],
+        [
+          'Backed up, and checked',
+          'Each backup is verified before it is kept.',
+        ],
+        [
+          'Out whenever you like',
+          'Markdown with front matter, or paginated PDF.',
+        ],
+      ],
+    },
+    closing: 'Here it begins.',
+  },
 }
 
 export type Strings = typeof en
