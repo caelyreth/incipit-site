@@ -15,13 +15,11 @@
     usualArch,
   } from '#lib/release/platform.ts'
   import {
-    fileUrl,
-    installScript,
     platforms,
-    release,
     type Arch,
     type Platform,
-  } from '#lib/release/release.ts'
+  } from '#lib/release/platforms.ts'
+  import { fileUrl, installScript, release } from '#lib/release/release.ts'
 
   import type { PageProps } from './$types'
 

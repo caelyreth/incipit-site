@@ -200,7 +200,13 @@
 }
 
 :lang(ja) .prose.versal .comark-content > p:first-of-type::first-letter,
-:lang(zh-Hans) .prose.versal .comark-content > p:first-of-type::first-letter,
-:lang(zh-Hant) .prose.versal .comark-content > p:first-of-type::first-letter {
+:lang(zh-Hans)
+  .prose.versal
+  .comark-content
+  > p:first-of-type::first-letter,
+:lang(zh-Hant)
+  .prose.versal
+  .comark-content
+  > p:first-of-type::first-letter {
   initial-letter: 2;
 }

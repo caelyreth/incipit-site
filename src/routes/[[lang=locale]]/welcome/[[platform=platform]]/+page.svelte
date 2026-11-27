@@ -5,7 +5,7 @@
   import Document from '#lib/markdown/document.svelte'
   import { reveal } from '#lib/motion/reveal.ts'
   import { readerPlatform } from '#lib/release/platform.ts'
-  import { platforms, type Platform } from '#lib/release/release.ts'
+  import { platforms, type Platform } from '#lib/release/platforms.ts'
 
   import type { PageProps } from './$types'
 

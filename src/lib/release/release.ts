@@ -1,8 +1,6 @@
 import snapshot from '#content/release.json'
 
-export const platforms = ['macos', 'windows', 'linux'] as const
-export type Platform = (typeof platforms)[number]
-export type Arch = 'arm64' | 'amd64'
+import type { Arch, Platform } from './platforms.ts'
 
 export interface ReleaseFile {
   readonly platform: Platform

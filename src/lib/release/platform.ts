@@ -1,4 +1,4 @@
-import type { Arch, Platform } from './release.ts'
+import type { Arch, Platform } from './platforms.ts'
 
 interface UserAgentData {
   readonly platform?: string

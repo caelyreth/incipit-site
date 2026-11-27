@@ -1,7 +1,7 @@
 import { entry } from '#lib/content/library.server.ts'
 import { localeOf, locales, sourceLocale } from '#lib/i18n/locales.ts'
 import { strings } from '#lib/i18n/strings.ts'
-import { platforms } from '#lib/release/release.ts'
+import { platforms } from '#lib/release/platforms.ts'
 
 import type { EntryGenerator, PageServerLoad } from './$types'
 

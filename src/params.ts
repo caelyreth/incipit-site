@@ -1,7 +1,7 @@
 import { defineParams } from '@sveltejs/kit/params'
 
 import { isLocale, sourceLocale, type Locale } from '#lib/i18n/locales.ts'
-import { platforms, type Platform } from '#lib/release/release.ts'
+import { platforms, type Platform } from '#lib/release/platforms.ts'
 
 export const params = defineParams({
   locale: (param): Locale | undefined =>
