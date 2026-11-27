@@ -31,25 +31,36 @@ export type Document = MarkdownDocument<DocumentMeta>
  * formulas, typographic punctuation, code in the paper's own colours, and
  * nothing that could run.
  */
-const parser = createMarkdownParser({
-  plugins: [
-    headings(),
-    toc({ depth: 3, searchDepth: 3 }),
-    footnotes({ hr: false }),
-    math(),
-    punctuation({ quotes: false }),
-    rangi({ theme: paperTheme }),
-    security({ allowDataImages: false }),
-  ],
-})
+function parserWith(formulas: boolean) {
+  return createMarkdownParser({
+    plugins: [
+      headings(),
+      toc({ depth: 3, searchDepth: 3 }),
+      footnotes({ hr: false }),
+      ...(formulas ? [math()] : []),
+      punctuation({ quotes: false }),
+      rangi({ theme: paperTheme }),
+      security({ allowDataImages: false }),
+    ],
+  })
+}
 
+const parsers = { formulas: parserWith(true), plain: parserWith(false) }
 const cache = new Map<string, Promise<Document>>()
 
-export function parse(source: string): Promise<Document> {
-  let document = cache.get(source)
-  if (!document) {
-    document = parser(source) as Promise<Document>
-    cache.set(source, document)
-  }
+/**
+ * `formulas: false` for text not written for this site, such as the app's
+ * changelog, where a dollar sign is a search key and not a formula.
+ */
+export function parse(
+  source: string,
+  { formulas = true }: { formulas?: boolean } = {},
+): Promise<Document> {
+  const kind = formulas ? 'formulas' : 'plain'
+  const key = `${kind}:${source}`
+  const cached = cache.get(key)
+  if (cached) return cached
+  const document = parsers[kind](source) as Promise<Document>
+  cache.set(key, document)
   return document
 }

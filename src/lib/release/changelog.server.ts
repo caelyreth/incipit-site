@@ -37,7 +37,7 @@ function split(nodes: readonly Node[]) {
  * sections the `####` headings under it, newest first as it is written.
  */
 export async function editions(): Promise<Edition[]> {
-  const document = await parse(source)
+  const document = await parse(source, { formulas: false })
   return split(document.nodes).map(({ version, nodes }) => ({
     version,
     document: { nodes, frontmatter: {}, meta: {} },
