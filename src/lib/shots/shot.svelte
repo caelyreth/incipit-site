@@ -129,9 +129,13 @@
     );
   }
 
+  .empty .label,
+  .empty code {
+    color: var(--ink);
+  }
+
   .empty code {
     font-size: var(--text-xs);
-    color: var(--ink-faint);
   }
 
   figcaption {

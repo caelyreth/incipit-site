@@ -139,7 +139,7 @@
     border-radius: 6px;
     background: var(--inset);
     font-size: var(--text-sm);
-    color: var(--ink-soft);
+    color: var(--ink);
   }
 
   .turn {

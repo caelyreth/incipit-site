@@ -63,7 +63,7 @@
   .number {
     font-family: var(--font-mono);
     font-size: var(--text-sm);
-    color: var(--ink-faint);
+    color: var(--ink-soft);
   }
 
   .title {

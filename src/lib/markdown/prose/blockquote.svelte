@@ -39,7 +39,7 @@
   }
 
   .note .label {
-    color: var(--ink-soft);
+    color: var(--ink);
   }
 
   .note.tip {

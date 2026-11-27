@@ -17,6 +17,6 @@
     border-left: 2px solid var(--guide);
     background: var(--inset);
     font-size: var(--text-sm);
-    color: var(--ink-soft);
+    color: var(--ink);
   }
 </style>

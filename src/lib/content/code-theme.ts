@@ -15,7 +15,7 @@ export const paperTheme: RangiTheme = {
     kwd: ink('afterglow'),
     section: ink('halo'),
     class: ink('regolith'),
-    cmnt: ink('ink-faint'),
+    cmnt: ink('ink-soft'),
     bracket: ink('ink-soft'),
     num: ink('regolith'),
     bool: ink('life-strong'),

@@ -111,7 +111,7 @@
     border-radius: 999px;
     background: var(--inset);
     font-size: var(--text-xs);
-    color: var(--ink-faint);
+    color: var(--ink);
   }
 
   .closed .name {

@@ -103,6 +103,7 @@
    * its words in the colour of the page above.
    */
   .footer {
+    --focus: var(--footer-ink);
     --edge-surface: var(--footer-surface);
     --footer-secondary: color-mix(
       in oklab,
@@ -181,7 +182,9 @@
   }
 
   a:hover {
+    color: var(--footer-ink);
     text-decoration: underline;
+    text-decoration-color: currentColor;
   }
 
   a[aria-current='true'] {

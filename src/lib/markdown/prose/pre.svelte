@@ -62,11 +62,15 @@
     border-bottom: 1px solid var(--hairline);
   }
 
+  figcaption .label {
+    color: var(--ink);
+  }
+
   .copy {
     padding: 0.15rem 0.5rem;
     border-radius: 4px;
     font-size: var(--text-xs);
-    color: var(--ink-faint);
+    color: var(--ink);
   }
 
   .copy:hover {

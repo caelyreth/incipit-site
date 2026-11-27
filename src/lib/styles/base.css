@@ -186,9 +186,18 @@ a {
     text-decoration-color var(--quick);
 }
 
+/*
+ * A link keeps its own colour on hover: only its rule strengthens. A colour
+ * change belongs to the component that knows its surface, so a link on an
+ * inverted sheet (the footer) never turns the page's ink.
+ */
 a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* On the page's own sheet, a link darkens to the strongest ink. */
+.column a:not(.button):hover {
   color: var(--ink-strong);
-  text-decoration-color: var(--ink-soft);
 }
 
 button {
@@ -218,7 +227,7 @@ img {
 }
 
 :focus-visible {
-  outline: 2px solid var(--ink-soft);
+  outline: 2px solid var(--focus, var(--ink-strong));
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -245,7 +254,7 @@ img {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--ink-faint);
+  color: var(--ink-soft);
 }
 
 :lang(ja) .label,

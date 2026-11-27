@@ -224,7 +224,7 @@
   }
 
   .facts dt {
-    color: var(--ink-faint);
+    color: var(--ink-soft);
   }
 
   .facts dd {
@@ -349,7 +349,7 @@
 
   time {
     font-size: var(--text-xs);
-    color: var(--ink-faint);
+    color: var(--ink-soft);
   }
 
   .posts .title {

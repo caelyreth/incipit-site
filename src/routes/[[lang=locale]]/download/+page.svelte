@@ -234,7 +234,7 @@
   .note {
     margin-top: 1rem;
     font-size: var(--text-sm);
-    color: var(--ink-faint);
+    color: var(--ink-soft);
   }
 
   .head {
@@ -266,7 +266,7 @@
     font-size: var(--text-xs);
     font-weight: 600;
     text-align: left;
-    color: var(--ink-faint);
+    color: var(--ink-soft);
   }
 
   td {
@@ -285,7 +285,7 @@
   }
 
   .sum code {
-    color: var(--ink-faint);
+    color: var(--ink-soft);
     font-size: var(--text-xs);
   }
 

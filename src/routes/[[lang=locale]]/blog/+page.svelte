@@ -69,7 +69,7 @@
 
   time {
     font-size: var(--text-sm);
-    color: var(--ink-faint);
+    color: var(--ink-soft);
   }
 
   .body {
