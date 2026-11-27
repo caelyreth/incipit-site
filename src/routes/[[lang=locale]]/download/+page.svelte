@@ -28,6 +28,7 @@
     type ReleaseFile,
   } from '#lib/release/release.ts'
   import { platformIcons } from '#lib/ui/icons.ts'
+  import { scrollStagger, staggerIn } from '#lib/ui/motion.ts'
 
   import type { PageProps } from './$types'
 
@@ -64,7 +65,14 @@
   description={fill(t.download.lede, { version: release.version })}
 />
 
-<header class="page-head">
+<header
+  class="page-head"
+  {@attach staggerIn(':scope > *', {
+    y: 10,
+    stagger: 0.045,
+    duration: 0.42,
+  })}
+>
   <h1>
     <Download size={26} strokeWidth={1.75} aria-hidden="true" />
     {t.download.title}
@@ -76,7 +84,14 @@
 </header>
 
 <section class="band">
-  <ul class="platforms">
+  <ul
+    class="platforms"
+    {@attach scrollStagger(':scope > li', {
+      y: 14,
+      stagger: 0.06,
+      duration: 0.48,
+    })}
+  >
     {#each platforms as platform (platform)}
       {@const Icon = platformIcons[platform]}
       <li class={{ here: reader === platform }}>

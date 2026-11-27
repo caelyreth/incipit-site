@@ -5,6 +5,7 @@
   import { htmlLang } from '#lib/i18n/locales.ts'
   import { strings } from '#lib/i18n/strings.ts'
   import Document from '#lib/markdown/document.svelte'
+  import { scrollStagger, staggerIn } from '#lib/ui/motion.ts'
 
   import type { PageProps } from './$types'
 
@@ -18,7 +19,14 @@
   description={t.changelog.lede}
 />
 
-<header class="page-head">
+<header
+  class="page-head"
+  {@attach staggerIn(':scope > *', {
+    y: 10,
+    stagger: 0.045,
+    duration: 0.42,
+  })}
+>
   <h1>
     <History size={26} strokeWidth={1.75} aria-hidden="true" />
     {t.changelog.title}
@@ -35,7 +43,14 @@
     </ol>
   </nav>
 
-  <div class="editions">
+  <div
+    class="editions"
+    {@attach scrollStagger('.edition', {
+      y: 14,
+      stagger: 0.06,
+      duration: 0.48,
+    })}
+  >
     {#each data.editions as edition (edition.version)}
       <section
         class="edition"

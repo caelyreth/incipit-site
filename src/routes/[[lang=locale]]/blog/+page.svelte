@@ -12,6 +12,7 @@
   import { fill } from '#lib/i18n/format.ts'
   import { localize } from '#lib/i18n/locales.ts'
   import { strings } from '#lib/i18n/strings.ts'
+  import { scrollStagger, staggerIn } from '#lib/ui/motion.ts'
 
   import type { PageProps } from './$types'
 
@@ -27,7 +28,14 @@
   description={t.blog.lede}
 />
 
-<header class="page-head blog-head">
+<header
+  class="page-head blog-head"
+  {@attach staggerIn(':scope > *', {
+    y: 10,
+    stagger: 0.045,
+    duration: 0.42,
+  })}
+>
   <div class="head-copy">
     <h1>
       <Newspaper size={26} strokeWidth={1.75} aria-hidden="true" />
@@ -41,7 +49,14 @@
   </a>
 </header>
 
-<section class="band blog-band">
+<section
+  class="band blog-band"
+  {@attach scrollStagger('.featured, .post-card', {
+    y: 14,
+    stagger: 0.06,
+    duration: 0.48,
+  })}
+>
   {#if featured}
     <a
       class="featured"

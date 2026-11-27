@@ -5,6 +5,7 @@
   import { localize } from '#lib/i18n/locales.ts'
   import { strings } from '#lib/i18n/strings.ts'
   import { chapterIcons } from '#lib/ui/icons.ts'
+  import { scrollStagger, staggerIn } from '#lib/ui/motion.ts'
 
   import type { PageProps } from './$types'
 
@@ -18,7 +19,14 @@
   description={t.docs.lede}
 />
 
-<header class="page-head">
+<header
+  class="page-head"
+  {@attach staggerIn(':scope > *', {
+    y: 10,
+    stagger: 0.045,
+    duration: 0.42,
+  })}
+>
   <h1>
     <BookOpen size={26} strokeWidth={1.75} aria-hidden="true" />
     {t.docs.title}
@@ -27,7 +35,14 @@
 </header>
 
 <section class="band">
-  <ol class="chapters">
+  <ol
+    class="chapters"
+    {@attach scrollStagger(':scope > li', {
+      y: 10,
+      stagger: 0.04,
+      duration: 0.42,
+    })}
+  >
     {#each data.chapters as chapter, index (chapter.slug)}
       {@const Icon = chapterIcons[chapter.slug] ?? BookOpen}
       <li>

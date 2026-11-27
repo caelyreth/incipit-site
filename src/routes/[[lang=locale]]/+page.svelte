@@ -47,6 +47,7 @@
     release,
   } from '#lib/release/release.ts'
   import Shot from '#lib/shots/shot.svelte'
+  import { scrollReveal, scrollStagger, staggerIn } from '#lib/ui/motion.ts'
 
   import type { PageProps } from './$types'
 
@@ -96,7 +97,14 @@
 
 <PageMeta locale={data.locale} />
 
-<section class="hero band">
+<section
+  class="hero band"
+  {@attach staggerIn(':scope > *', {
+    y: 14,
+    stagger: 0.055,
+    duration: 0.52,
+  })}
+>
   <p class="label">{t.home.eyebrow}</p>
   <h1>{t.home.title}</h1>
   <p class="lede">{t.home.lede}</p>
@@ -146,7 +154,10 @@
   </div>
 </section>
 
-<section class="showcase">
+<section
+  class="showcase"
+  {@attach scrollReveal({ y: 20, scale: 0.988, duration: 0.65 })}
+>
   <Shot
     name="page"
     alt={t.home.shots.page}
@@ -155,7 +166,14 @@
   />
 </section>
 
-<section class="band features">
+<section
+  class="band features"
+  {@attach scrollStagger('.feature', {
+    y: 18,
+    stagger: 0.08,
+    duration: 0.52,
+  })}
+>
   {#each t.home.features as feature (feature.id)}
     {@const Icon = featureIcons[feature.id]}
     <article class="feature">
@@ -177,7 +195,14 @@
   {/each}
 </section>
 
-<section class="band more">
+<section
+  class="band more"
+  {@attach scrollStagger('dl > div', {
+    y: 12,
+    stagger: 0.03,
+    duration: 0.42,
+  })}
+>
   <h2 class="label">{t.home.moreTitle}</h2>
   <dl>
     {#each t.home.more as [term, detail], index (term)}
@@ -193,7 +218,14 @@
   </dl>
 </section>
 
-<section class="band latest">
+<section
+  class="band latest"
+  {@attach scrollStagger(':scope > *', {
+    y: 16,
+    stagger: 0.09,
+    duration: 0.5,
+  })}
+>
   {#if data.latest}
     <div class="changes">
       <div class="head">

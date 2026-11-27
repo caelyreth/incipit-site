@@ -8,6 +8,7 @@
   import PageMeta from '#lib/chrome/page-meta.svelte'
   import { strings } from '#lib/i18n/strings.ts'
   import Document from '#lib/markdown/document.svelte'
+  import { scrollStagger, staggerIn } from '#lib/ui/motion.ts'
 
   import type { PageProps } from './$types'
 
@@ -21,7 +22,14 @@
   description={t.faq.lede}
 />
 
-<header class="page-head">
+<header
+  class="page-head"
+  {@attach staggerIn(':scope > *', {
+    y: 10,
+    stagger: 0.045,
+    duration: 0.42,
+  })}
+>
   <h1>
     <CircleHelp size={26} strokeWidth={1.75} aria-hidden="true" />
     {t.faq.title}
@@ -38,7 +46,14 @@
     </ol>
   </nav>
 
-  <div class="questions">
+  <div
+    class="questions"
+    {@attach scrollStagger('section', {
+      y: 12,
+      stagger: 0.045,
+      duration: 0.44,
+    })}
+  >
     {#each data.questions as item (item.id)}
       <section id={item.id}>
         <h2>

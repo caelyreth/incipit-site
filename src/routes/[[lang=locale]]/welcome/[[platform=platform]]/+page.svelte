@@ -9,6 +9,7 @@
   import { readerPlatform } from '#lib/release/platform.ts'
   import { platforms, type Platform } from '#lib/release/platforms.ts'
   import { platformIcons } from '#lib/ui/icons.ts'
+  import { scrollReveal, staggerIn } from '#lib/ui/motion.ts'
 
   import type { PageProps } from './$types'
 
@@ -28,7 +29,14 @@
   description={t.welcome.lede}
 />
 
-<header class="page-head">
+<header
+  class="page-head"
+  {@attach staggerIn(':scope > *', {
+    y: 10,
+    stagger: 0.045,
+    duration: 0.42,
+  })}
+>
   <h1>
     <Compass size={26} strokeWidth={1.75} aria-hidden="true" />
     {t.welcome.title}
@@ -37,7 +45,10 @@
 </header>
 
 <div class="welcome">
-  <section class="install">
+  <section
+    class="install"
+    {@attach scrollReveal({ y: 12, duration: 0.48 })}
+  >
     <div class="tabs" role="tablist" aria-label={t.welcome.choose}>
       {#each platforms as option (option)}
         {@const Icon = platformIcons[option]}
@@ -67,7 +78,7 @@
     </div>
   </section>
 
-  <section class="first">
+  <section class="first" {@attach scrollReveal({ y: 14, duration: 0.52 })}>
     <Document document={data.first} />
   </section>
 </div>
