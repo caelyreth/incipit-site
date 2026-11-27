@@ -26,7 +26,6 @@
     SlidersHorizontal,
     Sparkles,
     Table2,
-    Tag,
     Terminal,
     Type,
   } from '@lucide/svelte'
@@ -99,6 +98,11 @@
 
 <section class="hero band rise">
   <div class="intro">
+    <a class="release" href={localize('/changelog', data.locale)}>
+      <Sparkles size={14} strokeWidth={1.75} aria-hidden="true" />
+      {fill(t.home.changes, { version: release.version })}
+      <ArrowRight size={13} strokeWidth={1.75} aria-hidden="true" />
+    </a>
     <h1>{t.home.title}</h1>
     <p class="lede">{t.home.lede}</p>
   </div>
@@ -123,16 +127,6 @@
       <InstallCommand {command} copy={t.home.copy} copied={t.home.copied} />
     </div>
     <dl class="facts">
-      <div>
-        <dt>
-          <Tag size={13} strokeWidth={1.75} aria-hidden="true" />
-          <span class="sr-only">{t.home.facts.version}</span>
-        </dt>
-        <dd>
-          <a href={localize('/changelog', data.locale)}>{release.version}</a
-          >
-        </dd>
-      </div>
       <div>
         <dt>
           <Monitor size={13} strokeWidth={1.75} aria-hidden="true" />
@@ -333,6 +327,30 @@
   .intro {
     display: grid;
     gap: 1rem;
+  }
+
+  /* The current release, as a row over the title. */
+  .release {
+    display: inline-flex;
+    justify-self: start;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.25rem;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    background: var(--raised);
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition:
+      background-color var(--quick),
+      color var(--quick);
+  }
+
+  .release:hover {
+    background: var(--hover);
+    color: var(--ink-strong);
   }
 
   .hero h1 {
