@@ -1,0 +1,132 @@
+/*
+ * Cosmofi, vendored from cosmofi/packages/cosmofi/src/index.ts: Starfield
+ * by night, Daybreak by day. The app keeps the same values by hand in
+ * internal/ui/theme/palette.go; change them in Cosmofi first. The accent
+ * is Halo, the app's own.
+ */
+
+:root,
+[data-theme='daybreak'] {
+  --ground: #f3f2ef;
+  --sheet: #fcfcfa;
+  --raised: #fefefd;
+  --inset: #ededea;
+  --subtle: #e7e6e3;
+  --hairline: #dad9d5;
+  --guide: #bebeb9;
+  --track: #999893;
+  --ink: #535248;
+  --ink-strong: #45433d;
+  --ink-soft: #6e6d68;
+  --ink-faint: #8c8b84;
+  --moonveil-surface: #deddd9;
+  --static-surface: #e5e5e3;
+  --halo-surface: #dddbf0;
+  --halo-muted: #afaec5;
+  --halo: #696685;
+  --halo-strong: #726c96;
+  --afterglow-surface: #f0d7d7;
+  --afterglow-muted: #be8b8c;
+  --afterglow: #9a5255;
+  --remnant-surface: #eed7e0;
+  --remnant-muted: #c28ca6;
+  --remnant: #975172;
+  --unripe-surface: #dde0cc;
+  --unripe-muted: #a8b08f;
+  --unripe: #6a7038;
+  --life-surface: #cee4d9;
+  --life-muted: #93afa0;
+  --life: #4c7663;
+  --life-strong: #387562;
+  --regolith-surface: #ecdbcb;
+  --regolith-muted: #c6a483;
+  --regolith: #8d6135;
+  --paper-line: 0.075;
+  --paper-wash: 0.8;
+  --paper-light: 0.03;
+  color-scheme: light;
+}
+
+[data-theme='starfield'] {
+  --ground: #171716;
+  --sheet: #1b1b19;
+  --raised: #252423;
+  --inset: #21201f;
+  --subtle: #282826;
+  --hairline: #2c2c2a;
+  --guide: #3e3d3a;
+  --track: #565552;
+  --ink: #c1bfb3;
+  --ink-strong: #d9d7cd;
+  --ink-soft: #92918b;
+  --ink-faint: #77766d;
+  --moonveil-surface: #2e2d29;
+  --static-surface: #272725;
+  --halo-surface: #2d2c3b;
+  --halo-muted: #58566f;
+  --halo: #a19ec2;
+  --halo-strong: #8a83b0;
+  --afterglow-surface: #3b2828;
+  --afterglow-muted: #955b5d;
+  --afterglow: #dc8789;
+  --remnant-surface: #39282f;
+  --remnant-muted: #855b70;
+  --remnant: #c88da5;
+  --unripe-surface: #2d301f;
+  --unripe-muted: #5b6148;
+  --unripe: #a0a77b;
+  --life-surface: #21322a;
+  --life-muted: #4b6a5a;
+  --life: #7dad96;
+  --life-strong: #539579;
+  --regolith-surface: #382b1f;
+  --regolith-muted: #735940;
+  --regolith: #bd9976;
+  --paper-line: 0.06;
+  --paper-wash: 0.55;
+  --paper-light: 0.05;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme='system'] {
+    --ground: #171716;
+    --sheet: #1b1b19;
+    --raised: #252423;
+    --inset: #21201f;
+    --subtle: #282826;
+    --hairline: #2c2c2a;
+    --guide: #3e3d3a;
+    --track: #565552;
+    --ink: #c1bfb3;
+    --ink-strong: #d9d7cd;
+    --ink-soft: #92918b;
+    --ink-faint: #77766d;
+    --moonveil-surface: #2e2d29;
+    --static-surface: #272725;
+    --halo-surface: #2d2c3b;
+    --halo-muted: #58566f;
+    --halo: #a19ec2;
+    --halo-strong: #8a83b0;
+    --afterglow-surface: #3b2828;
+    --afterglow-muted: #955b5d;
+    --afterglow: #dc8789;
+    --remnant-surface: #39282f;
+    --remnant-muted: #855b70;
+    --remnant: #c88da5;
+    --unripe-surface: #2d301f;
+    --unripe-muted: #5b6148;
+    --unripe: #a0a77b;
+    --life-surface: #21322a;
+    --life-muted: #4b6a5a;
+    --life: #7dad96;
+    --life-strong: #539579;
+    --regolith-surface: #382b1f;
+    --regolith-muted: #735940;
+    --regolith: #bd9976;
+    --paper-line: 0.06;
+    --paper-wash: 0.55;
+    --paper-light: 0.05;
+    color-scheme: dark;
+  }
+}
