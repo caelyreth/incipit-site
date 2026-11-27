@@ -1,7 +1,7 @@
 <script lang="ts">
   import PageMeta from '#lib/chrome/page-meta.svelte'
   import { fill } from '#lib/i18n/format.ts'
-  import { localize } from '#lib/i18n/locales.ts'
+  import { htmlLang, localize } from '#lib/i18n/locales.ts'
   import { strings } from '#lib/i18n/strings.ts'
   import Document from '#lib/markdown/document.svelte'
   import InstallCommand from '#lib/release/install-command.svelte'
@@ -155,7 +155,11 @@
       <h2 class="label">{t.download.notes} · {data.latest.version}</h2>
       <a href={localize('/changelog', data.locale)}>{t.download.whole} →</a>
     </div>
-    <Document document={data.latest.document} class="compact" />
+    <Document
+      document={data.latest.document}
+      class="compact"
+      lang={htmlLang[data.latest.lang]}
+    />
   </section>
 {/if}
 

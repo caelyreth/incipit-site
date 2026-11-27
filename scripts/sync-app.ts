@@ -12,7 +12,7 @@
  * give its files, marked unpublished.
  */
 import { existsSync } from 'node:fs'
-import { readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 
 const root = resolve(import.meta.dirname, '..')
@@ -21,23 +21,48 @@ const repository = 'caelyreth/incipit'
 const feed = 'https://incipit.updates.elm.fm'
 const data = 'https://incipit.data.elm.fm'
 
-async function changelog(): Promise<string> {
-  const local = resolve(app, 'CHANGELOG.md')
-  if (existsSync(local)) return readFile(local, 'utf8')
+const changelogFiles = {
+  'en': 'en.md',
+  'ja': 'ja.md',
+  'zh-hans': 'zh-Hans.md',
+  'zh-hant': 'zh-Hant.md',
+} as const
+
+async function fetchChangelogFile(
+  filename: string,
+  required: boolean,
+): Promise<string | null> {
   const token = process.env.INCIPIT_REPO_TOKEN
+  const headers: Record<string, string> = {
+    Accept: 'application/vnd.github.raw+json',
+  }
+  if (token) headers.Authorization = `Bearer ${token}`
   const response = await fetch(
-    `https://api.github.com/repos/${repository}/contents/CHANGELOG.md`,
-    {
-      headers: {
-        Accept: 'application/vnd.github.raw+json',
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      },
-    },
+    `https://api.github.com/repos/${repository}/contents/changelogs/${filename}`,
+    { headers },
   )
+  if (response.status === 404 && !required) return null
   if (!response.ok) {
-    throw new Error(`changelog: GitHub answered ${response.status}`)
+    throw new Error(
+      `changelogs/${filename}: GitHub answered ${response.status}`,
+    )
   }
   return response.text()
+}
+
+async function changelogFile(
+  filename: string,
+  required: boolean,
+): Promise<string | null> {
+  const local = resolve(app, 'changelogs', filename)
+  if (existsSync(local)) return readFile(local, 'utf8')
+  if (existsSync(resolve(app, 'changelogs'))) {
+    if (required) {
+      throw new Error(`changelogs/${filename}: missing in ${app}`)
+    }
+    return null
+  }
+  return fetchChangelogFile(filename, required)
 }
 
 interface Manifest {
@@ -110,8 +135,24 @@ async function edition() {
   }
 }
 
-await writeFile(resolve(root, 'content/changelog.md'), await changelog())
-console.log('changelog: written')
+const changelogDir = resolve(root, 'content/changelogs')
+await mkdir(changelogDir, { recursive: true })
+const syncedLocales = (
+  await Promise.all(
+    Object.entries(changelogFiles).map(async ([locale, filename]) => {
+      const content = await changelogFile(filename, locale === 'en')
+      const dest = resolve(changelogDir, `${locale}.md`)
+      if (content === null) {
+        await rm(dest, { force: true })
+        return null
+      }
+      await writeFile(dest, content)
+      return locale
+    }),
+  )
+).filter((locale): locale is string => locale !== null)
+await rm(resolve(root, 'content/changelog.md'), { force: true })
+console.log(`changelog: written (${syncedLocales.join(', ')})`)
 
 const next = await edition()
 if (next) {

@@ -11,4 +11,4 @@
 2. **打開 Incipit。** 從啟動器，或執行 `incipit`。
    ::
 
-每次發佈除了指令碼所用的封存檔，還有 Debian 套件、RPM 套件，以及給 Arch Linux 的 PKGBUILD（`makepkg -si`）。
+每次發佈除了指令碼所用的可攜式封存檔（`.tar.gz` 與 `.tar.zst`），還提供 Debian（`.deb`）和 RPM（`.rpm`）安裝套件。

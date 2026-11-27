@@ -1,5 +1,6 @@
 <script lang="ts">
   import PageMeta from '#lib/chrome/page-meta.svelte'
+  import { htmlLang } from '#lib/i18n/locales.ts'
   import { strings } from '#lib/i18n/strings.ts'
   import Document from '#lib/markdown/document.svelte'
 
@@ -29,9 +30,13 @@
     </ol>
   </nav>
 
-  <div class="editions" lang="en">
+  <div class="editions">
     {#each data.editions as edition (edition.version)}
-      <section class="edition" id={`v${edition.version}`}>
+      <section
+        class="edition"
+        id={`v${edition.version}`}
+        lang={htmlLang[edition.lang]}
+      >
         <h2><a href={`#v${edition.version}`}>{edition.version}</a></h2>
         <Document document={edition.document} />
       </section>

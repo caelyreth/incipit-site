@@ -26,7 +26,7 @@ Words find words. A `$` starts a **key**, which narrows by something other than 
 | `$in:Journal`      | Sheets in a group, or the groups inside it                   |
 | `$updated:7d`      | Sheets changed then: `today`, `7d`, `2026-11`, `>2026-01-01` |
 | `$words:<100`      | Sheets of a length: `500` at least, `100..500`               |
-| `$has:quotes`      | Sheets holding a kind of thing                               |
+| `$has:quote`       | Sheets holding a kind of thing                               |
 | `$task`            | Sheets with a task; `$todo` open ones, `$done` done ones     |
 | `$link:github.com` | Sheets that link to a site                                   |
 | `$sort:-updated`   | Changes the order; a `-` turns it                            |

@@ -2,7 +2,7 @@
   import PageMeta from '#lib/chrome/page-meta.svelte'
   import { longDate } from '#lib/content/dates.ts'
   import { fill } from '#lib/i18n/format.ts'
-  import { localize } from '#lib/i18n/locales.ts'
+  import { htmlLang, localize } from '#lib/i18n/locales.ts'
   import { strings } from '#lib/i18n/strings.ts'
   import Document from '#lib/markdown/document.svelte'
   import InstallCommand from '#lib/release/install-command.svelte'
@@ -128,7 +128,11 @@
           >{t.home.allChanges} →</a
         >
       </div>
-      <Document document={data.latest.document} class="compact" />
+      <Document
+        document={data.latest.document}
+        class="compact"
+        lang={htmlLang[data.latest.lang]}
+      />
     </div>
   {/if}
   {#if data.posts.length > 0}

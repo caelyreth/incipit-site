@@ -22,7 +22,8 @@
   let {
     document,
     class: className = '',
-  }: { document: Document; class?: string } = $props()
+    lang,
+  }: { document: Document; class?: string; lang?: string } = $props()
 
   const components: Record<string, Component<never>> = {
     a: A,
@@ -37,6 +38,6 @@
   }
 </script>
 
-<div class={['prose', className]}>
+<div class={['prose', className]} {lang}>
   <MarkdownDocument value={document} {components} />
 </div>

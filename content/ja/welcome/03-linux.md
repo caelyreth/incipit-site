@@ -11,4 +11,4 @@
 2. **Incipit を開く。** ランチャーから、または `incipit` を実行。
    ::
 
-各リリースには、スクリプトが使うアーカイブのほか、Debian パッケージ、RPM パッケージ、Arch Linux 向けの PKGBUILD（`makepkg -si`）もあります。
+各リリースには、スクリプトが使うポータブルアーカイブ（`.tar.gz` および `.tar.zst`）のほか、Debian パッケージ（`.deb`）と RPM パッケージ（`.rpm`）もあります。

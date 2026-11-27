@@ -1,10 +1,17 @@
-import source from '/content/changelog.md?raw'
 import type { Node } from 'comark'
 
 import { parse, type Document } from '#lib/content/parse.server.ts'
+import { sourceLocale, type Locale } from '#lib/i18n/locales.ts'
+
+const sources = import.meta.glob('/content/changelogs/*.md', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+}) as Record<string, string>
 
 export interface Edition {
   readonly version: string
+  readonly lang: Locale
   readonly document: Document
 }
 
@@ -32,14 +39,49 @@ function split(nodes: readonly Node[]) {
   return editions
 }
 
+async function parseEditions(raw: string) {
+  const document = await parse(raw, { formulas: false })
+  return split(document.nodes)
+}
+
 /**
- * The app's CHANGELOG.md, one edition to each `### version` heading, its
- * sections the `####` headings under it, newest first as it is written.
+ * The app's changelogs, one edition to each `### version` heading, its
+ * sections the `####` headings under it, newest first as it is written,
+ * falling back per edition to English when a translation is absent.
  */
-export async function editions(): Promise<Edition[]> {
-  const document = await parse(source, { formulas: false })
-  return split(document.nodes).map(({ version, nodes }) => ({
-    version,
-    document: { nodes, frontmatter: {}, meta: {} },
-  }))
+export async function editions(
+  locale: Locale = sourceLocale,
+): Promise<Edition[]> {
+  const englishRaw = sources[`/content/changelogs/${sourceLocale}.md`]
+  if (!englishRaw) return []
+  const base = await parseEditions(englishRaw)
+  if (locale === sourceLocale) {
+    return base.map(({ version, nodes }) => ({
+      version,
+      lang: sourceLocale,
+      document: { nodes, frontmatter: {}, meta: {} },
+    }))
+  }
+  const localizedRaw = sources[`/content/changelogs/${locale}.md`]
+  const translated = localizedRaw
+    ? new Map(
+        (await parseEditions(localizedRaw)).map(({ version, nodes }) => [
+          version,
+          nodes,
+        ]),
+      )
+    : null
+  return base.map(({ version, nodes }) => {
+    const localNodes = translated?.get(version)
+    const useLocal = localNodes && localNodes.length > 0
+    return {
+      version,
+      lang: useLocal ? locale : sourceLocale,
+      document: {
+        nodes: useLocal ? localNodes : nodes,
+        frontmatter: {},
+        meta: {},
+      },
+    }
+  })
 }

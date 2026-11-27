@@ -11,4 +11,4 @@
 2. **Open Incipit** from your launcher, or run `incipit`.
    ::
 
-Each release also has a Debian package, an RPM package, and a PKGBUILD for Arch Linux (`makepkg -si`), beside the archive the script installs from.
+Each release also provides Debian (`.deb`) and RPM (`.rpm`) packages alongside the portable archive (`.tar.gz` and `.tar.zst`) that the script installs from.

@@ -8,6 +8,6 @@ export const load: PageServerLoad = async ({ params }) => {
   const locale = localeOf(params.lang)
   return {
     head: strings(locale).sections.changelog,
-    editions: await editions(),
+    editions: await editions(locale),
   }
 }
