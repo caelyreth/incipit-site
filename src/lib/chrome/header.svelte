@@ -1,30 +1,14 @@
 <!--
   The header: the column's width, fixed at the top. The icon and wordmark go
-  home; the pages are named in a row; language, theme and Donate sit at the
-  end. The bottom divider only fades in once the reader scrolls down.
+  home; the pages are named in a row; theme, GitHub Star and Donate sit at
+  the end. The bottom divider only fades in once the reader scrolls down.
 -->
 <script lang="ts">
   import { page } from '$app/state'
-  import {
-    Check,
-    ChevronDown,
-    Globe,
-    Heart,
-    Menu,
-    Moon,
-    Sun,
-    SunMoon,
-    X,
-  } from '@lucide/svelte'
+  import { Heart, Menu, Moon, Star, Sun, SunMoon, X } from '@lucide/svelte'
   import type { Attachment } from 'svelte/attachments'
 
-  import {
-    endonym,
-    localize,
-    locales,
-    splitPath,
-    type Locale,
-  } from '#lib/i18n/locales.ts'
+  import { localize, splitPath, type Locale } from '#lib/i18n/locales.ts'
   import { strings } from '#lib/i18n/strings.ts'
   import {
     applyTheme,
@@ -45,7 +29,6 @@
 
   let theme = $state<ThemeChoice>('system')
   let open = $state(false)
-  let langOpen = $state(false)
   let scrollY = $state(0)
   const scrolled = $derived(scrollY > 0)
 
@@ -53,22 +36,9 @@
     theme = readTheme()
   }
 
-  const dismissOnOutside: Attachment<HTMLDetailsElement> = (node) => {
-    const onPointerDown = (event: PointerEvent) => {
-      if (langOpen && !node.contains(event.target as Node)) {
-        langOpen = false
-      }
-    }
-    window.addEventListener('pointerdown', onPointerDown)
-    return () => {
-      window.removeEventListener('pointerdown', onPointerDown)
-    }
-  }
-
   $effect(() => {
     void page.url.pathname
     open = false
-    langOpen = false
   })
 
   function cycleTheme() {
@@ -83,7 +53,6 @@
   function onKeyDown(event: KeyboardEvent) {
     if (event.key === 'Escape') {
       open = false
-      langOpen = false
     }
   }
 </script>
@@ -116,35 +85,6 @@
     </nav>
 
     <div class="tools">
-      <details
-        class="languages"
-        bind:open={langOpen}
-        {@attach dismissOnOutside}
-      >
-        <summary aria-label={t.chrome.language}>
-          <Globe size={15} strokeWidth={1.75} aria-hidden="true" />
-          <span class="current">{endonym[locale]}</span>
-          <ChevronDown size={13} strokeWidth={1.75} aria-hidden="true" />
-        </summary>
-        <ul>
-          {#each locales as other (other)}
-            <li>
-              <a
-                href={localize(path, other)}
-                hreflang={other}
-                aria-current={other === locale ? 'true' : undefined}
-                data-sveltekit-reset="false"
-              >
-                <span>{endonym[other]}</span>
-                {#if other === locale}
-                  <Check size={14} strokeWidth={2} aria-hidden="true" />
-                {/if}
-              </a>
-            </li>
-          {/each}
-        </ul>
-      </details>
-
       <button
         type="button"
         class="theme"
@@ -162,7 +102,16 @@
       </button>
 
       <a
-        class="button primary donate"
+        class="button action star"
+        href="https://github.com/caelyreth/incipit"
+        rel="noreferrer"
+      >
+        <Star size={14} strokeWidth={1.85} aria-hidden="true" />
+        {t.chrome.star}
+      </a>
+
+      <a
+        class="button primary action donate"
         href={localize('/donate', locale)}
         aria-current={current === 'donate' ? 'page' : undefined}
       >
@@ -278,10 +227,9 @@
   .tools {
     display: flex;
     align-items: center;
-    gap: 0.25rem;
+    gap: 0.4rem;
   }
 
-  summary,
   .theme,
   .toggle {
     display: inline-flex;
@@ -298,69 +246,14 @@
       color var(--quick);
   }
 
-  summary:hover,
-  details[open] > summary,
   .theme:hover,
   .toggle:hover {
     background: var(--hover);
     color: var(--ink-strong);
   }
 
-  summary {
-    list-style: none;
-  }
-
-  summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .languages {
-    position: relative;
-  }
-
-  .languages ul {
-    position: absolute;
-    top: calc(100% + 0.4rem);
-    right: 0;
-    min-width: 9.5rem;
-    margin: 0;
-    padding: 0.3rem;
-    border: 1px solid var(--hairline);
-    border-radius: 8px;
-    background: var(--raised);
-    box-shadow: 0 12px 28px -12px color-mix(in srgb, black 30%, transparent);
-    list-style: none;
-  }
-
-  .languages a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.35rem 0.6rem;
-    border-radius: 5px;
-    font-size: var(--text-sm);
-    color: var(--ink-soft);
-    text-decoration: none;
-    transition:
-      background-color var(--quick),
-      color var(--quick);
-  }
-
-  .languages a:hover {
-    background: var(--hover);
-    color: var(--ink-strong);
-  }
-
-  .languages a[aria-current='true'] {
-    background: var(--active);
-    color: var(--ink-strong);
-    font-weight: 600;
-  }
-
-  .donate {
+  .action {
     height: 2rem;
-    margin-left: 0.4rem;
     padding: 0 0.8rem;
     font-size: var(--text-sm);
   }
@@ -372,10 +265,6 @@
   @media (max-width: 56rem) {
     .bar {
       justify-content: space-between;
-    }
-
-    .current {
-      display: none;
     }
 
     .toggle {

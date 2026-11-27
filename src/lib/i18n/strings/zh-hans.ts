@@ -23,6 +23,7 @@ export const zhHans: Strings = {
     close: '关闭',
     home: 'Incipit 首页',
     language: '语言',
+    star: '星标',
     theme: '主题',
     themes: {
       system: '跟随系统',

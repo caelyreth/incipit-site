@@ -23,6 +23,7 @@ export const ja: Strings = {
     close: '閉じる',
     home: 'Incipit ホーム',
     language: '言語',
+    star: 'スター',
     theme: 'テーマ',
     themes: {
       system: 'システム',

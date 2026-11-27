@@ -23,6 +23,7 @@ export const zhHant: Strings = {
     close: '關閉',
     home: 'Incipit 首頁',
     language: '語言',
+    star: '星標',
     theme: '主題',
     themes: {
       system: '跟隨系統',

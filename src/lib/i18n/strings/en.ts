@@ -21,6 +21,7 @@ export const en = {
     close: 'Close',
     home: 'Incipit home',
     language: 'Language',
+    star: 'Star',
     theme: 'Theme',
     themes: {
       system: 'System',
