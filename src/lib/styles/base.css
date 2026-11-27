@@ -35,8 +35,8 @@
    * The ground sits well under the sheets, as ../site's field does under
    * its paper, so the column reads as the thing in front. Grey, untinted.
    */
-  --field: oklch(93% 0 0);
-  --field-hatch: oklch(91% 0 0);
+  --field: oklch(95% 0 0);
+  --field-hatch: oklch(88.5% 0 0);
   --hatch: repeating-linear-gradient(
     -55deg,
     transparent 0 7px,
@@ -51,7 +51,7 @@
   --grain: url('../assets/noise-tile.webp');
   --grain-size: 96px;
   --grain-ground-size: 128px;
-  --grain-ground: 0.7;
+  --grain-ground: 0.5;
   --grain-sheet: 0.3;
   --seam-gap: clamp(0.375rem, 0.6vw, 0.5rem);
 }
@@ -61,8 +61,8 @@
   --grain-ground-size: 192px;
   --grain-ground: 0.4;
   --grain-sheet: 0.22;
-  --field: oklch(14% 0 0);
-  --field-hatch: oklch(18% 0 0);
+  --field: oklch(16% 0 0);
+  --field-hatch: oklch(22% 0 0);
   --footer-surface: oklch(80% 0 0);
   --footer-ink: oklch(19% 0 0);
 }
@@ -73,8 +73,8 @@
     --grain-ground-size: 192px;
     --grain-ground: 0.4;
     --grain-sheet: 0.22;
-    --field: oklch(14% 0 0);
-    --field-hatch: oklch(18% 0 0);
+    --field: oklch(16% 0 0);
+    --field-hatch: oklch(22% 0 0);
     --footer-surface: oklch(80% 0 0);
     --footer-ink: oklch(19% 0 0);
   }
