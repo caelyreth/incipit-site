@@ -33,7 +33,10 @@
 />
 
 <header class="page-head">
-  <h1>{t.donate.title}</h1>
+  <h1>
+    <Heart size={26} strokeWidth={1.75} aria-hidden="true" />
+    {t.donate.title}
+  </h1>
   <p>{t.donate.lede}</p>
 </header>
 

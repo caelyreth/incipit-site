@@ -3,6 +3,7 @@
   everything is, and the fine print.
 -->
 <script lang="ts">
+  import { page } from '$app/state'
   import {
     BookOpen,
     Check,
@@ -22,6 +23,7 @@
     endonym,
     localize,
     locales,
+    splitPath,
     type Locale,
   } from '#lib/i18n/locales.ts'
   import { strings } from '#lib/i18n/strings.ts'
@@ -34,6 +36,7 @@
 
   let { locale }: { locale: Locale } = $props()
   const t = $derived(strings(locale))
+  const path = $derived(splitPath(page.url.pathname).path)
 
   const repository = 'https://github.com/caelyreth/incipit'
   const product = sections.filter((section) =>
@@ -59,8 +62,8 @@
     <div class="body">
       <div class="about">
         <div class="brand">
-          <BrandIcon kind="profile" size="1.8rem" />
-          <Wordmark size="1.25rem" />
+          <BrandIcon kind="profile" size="2.65rem" />
+          <Wordmark size="1.35rem" />
         </div>
         <p>{t.footer.about}</p>
         <p class="version">{release.version}</p>
@@ -116,10 +119,10 @@
           {#each locales as other (other)}
             <li>
               <a
-                href={localize('/', other)}
+                href={localize(path, other)}
                 hreflang={other}
                 aria-current={other === locale ? 'true' : undefined}
-                data-sveltekit-reload
+                data-sveltekit-reset="false"
               >
                 {#if other === locale}
                   <Check size={14} strokeWidth={2} aria-hidden="true" />
@@ -156,6 +159,8 @@
   .footer {
     --focus: var(--footer-ink);
     --edge-surface: var(--footer-surface);
+    --grain: url('../assets/noise-tile.webp');
+    --grain-sheet: 0.3;
     --footer-secondary: color-mix(
       in oklab,
       var(--footer-ink) 84%,

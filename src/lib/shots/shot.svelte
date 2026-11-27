@@ -44,7 +44,7 @@
   <div class="frame" style:aspect-ratio={ratio}>
     {#if light}
       <img
-        class:light={dark}
+        class={{ light: dark }}
         src={light}
         {alt}
         loading="lazy"

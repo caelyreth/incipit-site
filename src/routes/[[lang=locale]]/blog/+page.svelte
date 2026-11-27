@@ -29,7 +29,10 @@
 
 <header class="page-head blog-head">
   <div class="head-copy">
-    <h1>{t.blog.title}</h1>
+    <h1>
+      <Newspaper size={26} strokeWidth={1.75} aria-hidden="true" />
+      {t.blog.title}
+    </h1>
     <p>{t.blog.lede}</p>
   </div>
   <a class="button feed-btn" href={localize('/blog/feed.xml', data.locale)}>

@@ -1,5 +1,11 @@
 <script lang="ts">
-  import { ArrowLeft, ArrowRight, Calendar, Clock } from '@lucide/svelte'
+  import {
+    ArrowLeft,
+    ArrowRight,
+    Calendar,
+    Clock,
+    Newspaper,
+  } from '@lucide/svelte'
 
   import PageMeta from '#lib/chrome/page-meta.svelte'
   import { longDate } from '#lib/content/dates.ts'
@@ -23,7 +29,10 @@
 />
 
 <header class="page-head">
-  <h1 lang={data.post.fallback ? 'en' : undefined}>{data.post.title}</h1>
+  <h1 lang={data.post.fallback ? 'en' : undefined}>
+    <Newspaper size={26} strokeWidth={1.75} aria-hidden="true" />
+    <span>{data.post.title}</span>
+  </h1>
   {#if data.post.description}
     <p lang={data.post.fallback ? 'en' : undefined}>
       {data.post.description}

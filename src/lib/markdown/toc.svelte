@@ -37,7 +37,7 @@
     <ol>
       {#each links as link (link.id)}
         <li>
-          <a href={`#${link.id}`} class:active={active === link.id}>
+          <a href={`#${link.id}`} class={{ active: active === link.id }}>
             {link.text}
           </a>
         </li>

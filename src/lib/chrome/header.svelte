@@ -6,21 +6,17 @@
 <script lang="ts">
   import { page } from '$app/state'
   import {
-    BookOpen,
     Check,
     ChevronDown,
-    CircleHelp,
-    Download,
     Globe,
     Heart,
-    History,
     Menu,
     Moon,
-    Newspaper,
     Sun,
     SunMoon,
     X,
   } from '@lucide/svelte'
+  import type { Attachment } from 'svelte/attachments'
 
   import {
     endonym,
@@ -51,20 +47,23 @@
   let open = $state(false)
   let langOpen = $state(false)
   let scrollY = $state(0)
-  let langMenu = $state<HTMLDetailsElement>()
   const scrolled = $derived(scrollY > 0)
 
-  const navIcons = {
-    download: Download,
-    docs: BookOpen,
-    changelog: History,
-    blog: Newspaper,
-    faq: CircleHelp,
-  } as const
-
-  $effect(() => {
+  const syncTheme: Attachment = () => {
     theme = readTheme()
-  })
+  }
+
+  const dismissOnOutside: Attachment<HTMLDetailsElement> = (node) => {
+    const onPointerDown = (event: PointerEvent) => {
+      if (langOpen && !node.contains(event.target as Node)) {
+        langOpen = false
+      }
+    }
+    window.addEventListener('pointerdown', onPointerDown)
+    return () => {
+      window.removeEventListener('pointerdown', onPointerDown)
+    }
+  }
 
   $effect(() => {
     void page.url.pathname
@@ -87,37 +86,28 @@
       langOpen = false
     }
   }
-
-  function onPointerDown(event: PointerEvent) {
-    if (langOpen && langMenu && !langMenu.contains(event.target as Node)) {
-      langOpen = false
-    }
-  }
 </script>
 
-<svelte:window
-  bind:scrollY
-  onkeydown={onKeyDown}
-  onpointerdown={onPointerDown}
-/>
+<svelte:window bind:scrollY onkeydown={onKeyDown} />
 
-<header class="header sheet" class:scrolled>
+<header
+  class={['header sheet', scrolled && 'scrolled']}
+  {@attach syncTheme}
+>
   <div class="bar">
     <a class="home" href={localize('/', locale)} aria-label={t.chrome.home}>
-      <BrandIcon kind="app" size="1.45rem" />
-      <Wordmark size="1.125rem" />
+      <BrandIcon kind="app" size="1.5rem" />
+      <Wordmark size="1.15rem" />
     </a>
 
-    <nav class="pages" aria-label={t.chrome.menu} class:open>
+    <nav class={['pages', open && 'open']} aria-label={t.chrome.menu}>
       <ul>
         {#each navigation as section (section.id)}
-          {@const Icon = navIcons[section.id as keyof typeof navIcons]}
           <li>
             <a
               href={localize(section.path, locale)}
               aria-current={current === section.id ? 'page' : undefined}
             >
-              <Icon size={14} strokeWidth={1.75} aria-hidden="true" />
               {t.sections[section.id]}
             </a>
           </li>
@@ -126,7 +116,11 @@
     </nav>
 
     <div class="tools">
-      <details class="languages" bind:this={langMenu} bind:open={langOpen}>
+      <details
+        class="languages"
+        bind:open={langOpen}
+        {@attach dismissOnOutside}
+      >
         <summary aria-label={t.chrome.language}>
           <Globe size={15} strokeWidth={1.75} aria-hidden="true" />
           <span class="current">{endonym[locale]}</span>
@@ -139,7 +133,7 @@
                 href={localize(path, other)}
                 hreflang={other}
                 aria-current={other === locale ? 'true' : undefined}
-                data-sveltekit-reload
+                data-sveltekit-reset="false"
               >
                 <span>{endonym[other]}</span>
                 {#if other === locale}
@@ -224,7 +218,7 @@
     z-index: 1;
     display: flex;
     align-items: center;
-    gap: 1.25rem;
+    gap: 1.5rem;
     height: var(--header);
     padding-inline: var(--pad);
   }
@@ -242,7 +236,7 @@
 
   .pages ul {
     display: flex;
-    gap: 0.2rem;
+    gap: 0.25rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -250,10 +244,8 @@
 
   .pages a {
     position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.35rem 0.6rem;
+    display: block;
+    padding: 0.35rem 0.65rem;
     border-radius: 6px;
     font-size: var(--text-sm);
     color: var(--ink-soft);
@@ -276,9 +268,9 @@
   .pages a[aria-current='page']::after {
     content: '';
     position: absolute;
-    right: 0.6rem;
+    right: 0.65rem;
     bottom: calc((var(--header) - 2rem) / -2);
-    left: 0.6rem;
+    left: 0.65rem;
     height: 2px;
     background: var(--ink-strong);
   }
@@ -377,7 +369,7 @@
     display: none;
   }
 
-  @media (max-width: 60rem) {
+  @media (max-width: 56rem) {
     .bar {
       justify-content: space-between;
     }
@@ -410,7 +402,6 @@
     }
 
     .pages a {
-      display: flex;
       padding: 0.6rem 0.75rem;
       font-size: var(--text-base);
     }

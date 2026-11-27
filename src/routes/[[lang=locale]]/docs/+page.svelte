@@ -19,7 +19,10 @@
 />
 
 <header class="page-head">
-  <h1>{t.docs.title}</h1>
+  <h1>
+    <BookOpen size={26} strokeWidth={1.75} aria-hidden="true" />
+    {t.docs.title}
+  </h1>
   <p>{t.docs.lede}</p>
 </header>
 

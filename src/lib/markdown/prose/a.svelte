@@ -26,7 +26,7 @@
   {...rest}
   href={local ? localize(href, locale) : href}
   rel={external ? 'noreferrer' : undefined}
-  class:external
+  class={{ external }}
 >
   {@render children?.()}
 </a>

@@ -65,7 +65,10 @@
 />
 
 <header class="page-head">
-  <h1>{t.download.title}</h1>
+  <h1>
+    <Download size={26} strokeWidth={1.75} aria-hidden="true" />
+    {t.download.title}
+  </h1>
   <p>{fill(t.download.lede, { version: release.version })}</p>
   {#if !release.published}
     <p class="pending">{t.download.pending}</p>
@@ -76,7 +79,7 @@
   <ul class="platforms">
     {#each platforms as platform (platform)}
       {@const Icon = platformIcons[platform]}
-      <li class:here={reader === platform}>
+      <li class={{ here: reader === platform }}>
         <h2>
           <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
           {t.download.platforms[platform]}

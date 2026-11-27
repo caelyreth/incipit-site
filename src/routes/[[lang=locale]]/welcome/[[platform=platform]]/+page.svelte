@@ -1,4 +1,7 @@
 <script lang="ts">
+  import { goto } from '$app/navigation'
+  import { Compass } from '@lucide/svelte'
+
   import PageMeta from '#lib/chrome/page-meta.svelte'
   import { localize } from '#lib/i18n/locales.ts'
   import { strings } from '#lib/i18n/strings.ts'
@@ -26,7 +29,10 @@
 />
 
 <header class="page-head">
-  <h1>{t.welcome.title}</h1>
+  <h1>
+    <Compass size={26} strokeWidth={1.75} aria-hidden="true" />
+    {t.welcome.title}
+  </h1>
   <p>{t.welcome.lede}</p>
 </header>
 
@@ -40,15 +46,14 @@
           href={localize(`/welcome/${option}`, data.locale)}
           aria-selected={platform === option}
           aria-controls="install-steps"
-          data-sveltekit-noscroll
+          data-sveltekit-reset="false"
           onclick={(event) => {
             event.preventDefault()
             chosen = option
-            history.replaceState(
-              history.state,
-              '',
-              event.currentTarget.href,
-            )
+            void goto(event.currentTarget.pathname, {
+              shallow: true,
+              replace: true,
+            })
           }}
         >
           <Icon size={15} strokeWidth={1.75} aria-hidden="true" />

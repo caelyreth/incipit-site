@@ -18,6 +18,7 @@
   let { data }: PageProps = $props()
   const t = $derived(strings(data.locale))
   const links = $derived(data.page.document.meta.toc?.links ?? [])
+  const PageIcon = $derived(chapterIcons[data.page.slug] ?? BookOpen)
 </script>
 
 <PageMeta
@@ -53,7 +54,10 @@
         <span>{t.docs.untranslated}</span>
       </p>
     {/if}
-    <h1>{data.page.title}</h1>
+    <h1>
+      <PageIcon size={26} strokeWidth={1.75} aria-hidden="true" />
+      <span>{data.page.title}</span>
+    </h1>
     {#if data.page.description}
       <p class="lede">{data.page.description}</p>
     {/if}
@@ -147,6 +151,9 @@
   }
 
   h1 {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
     font-size: var(--text-2xl);
     letter-spacing: -0.02em;
   }

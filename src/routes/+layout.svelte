@@ -6,6 +6,7 @@
   import Edge from '#lib/chrome/edge.svelte'
   import Footer from '#lib/chrome/footer.svelte'
   import Header from '#lib/chrome/header.svelte'
+  import { htmlLang } from '#lib/i18n/locales.ts'
   import { strings } from '#lib/i18n/strings.ts'
 
   import type { LayoutProps } from './$types'
@@ -28,6 +29,12 @@
     })
   })
 </script>
+
+<svelte:document
+  {@attach () => {
+    document.documentElement.lang = htmlLang[data.locale]
+  }}
+/>
 
 <a class="skip" href="#content">{t.chrome.skip}</a>
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Tag } from '@lucide/svelte'
+  import { History, Tag } from '@lucide/svelte'
 
   import PageMeta from '#lib/chrome/page-meta.svelte'
   import { htmlLang } from '#lib/i18n/locales.ts'
@@ -19,7 +19,10 @@
 />
 
 <header class="page-head">
-  <h1>{t.changelog.title}</h1>
+  <h1>
+    <History size={26} strokeWidth={1.75} aria-hidden="true" />
+    {t.changelog.title}
+  </h1>
   <p>{t.changelog.lede}</p>
 </header>
 

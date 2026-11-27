@@ -22,7 +22,10 @@
 />
 
 <header class="page-head">
-  <h1>{t.faq.title}</h1>
+  <h1>
+    <CircleHelp size={26} strokeWidth={1.75} aria-hidden="true" />
+    {t.faq.title}
+  </h1>
   <p>{t.faq.lede}</p>
 </header>
 
