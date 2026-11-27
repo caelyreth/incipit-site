@@ -12,7 +12,7 @@
   import { ways } from '#lib/donate/ways.ts'
   import { strings } from '#lib/i18n/strings.ts'
   import Document from '#lib/markdown/document.svelte'
-  import { scrollStagger, staggerIn } from '#lib/ui/motion.ts'
+  import { scrollStagger } from '#lib/ui/motion.ts'
 
   import type { PageProps } from './$types'
 
@@ -33,14 +33,7 @@
   description={t.donate.lede}
 />
 
-<header
-  class="page-head"
-  {@attach staggerIn(':scope > *', {
-    y: 10,
-    stagger: 0.045,
-    duration: 0.42,
-  })}
->
+<header class="page-head rise">
   <h1>
     <Heart size={26} strokeWidth={1.75} aria-hidden="true" />
     {t.donate.title}

@@ -23,34 +23,6 @@ interface MotionOptions {
 }
 
 /**
- * Staggers an above-the-fold container's child elements gently into place.
- */
-export function staggerIn(
-  selector: string,
-  options: MotionOptions = {},
-): Attachment {
-  return (node) => {
-    if (prefersReducedMotion()) return
-    ensurePlugins()
-    const ctx = gsap.context(() => {
-      const targets = node.querySelectorAll(selector)
-      if (targets.length === 0) return
-      gsap.from(targets, {
-        y: options.y ?? 14,
-        opacity: 0,
-        duration: options.duration ?? 0.48,
-        stagger: options.stagger ?? 0.05,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-      })
-    }, node)
-    return () => {
-      ctx.revert()
-    }
-  }
-}
-
-/**
  * Reveals a single block once as it enters the viewport.
  */
 export function scrollReveal(options: MotionOptions = {}): Attachment {

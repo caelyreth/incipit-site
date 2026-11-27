@@ -5,7 +5,7 @@
   import { localize } from '#lib/i18n/locales.ts'
   import { strings } from '#lib/i18n/strings.ts'
   import { chapterIcons } from '#lib/ui/icons.ts'
-  import { scrollStagger, staggerIn } from '#lib/ui/motion.ts'
+  import { scrollStagger } from '#lib/ui/motion.ts'
 
   import type { PageProps } from './$types'
 
@@ -19,14 +19,7 @@
   description={t.docs.lede}
 />
 
-<header
-  class="page-head"
-  {@attach staggerIn(':scope > *', {
-    y: 10,
-    stagger: 0.045,
-    duration: 0.42,
-  })}
->
+<header class="page-head rise">
   <h1>
     <BookOpen size={26} strokeWidth={1.75} aria-hidden="true" />
     {t.docs.title}

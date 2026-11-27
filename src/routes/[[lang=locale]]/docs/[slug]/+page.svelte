@@ -12,7 +12,6 @@
   import Document from '#lib/markdown/document.svelte'
   import Toc from '#lib/markdown/toc.svelte'
   import { chapterIcons } from '#lib/ui/icons.ts'
-  import { staggerIn } from '#lib/ui/motion.ts'
 
   import type { PageProps } from './$types'
 
@@ -48,14 +47,7 @@
     </ol>
   </nav>
 
-  <article
-    lang={data.page.fallback ? 'en' : undefined}
-    {@attach staggerIn(':scope > h1, :scope > .lede', {
-      y: 10,
-      stagger: 0.045,
-      duration: 0.42,
-    })}
-  >
+  <article class="rise-head" lang={data.page.fallback ? 'en' : undefined}>
     {#if data.page.fallback}
       <p class="fallback">
         <Languages size={15} strokeWidth={1.75} aria-hidden="true" />

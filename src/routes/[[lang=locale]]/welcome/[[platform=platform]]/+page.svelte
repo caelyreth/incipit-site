@@ -9,7 +9,7 @@
   import { readerPlatform } from '#lib/release/platform.ts'
   import { platforms, type Platform } from '#lib/release/platforms.ts'
   import { platformIcons } from '#lib/ui/icons.ts'
-  import { scrollReveal, staggerIn } from '#lib/ui/motion.ts'
+  import { scrollReveal } from '#lib/ui/motion.ts'
 
   import type { PageProps } from './$types'
 
@@ -29,14 +29,7 @@
   description={t.welcome.lede}
 />
 
-<header
-  class="page-head"
-  {@attach staggerIn(':scope > *', {
-    y: 10,
-    stagger: 0.045,
-    duration: 0.42,
-  })}
->
+<header class="page-head rise">
   <h1>
     <Compass size={26} strokeWidth={1.75} aria-hidden="true" />
     {t.welcome.title}
