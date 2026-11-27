@@ -1,24 +1,29 @@
 import type { Strings } from '#lib/i18n/strings/en.ts'
 
+type SectionId = keyof Strings['sections']
+
 /**
- * The book's sections, in the order the contents list them.
+ * The site's pages, in the order the header and footer list them.
  */
 export const sections = [
-  { id: 'home', path: '/', folio: 'i' },
-  { id: 'download', path: '/download', folio: 'ii' },
-  { id: 'welcome', path: '/welcome', folio: 'iii' },
-  { id: 'docs', path: '/docs', folio: 'iv' },
-  { id: 'blog', path: '/blog', folio: 'v' },
-  { id: 'faq', path: '/faq', folio: 'vi' },
-  { id: 'changelog', path: '/changelog', folio: 'vii' },
-  { id: 'support', path: '/support', folio: 'viii' },
-] as const satisfies readonly {
-  id: keyof Strings['sections']
-  path: string
-  folio: string
-}[]
+  { id: 'home', path: '/' },
+  { id: 'download', path: '/download' },
+  { id: 'welcome', path: '/welcome' },
+  { id: 'docs', path: '/docs' },
+  { id: 'changelog', path: '/changelog' },
+  { id: 'blog', path: '/blog' },
+  { id: 'faq', path: '/faq' },
+  { id: 'support', path: '/support' },
+] as const satisfies readonly { id: SectionId; path: string }[]
 
 export type Section = (typeof sections)[number]
+
+/**
+ * What the header links to: everything but home, which the wordmark is.
+ */
+export const navigation = sections.filter(
+  (section) => section.id !== 'home' && section.id !== 'welcome',
+)
 
 /**
  * The section an unprefixed path belongs to.

@@ -1,61 +1,17 @@
 <!--
-  Steps (`::steps` around an ordered list), stitched down the margin as a
-  binding is sewn: each number a station on one thread.
+  Steps (`::steps` around an ordered list): numbered, joined by a line.
 -->
 <script lang="ts">
   import type { Snippet } from 'svelte'
-  import type { Attachment } from 'svelte/attachments'
-
-  import { motion, reducedMotion } from '#lib/motion/gsap.ts'
 
   let { children }: { children?: Snippet } = $props()
-
-  const sew: Attachment<HTMLElement> = (node) => {
-    if (reducedMotion()) return
-    const { gsap } = motion()
-    const thread = node.querySelector('.thread')
-    const tween = gsap.fromTo(
-      thread,
-      { scaleY: 0 },
-      {
-        scaleY: 1,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: node,
-          start: 'top 70%',
-          end: 'bottom 60%',
-          scrub: 0.6,
-        },
-      },
-    )
-    return () => {
-      tween.scrollTrigger?.kill()
-      tween.kill()
-    }
-  }
 </script>
 
-<div class="steps" {@attach sew}>
-  <span class="thread" aria-hidden="true"></span>
+<div class="steps">
   {@render children?.()}
 </div>
 
 <style>
-  .steps {
-    position: relative;
-    margin: 2em 0;
-  }
-
-  .thread {
-    position: absolute;
-    top: 0.6em;
-    bottom: 0.6em;
-    left: 1.05rem;
-    width: 0;
-    border-left: 1.5px dashed var(--halo-muted);
-    transform-origin: top;
-  }
-
   .steps :global(ol) {
     counter-reset: step;
     margin: 0;
@@ -66,23 +22,37 @@
   .steps :global(ol > li) {
     position: relative;
     counter-increment: step;
-    padding: 0 0 1.6em 3.4rem;
+    padding: 0 0 1.4em 2.6rem;
+  }
+
+  .steps :global(ol > li + li) {
+    margin-top: 0;
   }
 
   .steps :global(ol > li::before) {
-    content: counter(step, lower-roman);
+    content: counter(step);
     position: absolute;
+    top: 0;
     left: 0;
-    top: -0.05em;
     display: grid;
     place-items: center;
-    width: 2.1rem;
-    height: 2.1rem;
-    border: 1px solid var(--halo-muted);
+    width: 1.7rem;
+    height: 1.7rem;
+    border: 1px solid var(--hairline);
     border-radius: 50%;
-    background: var(--ground);
-    font-style: italic;
-    font-size: 0.95em;
-    color: var(--halo);
+    background: var(--raised);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--ink-strong);
+  }
+
+  .steps :global(ol > li:not(:last-child)::after) {
+    content: '';
+    position: absolute;
+    top: 1.9rem;
+    bottom: 0.2rem;
+    left: 0.85rem;
+    width: 1px;
+    background: var(--hairline);
   }
 </style>

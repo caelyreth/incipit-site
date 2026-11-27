@@ -39,7 +39,7 @@ export const GET: RequestHandler = async ({ params }) => {
   <channel>
     <title>Incipit — ${escape(t.blog.title)}</title>
     <link>${origin}${localize('/blog', locale)}</link>
-    <description>${escape(t.blog.dek)}</description>
+    <description>${escape(t.blog.lede)}</description>
     <language>${htmlLang[locale]}</language>
 ${items}
   </channel>

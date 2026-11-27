@@ -20,7 +20,7 @@
   const t = $derived(strings(locale))
   const path = $derived(splitPath(page.url.pathname).path)
   const full = $derived(
-    title ? `${title} — Incipit` : `Incipit — ${t.meta.slogan}`,
+    title ? `${title} — Incipit` : `Incipit — ${t.meta.tagline}`,
   )
   const summary = $derived(description ?? t.meta.description)
 </script>

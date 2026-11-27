@@ -1,9 +1,8 @@
 <script lang="ts">
-  import Opener from '#lib/chrome/opener.svelte'
   import PageMeta from '#lib/chrome/page-meta.svelte'
+  import { localize } from '#lib/i18n/locales.ts'
   import { strings } from '#lib/i18n/strings.ts'
   import Document from '#lib/markdown/document.svelte'
-  import { reveal } from '#lib/motion/reveal.ts'
   import { readerPlatform } from '#lib/release/platform.ts'
   import { platforms, type Platform } from '#lib/release/platforms.ts'
 
@@ -21,149 +20,79 @@
 
 <PageMeta
   locale={data.locale}
-  title={t.sections.welcome}
-  description={t.welcome.dek}
-/>
-
-<Opener
-  folio="iii"
-  label={t.sections.welcome}
   title={t.welcome.title}
-  dek={t.welcome.dek}
+  description={t.welcome.lede}
 />
 
-<section class="leaf install">
-  <div class="index wide" role="tablist" aria-label={t.welcome.choose}>
-    <span class="label">{t.welcome.install}</span>
-    <div class="thumbs">
-      {#each platforms as option, index (option)}
-        <button
-          type="button"
-          role="tab"
-          aria-selected={platform === option}
-          aria-controls="install-steps"
-          onclick={() => (chosen = option)}
-          style:--n={index}
-        >
-          {t.download.platforms[option]}
-        </button>
-      {/each}
-    </div>
+<header class="page-head">
+  <h1>{t.welcome.title}</h1>
+  <p>{t.welcome.lede}</p>
+</header>
+
+<section class="band install">
+  <div class="tabs" role="tablist" aria-label={t.welcome.choose}>
+    {#each platforms as option (option)}
+      <a
+        role="tab"
+        href={localize(`/welcome/${option}`, data.locale)}
+        aria-selected={platform === option}
+        aria-controls="install-steps"
+        data-sveltekit-noscroll
+        onclick={(event) => {
+          event.preventDefault()
+          chosen = option
+          history.replaceState(history.state, '', event.currentTarget.href)
+        }}
+      >
+        {t.download.platforms[option]}
+      </a>
+    {/each}
   </div>
 
   <div class="steps" id="install-steps" role="tabpanel">
-    {#key platform}
-      <div class="turning">
-        <Document document={data.install[platform]} />
-      </div>
-    {/key}
+    <Document document={data.install[platform]} />
   </div>
 </section>
 
-<section class="leaf first" {@attach reveal({ y: 40 })}>
-  <p class="ornament wide" aria-hidden="true">⁂</p>
-  <Document document={data.first} versal class="first-pages" />
+<section class="band">
+  <Document document={data.first} />
 </section>
 
 <style>
-  .index {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-bottom: 0.9rem;
-    border-bottom: 1px solid var(--guide);
-  }
-
-  .thumbs {
-    display: flex;
-    gap: 0.35rem;
-  }
-
-  /* A thumb index: the tabs cut into a reference book's fore-edge. */
-  .thumbs button {
-    position: relative;
-    padding: 0.5rem 1.1rem 0.45rem;
+  .tabs {
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    margin-bottom: 2rem;
     border: 1px solid var(--hairline);
-    border-bottom: 0;
-    border-radius: 10px 10px 0 0;
-    background: color-mix(in srgb, var(--inset) 60%, transparent);
-    font-size: var(--step-0);
+    border-radius: 9px;
+    background: var(--inset);
+  }
+
+  .tabs a {
+    padding: 0.4rem 1rem;
+    border-radius: 6px;
+    font-size: var(--text-sm);
+    font-weight: 600;
     color: var(--ink-soft);
-    translate: 0 0.95rem;
-    transition:
-      translate var(--panel) var(--settle),
-      background-color var(--normal) var(--glide),
-      color var(--normal);
+    text-decoration: none;
   }
 
-  .thumbs button:hover {
-    translate: 0 0.7rem;
+  .tabs a[aria-selected='true'] {
+    background: var(--raised);
     color: var(--ink-strong);
-  }
-
-  .thumbs button[aria-selected='true'] {
-    translate: 0 0.55rem;
-    font-style: italic;
-    color: var(--ink-strong);
-    background: var(--ground);
-    border-color: var(--guide);
-  }
-
-  .steps {
-    padding-top: 2.4rem;
-  }
-
-  .turning {
-    animation: turning var(--scene) var(--glide) both;
-  }
-
-  @keyframes turning {
-    from {
-      opacity: 0;
-      translate: 1.2rem 0;
-    }
+    box-shadow: 0 1px 2px color-mix(in srgb, black 12%, transparent);
   }
 
   .steps :global(.prose h1) {
     display: block;
-    margin-bottom: 1.5rem;
-    font-size: var(--step-3);
-    font-style: italic;
-    font-weight: 300;
+    margin-bottom: 1.25rem;
+    font-size: var(--text-xl);
   }
 
-  .first {
-    margin-top: clamp(5rem, 10vw, 8rem);
-  }
-
-  .ornament {
-    margin-bottom: 2.5rem;
-    text-align: center;
-    font-size: 1.4rem;
-    color: var(--halo);
-  }
-
-  .first :global(.first-pages h1) {
+  .band :global(.prose h1) {
     display: block;
-    margin-bottom: 1.6rem;
-    font-size: var(--step-4);
-    font-weight: 300;
-    letter-spacing: -0.03em;
-  }
-
-  .first :global(.first-pages h2) {
-    position: relative;
-  }
-
-  .first :global(.first-pages h2)::before {
-    content: '';
-    position: absolute;
-    left: -2.4rem;
-    top: 0.55em;
-    width: 1.6rem;
-    height: 1px;
-    background: var(--halo);
+    margin-bottom: 1rem;
+    font-size: var(--text-2xl);
   }
 </style>

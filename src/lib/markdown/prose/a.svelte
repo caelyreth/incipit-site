@@ -34,11 +34,8 @@
 <style>
   .external::after {
     content: '↗';
-    display: inline-block;
-    margin-left: 0.12em;
-    font-family: var(--font-ui);
-    font-size: 0.62em;
+    margin-left: 0.1em;
+    font-size: 0.75em;
     color: var(--ink-faint);
-    translate: 0 -0.35em;
   }
 </style>

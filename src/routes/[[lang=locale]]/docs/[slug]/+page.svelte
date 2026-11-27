@@ -1,18 +1,15 @@
 <script lang="ts">
-  import Opener from '#lib/chrome/opener.svelte'
   import PageMeta from '#lib/chrome/page-meta.svelte'
-  import { roman } from '#lib/chrome/roman.ts'
   import { localize } from '#lib/i18n/locales.ts'
   import { strings } from '#lib/i18n/strings.ts'
   import Document from '#lib/markdown/document.svelte'
   import Toc from '#lib/markdown/toc.svelte'
-  import Turn from '#lib/markdown/turn.svelte'
 
   import type { PageProps } from './$types'
 
   let { data }: PageProps = $props()
   const t = $derived(strings(data.locale))
-  const number = $derived(roman(data.at + 1))
+  const links = $derived(data.page.document.meta.toc?.links ?? [])
 </script>
 
 <PageMeta
@@ -21,18 +18,10 @@
   description={data.page.description}
 />
 
-<Opener
-  folio={number}
-  label={`${t.sections.docs} · ${t.docs.chapter} ${number}`}
-  title={data.page.title}
-  dek={data.page.description}
-/>
-
-<div class="book">
-  <nav class="guide" aria-label={t.sections.docs}>
-    <a class="label home" href={localize('/docs', data.locale)}>
-      {t.sections.docs}
-    </a>
+<div class="docs">
+  <nav class="chapters" aria-label={t.docs.title}>
+    <a class="label" href={localize('/docs', data.locale)}>{t.docs.title}</a
+    >
     <ol>
       {#each data.chapters as chapter, index (chapter.slug)}
         <li>
@@ -40,7 +29,6 @@
             href={localize(`/docs/${chapter.slug}`, data.locale)}
             aria-current={index === data.at ? 'page' : undefined}
           >
-            <span>{roman(index + 1)}</span>
             {chapter.title}
           </a>
         </li>
@@ -48,126 +36,169 @@
     </ol>
   </nav>
 
-  <article>
+  <article lang={data.page.fallback ? 'en' : undefined}>
     {#if data.page.fallback}
-      <p class="fallback label">{t.docs.untranslated}</p>
+      <p class="fallback">{t.docs.untranslated}</p>
+    {/if}
+    <h1>{data.page.title}</h1>
+    {#if data.page.description}
+      <p class="lede">{data.page.description}</p>
     {/if}
     {#key data.page.slug}
-      <Document document={data.page.document} versal />
+      <Document document={data.page.document} />
     {/key}
-    <Turn
-      locale={data.locale}
-      base="/docs"
-      previous={data.previous}
-      next={data.next}
-      at={data.at}
-    />
+
+    <nav class="turn">
+      {#if data.previous}
+        <a href={localize(`/docs/${data.previous.slug}`, data.locale)}>
+          <span class="label">{t.docs.previous}</span>
+          {data.previous.title}
+        </a>
+      {/if}
+      {#if data.next}
+        <a
+          class="next"
+          href={localize(`/docs/${data.next.slug}`, data.locale)}
+        >
+          <span class="label">{t.docs.next}</span>
+          {data.next.title}
+        </a>
+      {/if}
+    </nav>
   </article>
 
-  <aside class="margin">
-    <Toc
-      label={t.docs.inChapter}
-      links={data.page.document.meta.toc?.links ?? []}
-    />
+  <aside class="toc">
+    <Toc label={t.docs.onThisPage} {links} />
   </aside>
 </div>
 
 <style>
-  .book {
+  .docs {
     display: grid;
-    grid-template-columns:
-      minmax(var(--gutter), 1fr) minmax(0, 13rem) minmax(0, var(--measure))
-      minmax(0, 15rem) minmax(var(--gutter), 1fr);
-    column-gap: clamp(1.5rem, 4vw, 4rem);
+    grid-template-columns: 13rem minmax(0, 1fr) 12rem;
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    padding: clamp(2rem, 4vw, 3rem) var(--pad) 4rem;
   }
 
-  .guide {
-    grid-column: 2;
+  .chapters,
+  .toc {
     position: sticky;
-    top: calc(var(--head-height) + 2rem);
+    top: calc(var(--header) + 2rem);
     align-self: start;
   }
 
-  .home {
-    display: inline-block;
-    margin-bottom: 1rem;
+  .chapters > .label {
+    display: block;
+    margin-bottom: 0.6rem;
     text-decoration: none;
   }
 
-  .guide ol {
+  .chapters ol {
+    display: grid;
+    gap: 0.1rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .guide a:not(.home) {
-    display: grid;
-    grid-template-columns: 2rem 1fr;
-    padding: 0.28rem 0;
-    font-size: var(--step--1);
-    line-height: 1.35;
+  .chapters li a {
+    display: block;
+    padding: 0.35rem 0.6rem;
+    margin-left: -0.6rem;
+    border-radius: 6px;
+    font-size: var(--text-sm);
     color: var(--ink-soft);
     text-decoration: none;
-    transition: color var(--normal) var(--glide);
   }
 
-  .guide a span {
-    font-style: italic;
-    color: var(--ink-faint);
+  .chapters li a:hover {
+    background: var(--inset);
   }
 
-  .guide a:hover,
-  .guide a[aria-current] {
+  .chapters li a[aria-current='page'] {
+    background: var(--inset);
     color: var(--ink-strong);
+    font-weight: 600;
   }
 
-  .guide a[aria-current] span {
-    color: var(--halo);
+  h1 {
+    font-size: var(--text-3xl);
+    letter-spacing: -0.025em;
   }
 
-  article {
-    grid-column: 3;
-    min-width: 0;
+  .lede {
+    margin: 0.75rem 0 2rem;
+    max-width: var(--measure);
+    font-size: var(--text-lg);
+    color: var(--ink-soft);
   }
 
   .fallback {
-    margin-bottom: 2rem;
-    color: var(--afterglow);
+    margin-bottom: 1.5rem;
+    padding: 0.6rem 0.9rem;
+    border-radius: 6px;
+    background: var(--inset);
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
   }
 
-  .margin {
-    grid-column: 4;
-    position: sticky;
-    top: calc(var(--head-height) + 2rem);
-    align-self: start;
+  .turn {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: var(--measure);
+    margin-top: 3rem;
   }
 
-  @media (max-width: 72rem) {
-    .book {
-      grid-template-columns:
-        minmax(var(--gutter), 1fr) minmax(0, 12rem) minmax(
-          0,
-          var(--measure)
-        )
-        minmax(var(--gutter), 1fr);
+  .turn a {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    font-weight: 600;
+    color: var(--ink-strong);
+    text-decoration: none;
+  }
+
+  .turn a:hover {
+    border-color: var(--guide);
+  }
+
+  .turn .next {
+    grid-column: 2;
+    text-align: right;
+  }
+
+  @media (max-width: 64rem) {
+    .docs {
+      grid-template-columns: 12rem minmax(0, 1fr);
     }
 
-    .margin {
+    .toc {
       display: none;
     }
   }
 
-  @media (max-width: 52rem) {
-    .book {
-      grid-template-columns: var(--gutter) minmax(0, 1fr) var(--gutter);
+  @media (max-width: 44rem) {
+    .docs {
+      grid-template-columns: 1fr;
     }
 
-    .guide {
-      display: none;
+    .chapters {
+      position: static;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--hairline);
     }
 
-    article {
-      grid-column: 2;
+    .chapters ol {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+    }
+
+    .chapters li a {
+      margin: 0;
     }
   }
 </style>

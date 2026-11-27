@@ -1,4 +1,5 @@
 import type { Arch, Platform } from './platforms.ts'
+import { release } from './release.ts'
 
 interface UserAgentData {
   readonly platform?: string
@@ -28,4 +29,22 @@ export const usualArch: Record<Platform, Arch> = {
 export function formatSize(bytes: number | null) {
   if (!bytes) return ''
   return `${(bytes / 1024 / 1024).toFixed(1)} MB`
+}
+
+const installers = new Set(['dmg', 'setup', 'tarball'])
+
+/**
+ * The file most readers of a system want: its installer, for the usual
+ * architecture.
+ */
+export function primaryFile(
+  platform: Platform,
+  arch = usualArch[platform],
+) {
+  return release.files.find(
+    (file) =>
+      file.platform === platform &&
+      file.arch === arch &&
+      installers.has(file.kind),
+  )
 }

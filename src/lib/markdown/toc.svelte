@@ -48,7 +48,7 @@
 
 <style>
   .label {
-    margin-bottom: 0.9rem;
+    margin-bottom: 0.6rem;
   }
 
   ol {
@@ -62,9 +62,8 @@
     position: relative;
     display: block;
     padding: 0.28rem 0 0.28rem 1rem;
-    font-size: var(--step--1);
+    font-size: var(--text-sm);
     line-height: 1.35;
-    font-style: italic;
     color: var(--ink-soft);
     text-decoration: none;
   }
@@ -78,7 +77,7 @@
     width: 1px;
     background: var(--halo);
     transform: scaleY(0);
-    transition: transform var(--panel) var(--settle);
+    transition: transform var(--normal) var(--ease);
   }
 
   a:hover,

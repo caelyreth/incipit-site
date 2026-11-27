@@ -1,627 +1,299 @@
 <script lang="ts">
-  import { goto } from '$app/navigation'
-  import type { Attachment } from 'svelte/attachments'
-
-  import Opener from '#lib/chrome/opener.svelte'
   import PageMeta from '#lib/chrome/page-meta.svelte'
+  import { fill } from '#lib/i18n/format.ts'
   import { localize } from '#lib/i18n/locales.ts'
   import { strings } from '#lib/i18n/strings.ts'
   import Document from '#lib/markdown/document.svelte'
-  import { motion, reducedMotion } from '#lib/motion/gsap.ts'
-  import { reveal } from '#lib/motion/reveal.ts'
+  import InstallCommand from '#lib/release/install-command.svelte'
   import {
     formatSize,
     readerPlatform,
     usualArch,
   } from '#lib/release/platform.ts'
+  import { platforms, type Platform } from '#lib/release/platforms.ts'
   import {
-    platforms,
-    type Arch,
-    type Platform,
-  } from '#lib/release/platforms.ts'
-  import { fileUrl, installScript, release } from '#lib/release/release.ts'
+    fileUrl,
+    installPowerShell,
+    installScript,
+    release,
+    type ReleaseFile,
+  } from '#lib/release/release.ts'
 
   import type { PageProps } from './$types'
 
   let { data }: PageProps = $props()
   const t = $derived(strings(data.locale))
 
-  let platform = $state<Platform>('macos')
-  let arch = $state<Arch>('arm64')
-  let tabs = $state<Record<string, HTMLButtonElement>>({})
-  let rule = $state({ x: 0, width: 0 })
-
+  let reader = $state<Platform | null>(null)
   $effect(() => {
-    platform = readerPlatform()
-    arch = usualArch[platform]
+    reader = readerPlatform()
   })
 
-  $effect(() => {
-    const tab = tabs[platform]
-    if (tab) rule = { x: tab.offsetLeft, width: tab.offsetWidth }
-  })
-
-  const file = $derived(
-    release.files.find(
-      (candidate) =>
-        candidate.platform === platform &&
-        candidate.arch === arch &&
-        candidate.kind !== 'deb' &&
-        candidate.kind !== 'rpm',
-    ),
-  )
-  const arches = $derived(
-    Object.keys(t.download.arches[platform]) as Arch[],
-  )
-  const welcome = $derived(localize(`/welcome/${platform}`, data.locale))
-
-  function choose(next: Platform) {
-    platform = next
-    arch = usualArch[next]
+  function filesOf(platform: Platform) {
+    return release.files
+      .filter((file) => file.platform === platform)
+      .toSorted((a, b) =>
+        a.arch === usualArch[platform]
+          ? -1
+          : b.arch === usualArch[platform]
+            ? 1
+            : 0,
+      )
   }
 
-  function take(event: MouseEvent) {
-    if (!release.published) return
-    // The file comes down on its own; the guide to it follows.
-    event.stopPropagation()
-    setTimeout(() => void goto(welcome), 700)
-  }
-
-  const stamp: Attachment<HTMLElement> = (node) => {
-    if (reducedMotion()) return
-    const { gsap } = motion()
-    const tween = gsap.from(node, {
-      scale: 1.6,
-      opacity: 0,
-      rotate: -24,
-      duration: 0.7,
-      delay: 1.1,
-      ease: 'back.out(2.4)',
-    })
-    return () => {
-      tween.kill()
-    }
-  }
-
-  let copied = $state(false)
-  async function copy() {
-    await navigator.clipboard.writeText(installScript)
-    copied = true
-    setTimeout(() => (copied = false), 1800)
+  function hrefOf(file: ReleaseFile) {
+    return release.published
+      ? fileUrl(file)
+      : localize(`/welcome/${file.platform}`, data.locale)
   }
 </script>
 
 <PageMeta
   locale={data.locale}
-  title={t.sections.download}
-  description={t.download.dek}
-/>
-
-<Opener
-  folio="ii"
-  label={`${t.sections.download} · ${release.version}`}
   title={t.download.title}
-  dek={t.download.dek}
+  description={fill(t.download.lede, { version: release.version })}
 />
 
-<section class="leaf">
-  <div
-    class="desk wide"
-    {@attach reveal({ selector: '[data-rise]', delay: 0.3 })}
-  >
-    <div
-      class="systems"
-      role="tablist"
-      aria-label={t.download.for}
-      data-rise
-    >
-      {#each platforms as option (option)}
-        <button
-          type="button"
-          role="tab"
-          aria-selected={platform === option}
-          bind:this={tabs[option]}
-          onclick={() => choose(option)}
-        >
-          {t.download.platforms[option]}
-        </button>
-      {/each}
-      <span
-        class="rule"
-        aria-hidden="true"
-        style:translate={`${rule.x}px 0`}
-        style:width={`${rule.width}px`}
-      ></span>
-    </div>
+<header class="page-head">
+  <h1>{t.download.title}</h1>
+  <p>{fill(t.download.lede, { version: release.version })}</p>
+  {#if !release.published}
+    <p class="pending">{t.download.pending}</p>
+  {/if}
+</header>
 
-    <article class="plate" data-rise>
-      <span class="corner tl" aria-hidden="true">❦</span>
-      <span class="corner br" aria-hidden="true">❦</span>
-
-      <p class="label">{t.download.for}</p>
-      <h2>
-        {#key platform}
-          <span class="system">{t.download.platforms[platform]}</span>
-        {/key}
-      </h2>
-
-      <div class="arches">
-        {#each arches as option (option)}
-          <label>
-            <input
-              type="radio"
-              name="arch"
-              value={option}
-              bind:group={arch}
-            />
-            <span>{t.download.arches[platform][option]}</span>
-          </label>
-        {/each}
-      </div>
-
-      <div class="take">
-        <a
-          class="button"
-          href={release.published && file ? fileUrl(file) : welcome}
-          onclick={take}
-        >
-          <span>{t.download.take}</span>
-          <span class="arrow" aria-hidden="true">↓</span>
-        </a>
-        <p class="file">
-          <code>{file?.name}</code>
-          {#if file?.size}<span>{formatSize(file.size)}</span>{/if}
-        </p>
-      </div>
-
-      {#if file?.sha256}
-        <p class="sum">
-          <span class="label">{t.download.checksum}</span>
-          <code>{file.sha256}</code>
-        </p>
-      {/if}
-
-      {#if platform === 'linux'}
-        <div class="command">
-          <span class="label">{t.download.command}</span>
-          <button type="button" onclick={copy} title="Copy">
-            <code>{installScript}</code>
-            <span class="copied" aria-live="polite">
-              {copied ? '✓' : ''}
-            </span>
-          </button>
-        </div>
-      {/if}
-
-      <p class="signed">{t.download.signed}</p>
-
-      {#if !release.published}
-        <div class="stamp" {@attach stamp} aria-label={t.download.pressing}>
-          <svg viewBox="0 0 120 120" aria-hidden="true">
-            <defs>
-              <path
-                id="ring"
-                d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"
-              />
-            </defs>
-            <circle cx="60" cy="60" r="57" />
-            <circle cx="60" cy="60" r="35" />
-            <text>
-              <textPath href="#ring" startOffset="0">
-                {t.download.pressing} · {release.version} · {t.download
-                  .pressing} ·
-              </textPath>
-            </text>
-          </svg>
-          <span class="stamp-mark">❧</span>
-        </div>
-      {/if}
-    </article>
-
-    {#if !release.published}
-      <p class="pressing" data-rise>{t.download.pressingNote}</p>
-    {/if}
-  </div>
-</section>
-
-<section class="leaf every">
-  <h2 class="label wide">{t.download.every}</h2>
-  <ul class="wide" {@attach reveal({ selector: 'li', stagger: 0.05 })}>
-    {#each release.files as entry (entry.name)}
-      <li>
-        <a href={release.published ? fileUrl(entry) : welcome}>
-          <span class="where">
-            {t.download.platforms[entry.platform]}
-            <span class="arch"
-              >{t.download.arches[entry.platform][entry.arch]}</span
+<section class="band">
+  <ul class="platforms">
+    {#each platforms as platform (platform)}
+      <li class:here={reader === platform}>
+        <h2>{t.download.platforms[platform]}</h2>
+        <div class="files">
+          {#each filesOf(platform) as file, index (file.name)}
+            <a
+              class={['button', index === 0 && 'primary']}
+              href={hrefOf(file)}
             >
-          </span>
-          <span class="leader" aria-hidden="true"></span>
-          <code>{entry.name}</code>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" />
+              </svg>
+              {t.download.arches[platform][file.arch]}
+            </a>
+          {/each}
+        </div>
+        <a
+          class="guide"
+          href={localize(`/welcome/${platform}`, data.locale)}
+        >
+          {t.download.guide} →
         </a>
       </li>
     {/each}
   </ul>
 </section>
 
-{#if data.latest}
-  <section class="leaf notes">
-    <div class="head wide">
-      <p class="label">{t.download.inEdition}</p>
-      <h2>{data.latest.version}</h2>
+<section class="band terminal">
+  <h2 class="label">{t.download.terminal}</h2>
+  <div class="commands">
+    <div>
+      <p>macOS · Linux</p>
+      <InstallCommand
+        command={installScript}
+        copy={t.home.copy}
+        copied={t.home.copied}
+      />
     </div>
-    <Document document={data.latest.document} />
-    <p class="links">
+    <div>
+      <p>Windows · PowerShell</p>
+      <InstallCommand
+        command={installPowerShell}
+        copy={t.home.copy}
+        copied={t.home.copied}
+      />
+    </div>
+  </div>
+  <p class="note">{t.download.signed}</p>
+</section>
+
+<section class="band">
+  <div class="head">
+    <h2 class="label">{t.download.files}</h2>
+    {#if release.published}
+      <a href={`${release.base}/SHA256SUMS`}>{t.download.checksums}</a>
+    {/if}
+  </div>
+  <div class="table">
+    <table>
+      <thead>
+        <tr>
+          <th>{t.download.file}</th>
+          <th></th>
+          <th>{t.download.size}</th>
+          <th>{t.download.checksum}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {#each release.files as file (file.name)}
+          <tr>
+            <td><a href={hrefOf(file)}><code>{file.name}</code></a></td>
+            <td class="what">
+              {t.download.platforms[file.platform]} · {t.download.arches[
+                file.platform
+              ][file.arch]}
+            </td>
+            <td class="size">{formatSize(file.size) || '—'}</td>
+            <td class="sum"><code>{file.sha256 ?? '—'}</code></td>
+          </tr>
+        {/each}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{#if data.latest}
+  <section class="band notes">
+    <div class="head">
+      <h2 class="label">{t.download.notes} · {data.latest.version}</h2>
       <a href={localize('/changelog', data.locale)}>{t.download.whole} →</a>
-      <a href={welcome}>{t.download.after} →</a>
-    </p>
+    </div>
+    <Document document={data.latest.document} class="compact" />
   </section>
 {/if}
 
 <style>
-  .desk {
-    position: relative;
+  .pending {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--regolith-muted);
+    border-radius: 8px;
+    background: var(--regolith-surface);
+    font-size: var(--text-sm) !important;
+    color: var(--ink-strong) !important;
   }
 
-  .systems {
-    position: relative;
-    display: flex;
-    gap: clamp(1.5rem, 4vw, 3rem);
-    margin-bottom: 2.2rem;
-  }
-
-  .systems button {
-    padding: 0.2rem 0 0.5rem;
-    font-size: var(--step-2);
-    color: var(--ink-faint);
-    transition: color var(--normal) var(--glide);
-  }
-
-  .systems button[aria-selected='true'] {
-    font-style: italic;
-    color: var(--ink-strong);
-  }
-
-  .systems button:hover {
-    color: var(--ink-strong);
-  }
-
-  .rule {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    height: 1.5px;
-    background: var(--halo);
-    transition:
-      translate var(--scene) var(--settle),
-      width var(--scene) var(--settle);
-  }
-
-  .plate {
-    position: relative;
+  .platforms {
     display: grid;
-    gap: 1.4rem;
-    padding: clamp(2rem, 5vw, 3.6rem);
-    border: 1px solid var(--guide);
-    outline: 1px solid var(--hairline);
-    outline-offset: -8px;
-    background: color-mix(in srgb, var(--sheet) 55%, transparent);
-  }
-
-  .corner {
-    position: absolute;
-    font-size: 0.85rem;
-    color: var(--halo);
-    line-height: 1;
-  }
-
-  .tl {
-    top: 14px;
-    left: 16px;
-  }
-
-  .br {
-    right: 16px;
-    bottom: 14px;
-    rotate: 180deg;
-  }
-
-  h2 {
-    display: grid;
-    font-size: var(--step-5);
-    font-weight: 300;
-    font-style: italic;
-    line-height: 0.9;
-    letter-spacing: -0.04em;
-    font-variation-settings: 'opsz' 72;
-  }
-
-  .system {
-    grid-area: 1 / 1;
-    animation: set var(--scene) var(--glide) both;
-  }
-
-  @keyframes set {
-    from {
-      opacity: 0;
-      translate: 0 0.15em;
-      filter: blur(4px);
-    }
-  }
-
-  .arches {
-    display: flex;
-    gap: 1.6rem;
-    font-family: var(--font-ui);
-    font-size: var(--step--1);
-  }
-
-  .arches label {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    cursor: pointer;
-    color: var(--ink-soft);
-  }
-
-  .arches input {
-    appearance: none;
-    width: 0.85rem;
-    height: 0.85rem;
-    margin: 0;
-    border: 1.2px solid var(--track);
-    border-radius: 50%;
-    transition:
-      border-width var(--panel) var(--settle),
-      border-color var(--normal);
-  }
-
-  .arches input:checked {
-    border: 4px solid var(--halo);
-  }
-
-  .arches input:checked + span {
-    color: var(--ink-strong);
-  }
-
-  .take {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem 1.6rem;
-    margin-top: 0.6rem;
-  }
-
-  .button {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.9rem;
-    padding: 0.85rem 1.4rem 0.85rem 1.6rem;
-    border-radius: 999px;
-    background: var(--ink-strong);
-    color: var(--ground);
-    font-family: var(--font-ui);
-    font-size: var(--step-0);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    text-decoration: none;
-    transition:
-      background-color var(--normal) var(--glide),
-      gap var(--panel) var(--settle);
-  }
-
-  .button:hover {
-    gap: 1.3rem;
-    color: var(--ground);
-    background: var(--halo-strong);
-  }
-
-  .arrow {
-    display: inline-block;
-    transition: translate var(--panel) var(--settle);
-  }
-
-  .button:hover .arrow {
-    translate: 0 2px;
-  }
-
-  .file {
-    display: flex;
-    gap: 0.8rem;
-    font-size: var(--step--1);
-    color: var(--ink-soft);
-  }
-
-  .sum {
-    display: grid;
-    gap: 0.3rem;
-  }
-
-  .sum code {
-    font-size: 0.72rem;
-    color: var(--ink-faint);
-    overflow-wrap: anywhere;
-  }
-
-  .command {
-    display: grid;
-    gap: 0.5rem;
-  }
-
-  .command button {
-    display: flex;
-    justify-content: space-between;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
-    padding: 0.8rem 1rem;
-    border-left: 2px solid var(--halo-muted);
-    background: color-mix(in srgb, var(--inset) 70%, transparent);
-    text-align: left;
-  }
-
-  .command code {
-    color: var(--ink-strong);
-    overflow-wrap: anywhere;
-  }
-
-  .copied {
-    color: var(--life);
-  }
-
-  .signed {
-    font-style: italic;
-    font-size: var(--step--1);
-    color: var(--ink-faint);
-  }
-
-  .stamp {
-    position: absolute;
-    top: clamp(1.5rem, 4vw, 3rem);
-    right: clamp(1.5rem, 4vw, 3rem);
-    width: clamp(7rem, 12vw, 9rem);
-    aspect-ratio: 1;
-    color: var(--afterglow);
-    rotate: -12deg;
-    opacity: 0.9;
-  }
-
-  .stamp svg {
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    fill: none;
-    stroke: currentColor;
-    animation: turn 40s linear infinite;
-  }
-
-  .stamp circle {
-    stroke-width: 1.4;
-  }
-
-  .stamp text {
-    fill: currentColor;
-    stroke: none;
-    font-family: var(--font-ui);
-    font-size: 9.2px;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-  }
-
-  .stamp-mark {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    font-size: 1.8rem;
-  }
-
-  @keyframes turn {
-    to {
-      rotate: 360deg;
-    }
-  }
-
-  .pressing {
-    max-width: 34rem;
-    margin-top: 1.4rem;
-    font-style: italic;
-    color: var(--ink-soft);
-  }
-
-  .every {
-    margin-top: clamp(4rem, 9vw, 7rem);
-  }
-
-  .every h2 {
-    margin-bottom: 1rem;
-    font-size: var(--step--2);
-  }
-
-  .every ul {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .every a {
+  .platforms li {
     display: grid;
-    grid-template-columns: auto minmax(2rem, 1fr) auto;
-    align-items: baseline;
+    align-content: start;
     gap: 1rem;
-    padding: 0.55rem 0;
-    text-decoration: none;
+    padding: 1.4rem;
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius);
+    background: var(--raised);
   }
 
-  .where .arch {
-    font-style: italic;
-    margin-left: 0.4rem;
+  .platforms li.here {
+    border-color: var(--halo-muted);
+    box-shadow: 0 0 0 3px var(--halo-surface);
+  }
+
+  h2:not(.label) {
+    font-size: var(--text-xl);
+  }
+
+  .files {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .files svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .guide {
+    font-size: var(--text-sm);
+    text-decoration: none;
     color: var(--ink-soft);
   }
 
-  .leader {
-    height: 0.6em;
-    background-image: radial-gradient(
-      circle,
-      var(--guide) 0.9px,
-      transparent 1.2px
-    );
-    background-size: 7px 3px;
-    background-repeat: repeat-x;
-    background-position: left bottom;
+  .commands {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
   }
 
-  .every code {
+  .commands p {
+    margin-bottom: 0.4rem;
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+  }
+
+  .note {
+    margin-top: 1rem;
+    font-size: var(--text-sm);
     color: var(--ink-faint);
-    transition: color var(--normal);
   }
 
-  .every a:hover code {
-    color: var(--halo);
-  }
-
-  .notes {
-    margin-top: clamp(5rem, 10vw, 8rem);
-  }
-
-  .notes .head {
+  .head {
     display: flex;
     align-items: baseline;
-    gap: 1.5rem;
-    margin-bottom: 1.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--hairline);
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
   }
 
-  .notes h2 {
-    font-size: var(--step-3);
-    font-style: normal;
-    font-variant-numeric: lining-nums;
+  .head a {
+    font-size: var(--text-sm);
+    text-decoration: none;
   }
 
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem 2.5rem;
-    margin-top: 2.5rem;
-    font-style: italic;
+  .table {
+    overflow-x: auto;
   }
 
-  @media (max-width: 40rem) {
-    .stamp {
-      position: relative;
-      top: auto;
-      right: auto;
-      justify-self: end;
-      margin-top: -1rem;
-    }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
 
-    .every a {
+  th {
+    padding: 0 1rem 0.5rem 0;
+    border-bottom: 1px solid var(--hairline);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-align: left;
+    color: var(--ink-faint);
+  }
+
+  td {
+    padding: 0.6rem 1rem 0.6rem 0;
+    border-bottom: 1px solid var(--hairline);
+    white-space: nowrap;
+  }
+
+  td a {
+    text-decoration: none;
+  }
+
+  .what,
+  .size {
+    color: var(--ink-soft);
+  }
+
+  .sum code {
+    color: var(--ink-faint);
+    font-size: var(--text-xs);
+  }
+
+  @media (max-width: 56rem) {
+    .platforms,
+    .commands {
       grid-template-columns: 1fr;
-      gap: 0.1rem;
-    }
-
-    .leader {
-      display: none;
     }
   }
 </style>

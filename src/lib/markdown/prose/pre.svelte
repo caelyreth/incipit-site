@@ -1,5 +1,5 @@
 <!--
-  Code, set as a specimen: its language in the margin, a quiet copy.
+  A code block: its language above it, and a copy button.
 -->
 <script lang="ts">
   import type { Snippet } from 'svelte'
@@ -32,11 +32,11 @@
   )
 </script>
 
-<figure class="specimen">
+<figure class="code">
   <figcaption>
     <span class="label">{shown}</span>
-    <button type="button" class="label copy" onclick={copy}>
-      {copied ? '✓' : 'copy'}
+    <button type="button" class="copy" onclick={copy}>
+      {copied ? 'Copied' : 'Copy'}
     </button>
   </figcaption>
   <pre
@@ -46,35 +46,40 @@
 </figure>
 
 <style>
-  .specimen {
-    position: relative;
-    margin: 1.6em 0;
-    padding: 0.9rem 1.1rem 1rem;
-    background: color-mix(in srgb, var(--inset) 70%, transparent);
-    border-left: 2px solid var(--halo-muted);
+  .code {
+    overflow: hidden;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    background: var(--inset);
   }
 
   figcaption {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    margin-bottom: 0.5rem;
+    height: 2rem;
+    padding: 0 0.4rem 0 0.9rem;
+    border-bottom: 1px solid var(--hairline);
   }
 
   .copy {
-    opacity: 0.6;
-    transition: opacity var(--normal) var(--glide);
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-size: var(--text-xs);
+    color: var(--ink-faint);
   }
 
-  .specimen:hover .copy,
-  .copy:focus-visible {
-    opacity: 1;
+  .copy:hover {
+    background: var(--subtle);
+    color: var(--ink-strong);
   }
 
   pre {
     margin: 0;
+    padding: 0.8rem 0.9rem;
     overflow-x: auto;
-    font-size: 0.84em;
-    line-height: 1.65;
+    font-size: var(--text-sm);
+    line-height: 1.6;
     background: none !important;
   }
 

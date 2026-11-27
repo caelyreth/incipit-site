@@ -1,244 +1,395 @@
 <script lang="ts">
-  import type { Attachment } from 'svelte/attachments'
-
   import PageMeta from '#lib/chrome/page-meta.svelte'
-  import Chapter from '#lib/home/chapter.svelte'
-  import Choice from '#lib/home/choice.svelte'
-  import CjkSpecimen from '#lib/home/cjk-specimen.svelte'
-  import FieldSpecimen from '#lib/home/field-specimen.svelte'
-  import FormulaSpecimen from '#lib/home/formula-specimen.svelte'
-  import Ledger from '#lib/home/ledger.svelte'
-  import { journal, sheets } from '#lib/home/samples.ts'
-  import ShapingSheet from '#lib/home/shaping-sheet.svelte'
-  import TitlePage from '#lib/home/title-page.svelte'
+  import { longDate } from '#lib/content/dates.ts'
+  import { fill } from '#lib/i18n/format.ts'
   import { localize } from '#lib/i18n/locales.ts'
   import { strings } from '#lib/i18n/strings.ts'
-  import { motion, reducedMotion } from '#lib/motion/gsap.ts'
-  import { reveal } from '#lib/motion/reveal.ts'
+  import Document from '#lib/markdown/document.svelte'
+  import InstallCommand from '#lib/release/install-command.svelte'
+  import { primaryFile, readerPlatform } from '#lib/release/platform.ts'
+  import type { Platform } from '#lib/release/platforms.ts'
+  import {
+    fileUrl,
+    installPowerShell,
+    installScript,
+    release,
+  } from '#lib/release/release.ts'
+  import Shot from '#lib/shots/shot.svelte'
 
   import type { PageProps } from './$types'
 
   let { data }: PageProps = $props()
   const t = $derived(strings(data.locale))
 
-  let marks = $state<'shown' | 'hidden'>('shown')
-  let typeset = $state(true)
+  let platform = $state<Platform>('macos')
+  $effect(() => {
+    platform = readerPlatform()
+  })
 
-  const closing: Attachment<HTMLElement> = (node) => {
-    if (reducedMotion()) return
-    const { gsap, SplitText } = motion()
-    const line = node.querySelector('[data-close]')
-    if (!line) return
-    const split = SplitText.create(line, { type: 'chars', mask: 'chars' })
-    const tween = gsap.from(split.chars, {
-      yPercent: 110,
-      duration: 1.1,
-      stagger: 0.035,
-      scrollTrigger: { trigger: node, start: 'top 75%', once: true },
-    })
-    return () => {
-      tween.scrollTrigger?.kill()
-      tween.kill()
-      split.revert()
-    }
-  }
+  const file = $derived(primaryFile(platform))
+  const downloadHref = $derived(
+    release.published && file
+      ? fileUrl(file)
+      : localize('/download', data.locale),
+  )
+  const command = $derived(
+    platform === 'windows' ? installPowerShell : installScript,
+  )
 </script>
 
 <PageMeta locale={data.locale} />
 
-<TitlePage locale={data.locale} />
+<section class="hero band">
+  <div class="intro">
+    <p class="label">{t.home.eyebrow}</p>
+    <h1>{t.home.title}</h1>
+    <p class="lede">{t.home.lede}</p>
+    <div class="actions">
+      <a class="button primary" href={downloadHref}>
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" />
+        </svg>
+        {fill(t.home.downloadFor, {
+          platform: t.download.platforms[platform],
+        })}
+      </a>
+      <a class="button" href={localize('/download', data.locale)}>
+        {t.home.otherPlatforms}
+      </a>
+    </div>
+  </div>
 
-<Chapter
-  id="chapter-i"
-  numeral="i"
-  title={t.home.shaping.title}
-  body={t.home.shaping.body}
->
-  {#snippet controls()}
-    <Choice
-      label={t.home.shaping.marks}
-      options={[
-        { value: 'shown', label: t.home.shaping.shown },
-        { value: 'hidden', label: t.home.shaping.hidden },
-      ]}
-      bind:value={marks}
-      caption={marks === 'shown'
-        ? t.home.shaping.shownCaption
-        : t.home.shaping.hiddenCaption}
-    />
-  {/snippet}
-  {#snippet specimen()}
-    <ShapingSheet
-      lines={sheets[data.locale]}
-      group={journal[data.locale]}
-      hidden={marks === 'hidden'}
-    />
-  {/snippet}
-</Chapter>
-
-<Chapter
-  id="chapter-ii"
-  numeral="ii"
-  title={t.home.cjk.title}
-  body={t.home.cjk.body}
-  flip
->
-  {#snippet controls()}
-    <Choice
-      label={t.home.cjk.typeset}
-      options={[
-        { value: 'set', label: t.home.cjk.typeset },
-        { value: 'typed', label: t.home.cjk.typed },
-      ]}
-      bind:value={
-        () => (typeset ? 'set' : 'typed'),
-        (value) => (typeset = value === 'set')
-      }
-    />
-  {/snippet}
-  {#snippet specimen()}
-    <CjkSpecimen
-      bind:typeset
-      labels={{
-        spacing: t.home.cjk.spacing,
-        punctuation: t.home.cjk.punctuation,
-      }}
-      count={t.home.cjk.count}
-    />
-  {/snippet}
-</Chapter>
-
-<Chapter
-  id="chapter-iii"
-  numeral="iii"
-  title={t.home.field.title}
-  body={t.home.field.body}
->
-  {#snippet specimen()}
-    <FieldSpecimen
-      locale={data.locale}
-      labels={{
-        search: t.home.field.search,
-        matches: t.home.field.matches,
-        pinned: t.home.field.pinned,
-        others: t.home.field.others,
-      }}
-    />
-  {/snippet}
-</Chapter>
-
-<Chapter
-  id="chapter-iv"
-  numeral="iv"
-  title={t.home.formulas.title}
-  body={t.home.formulas.body}
-  flip
->
-  {#snippet specimen()}
-    <FormulaSpecimen />
-  {/snippet}
-</Chapter>
-
-<Chapter
-  id="chapter-v"
-  numeral="v"
-  title={t.home.local.title}
-  body={t.home.local.body}
->
-  {#snippet specimen()}
-    <Ledger locale={data.locale} verified={t.home.local.verified} />
-  {/snippet}
-</Chapter>
-
-<section class="facts leaf">
-  <ul class="wide" {@attach reveal({ selector: 'li', stagger: 0.12 })}>
-    {#each t.home.local.facts as [head, line] (head)}
-      <li>
-        <h3>{head}</h3>
-        <p>{line}</p>
-      </li>
-    {/each}
-  </ul>
+  <aside class="install">
+    <p class="label">{t.home.terminal}</p>
+    <InstallCommand {command} copy={t.home.copy} copied={t.home.copied} />
+    <dl>
+      <div>
+        <dt>{t.home.facts.version}</dt>
+        <dd>
+          <a href={localize('/changelog', data.locale)}>{release.version}</a
+          >
+        </dd>
+      </div>
+      <div>
+        <dt>{t.home.facts.systems}</dt>
+        <dd>macOS · Windows · Linux</dd>
+      </div>
+      <div>
+        <dt>{t.home.facts.license}</dt>
+        <dd>
+          <a href="https://github.com/caelyreth/incipit">AGPL-3.0</a>
+        </dd>
+      </div>
+    </dl>
+  </aside>
 </section>
 
-<section class="closing" {@attach closing}>
-  <p class="close" data-close>{t.home.closing}</p>
-  <a class="begin" href={localize('/download', data.locale)}>
-    <span>{t.home.begin}</span>
-    <span aria-hidden="true">→</span>
-  </a>
+<section class="showcase">
+  <Shot
+    name="page"
+    alt={t.home.shots.page}
+    missing={t.shots.missing}
+    ratio="16 / 10"
+  />
+</section>
+
+<section class="band features">
+  {#each t.home.features as feature, index (feature.id)}
+    <article class="feature" class:flip={index % 2 === 1}>
+      <div class="text">
+        <h2>{feature.title}</h2>
+        <p>{feature.body}</p>
+      </div>
+      <Shot
+        name={feature.id}
+        alt={t.home.shots[feature.id]}
+        missing={t.shots.missing}
+        ratio="4 / 3"
+        caption
+      />
+    </article>
+  {/each}
+</section>
+
+<section class="band more">
+  <h2 class="label">{t.home.moreTitle}</h2>
+  <dl>
+    {#each t.home.more as [term, detail] (term)}
+      <div>
+        <dt>{term}</dt>
+        <dd>{detail}</dd>
+      </div>
+    {/each}
+  </dl>
+</section>
+
+<section class="band latest">
+  {#if data.latest}
+    <div class="changes">
+      <div class="head">
+        <h2 class="label">
+          {fill(t.home.changes, { version: data.latest.version })}
+        </h2>
+        <a href={localize('/changelog', data.locale)}
+          >{t.home.allChanges} →</a
+        >
+      </div>
+      <Document document={data.latest.document} class="compact" />
+    </div>
+  {/if}
+  {#if data.posts.length > 0}
+    <div class="posts">
+      <div class="head">
+        <h2 class="label">{t.home.fromBlog}</h2>
+        <a href={localize('/blog', data.locale)}>{t.home.allPosts} →</a>
+      </div>
+      <ul>
+        {#each data.posts as post (post.slug)}
+          <li>
+            <a href={localize(`/blog/${post.slug}`, data.locale)}>
+              <time datetime={post.date}
+                >{longDate(post.date, data.locale)}</time
+              >
+              <span class="title" lang={post.lang ?? undefined}
+                >{post.title}</span
+              >
+              <span class="description" lang={post.lang ?? undefined}>
+                {post.description}
+              </span>
+            </a>
+          </li>
+        {/each}
+      </ul>
+    </div>
+  {/if}
 </section>
 
 <style>
-  .facts ul {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+    gap: clamp(2rem, 5vw, 4rem);
+    padding-top: clamp(3rem, 7vw, 5rem);
+    padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .intro {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+
+  :global(:lang(ja)) .hero h1,
+  :global(:lang(zh-Hans)) .hero h1,
+  :global(:lang(zh-Hant)) .hero h1 {
+    font-size: clamp(2rem, 1.2rem + 2.8vw, 3.25rem);
+    letter-spacing: 0;
+    line-height: 1.2;
+  }
+
+  .lede {
+    max-width: 36rem;
+    font-size: var(--text-lg);
+    color: var(--ink-soft);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.25rem;
+  }
+
+  .actions svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .install {
+    display: grid;
+    gap: 0.6rem;
+    min-width: 0;
+  }
+
+  .install dl {
+    margin: 0.6rem 0 0;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .install dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--hairline);
+    font-size: var(--text-sm);
+  }
+
+  .install dt {
+    color: var(--ink-faint);
+  }
+
+  .install dd {
+    margin: 0;
+    color: var(--ink-strong);
+  }
+
+  .install dd a {
+    text-decoration: none;
+  }
+
+  .showcase {
+    padding: 0 var(--pad) clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .features {
+    display: grid;
+    gap: clamp(3rem, 6vw, 4.5rem);
+    border-top: 1px solid var(--hairline);
+  }
+
+  .feature {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+  }
+
+  .feature.flip .text {
+    order: 2;
+  }
+
+  .text {
+    display: grid;
+    gap: 0.75rem;
+    padding-top: 0.5rem;
+  }
+
+  .text h2 {
+    font-size: var(--text-2xl);
+  }
+
+  .text p {
+    color: var(--ink-soft);
+  }
+
+  .more dl {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.5rem;
-    margin: -4rem 0 0;
+    margin: 1.5rem 0 0;
+    border-top: 1px solid var(--hairline);
+    border-left: 1px solid var(--hairline);
+  }
+
+  .more div {
+    padding: 1.1rem 1.25rem 1.25rem;
+    border-right: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .more dt {
+    font-weight: 600;
+    color: var(--ink-strong);
+  }
+
+  .more dd {
+    margin: 0.3rem 0 0;
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+  }
+
+  .latest {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  .head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .head a {
+    font-size: var(--text-sm);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .posts ul {
+    display: grid;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .facts li {
-    padding-top: 1.1rem;
-    border-top: 1px solid var(--guide);
+  .posts li + li {
+    border-top: 1px solid var(--hairline);
   }
 
-  .facts h3 {
-    font-size: var(--step-1);
-    font-style: italic;
+  .posts a {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.75rem 0;
+    text-decoration: none;
   }
 
-  .facts p {
-    margin-top: 0.5rem;
-    font-size: var(--step--1);
+  time {
+    font-size: var(--text-xs);
+    color: var(--ink-faint);
+  }
+
+  .posts .title {
+    font-weight: 600;
+    color: var(--ink-strong);
+  }
+
+  .posts a:hover .title {
+    text-decoration: underline;
+    text-decoration-color: var(--halo);
+  }
+
+  .description {
+    font-size: var(--text-sm);
     color: var(--ink-soft);
   }
 
-  .closing {
-    display: grid;
-    justify-items: center;
-    gap: 2.4rem;
-    padding: clamp(8rem, 18vw, 14rem) var(--gutter) 0;
-    text-align: center;
-  }
-
-  .close {
-    font-size: var(--step-5);
-    font-weight: 300;
-    font-style: italic;
-    line-height: 1;
-    letter-spacing: -0.04em;
-    color: var(--ink-strong);
-    font-variation-settings: 'opsz' 72;
-  }
-
-  .begin {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.9rem;
-    padding: 0.85rem 1.4rem 0.85rem 1.6rem;
-    border-radius: 999px;
-    background: var(--ink-strong);
-    color: var(--ground);
-    font-family: var(--font-ui);
-    font-weight: 600;
-    text-decoration: none;
-    transition:
-      gap var(--panel) var(--settle),
-      background-color var(--normal) var(--glide);
-  }
-
-  .begin:hover {
-    gap: 1.3rem;
-    color: var(--ground);
-    background: var(--halo-strong);
-  }
-
-  @media (max-width: 52rem) {
-    .facts ul {
+  @media (max-width: 56rem) {
+    .hero,
+    .feature,
+    .latest {
       grid-template-columns: 1fr;
-      margin-top: 0;
+    }
+
+    .feature.flip .text {
+      order: 0;
+    }
+
+    .more dl {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .more dl {
+      grid-template-columns: 1fr;
     }
   }
 </style>

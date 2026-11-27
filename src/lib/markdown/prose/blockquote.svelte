@@ -23,36 +23,38 @@
 
 <style>
   blockquote {
-    position: relative;
-    margin: 1.6em 0;
-    padding-left: 1.4em;
-    font-style: italic;
-    color: var(--ink-strong);
-  }
-
-  blockquote::before {
-    content: '“';
-    position: absolute;
-    left: -0.1em;
-    top: -0.15em;
-    font-size: 2.6em;
-    line-height: 1;
-    color: var(--halo);
+    padding-left: 1em;
+    border-left: 2px solid var(--guide);
+    color: var(--ink-soft);
   }
 
   .note {
     display: grid;
-    grid-template-columns: 6.5rem 1fr;
-    gap: 1rem;
-    margin: 1.8em 0;
-    padding: 1rem 0;
-    border-block: 1px solid var(--hairline);
-    font-size: 0.94em;
+    gap: 0.35rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--halo-muted);
+    border-radius: 8px;
+    background: var(--halo-surface);
+    font-size: var(--text-sm);
   }
 
   .note .label {
-    padding-top: 0.35em;
     color: var(--halo);
+  }
+
+  .note.tip {
+    border-color: var(--life-muted);
+    background: var(--life-surface);
+  }
+
+  .note.tip .label {
+    color: var(--life);
+  }
+
+  .note.warning,
+  .note.caution {
+    border-color: var(--afterglow-muted);
+    background: var(--afterglow-surface);
   }
 
   .note.warning .label,
@@ -60,18 +62,7 @@
     color: var(--afterglow);
   }
 
-  .note.tip .label {
-    color: var(--life);
-  }
-
   .note :global(p + p) {
-    margin-top: 0.7em;
-  }
-
-  @media (max-width: 36rem) {
-    .note {
-      grid-template-columns: 1fr;
-      gap: 0.3rem;
-    }
+    margin-top: 0.6em;
   }
 </style>
