@@ -5,11 +5,10 @@
  * Bun run sync:app
  *
  * The changelog is read from ../neverland when it is checked out beside
- * this site, and otherwise from GitHub, with INCIPIT_REPO_TOKEN (a
- * fine-grained token that may read the repository's contents) while the
- * repository is private. The edition is read from the public feed; while
- * nothing is published there, the snapshot keeps the names the build will
- * give its files, marked unpublished.
+ * this site, otherwise from raw.githubusercontent.com (or the GitHub API
+ * when INCIPIT_REPO_TOKEN is set). The edition is read from the public
+ * feed; while nothing is published there, the snapshot keeps the names the
+ * build will give its files, marked unpublished.
  */
 import { existsSync } from 'node:fs'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
@@ -18,6 +17,7 @@ import { resolve } from 'node:path'
 const root = resolve(import.meta.dirname, '..')
 const app = resolve(root, '../neverland')
 const repository = 'caelyreth/incipit'
+const branch = 'main'
 const feed = 'https://incipit.updates.elm.fm'
 const data = 'https://incipit.data.elm.fm'
 
@@ -33,14 +33,19 @@ async function fetchChangelogFile(
   required: boolean,
 ): Promise<string | null> {
   const token = process.env.INCIPIT_REPO_TOKEN
-  const headers: Record<string, string> = {
-    Accept: 'application/vnd.github.raw+json',
-  }
-  if (token) headers.Authorization = `Bearer ${token}`
-  const response = await fetch(
-    `https://api.github.com/repos/${repository}/contents/changelogs/${filename}`,
-    { headers },
-  )
+  const response = token
+    ? await fetch(
+        `https://api.github.com/repos/${repository}/contents/changelogs/${filename}?ref=${branch}`,
+        {
+          headers: {
+            Accept: 'application/vnd.github.raw+json',
+            Authorization: `Bearer ${token}`,
+          },
+        },
+      )
+    : await fetch(
+        `https://raw.githubusercontent.com/${repository}/${branch}/changelogs/${filename}`,
+      )
   if (response.status === 404 && !required) return null
   if (!response.ok) {
     throw new Error(
