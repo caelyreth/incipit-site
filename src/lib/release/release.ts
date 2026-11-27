@@ -13,7 +13,7 @@ export interface ReleaseFile {
 
 export interface Release {
   readonly version: string
-  readonly channel: 'stable' | 'beta'
+  readonly channel: 'release' | 'prerelease'
   readonly date: string | null
   /**
    * Whether the files are on the data host yet.

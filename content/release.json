@@ -1,6 +1,6 @@
 {
   "version": "1.0.0-alpha.1",
-  "channel": "beta",
+  "channel": "prerelease",
   "date": null,
   "published": false,
   "base": "https://incipit.data.elm.fm",

@@ -90,7 +90,7 @@ function fileOf(line: string) {
 }
 
 async function latestManifest() {
-  return (await manifest('stable')) ?? manifest('beta')
+  return (await manifest('release')) ?? manifest('prerelease')
 }
 
 async function edition() {
@@ -102,7 +102,7 @@ async function edition() {
   const lines = (await sums.text()).split('\n')
   return {
     version: latest.version,
-    channel: latest.channel ?? 'beta',
+    channel: latest.channel ?? 'prerelease',
     date: latest.date ?? null,
     published: true,
     base: data,
