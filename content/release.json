@@ -1,0 +1,57 @@
+{
+  "version": "1.0.0-alpha.1",
+  "channel": "beta",
+  "date": null,
+  "published": false,
+  "base": "https://incipit.data.elm.fm",
+  "files": [
+    {
+      "platform": "macos",
+      "arch": "arm64",
+      "kind": "dmg",
+      "name": "incipit-1.0.0-alpha.1-arm64.dmg",
+      "size": null,
+      "sha256": null
+    },
+    {
+      "platform": "macos",
+      "arch": "amd64",
+      "kind": "dmg",
+      "name": "incipit-1.0.0-alpha.1-amd64.dmg",
+      "size": null,
+      "sha256": null
+    },
+    {
+      "platform": "windows",
+      "arch": "amd64",
+      "kind": "setup",
+      "name": "incipit-setup-1.0.0-alpha.1-amd64.exe",
+      "size": null,
+      "sha256": null
+    },
+    {
+      "platform": "windows",
+      "arch": "arm64",
+      "kind": "setup",
+      "name": "incipit-setup-1.0.0-alpha.1-arm64.exe",
+      "size": null,
+      "sha256": null
+    },
+    {
+      "platform": "linux",
+      "arch": "amd64",
+      "kind": "tarball",
+      "name": "incipit-1.0.0-alpha.1-linux-amd64.tar.gz",
+      "size": null,
+      "sha256": null
+    },
+    {
+      "platform": "linux",
+      "arch": "arm64",
+      "kind": "tarball",
+      "name": "incipit-1.0.0-alpha.1-linux-arm64.tar.gz",
+      "size": null,
+      "sha256": null
+    }
+  ]
+}
