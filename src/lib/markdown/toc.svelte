@@ -75,7 +75,7 @@
     top: 0.3rem;
     bottom: 0.3rem;
     width: 1px;
-    background: var(--halo);
+    background: var(--ink-strong);
     transform: scaleY(0);
     transition: transform var(--normal) var(--ease);
   }

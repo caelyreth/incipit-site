@@ -189,8 +189,7 @@
   }
 
   .platforms li.here {
-    border-color: var(--halo-muted);
-    box-shadow: 0 0 0 3px var(--halo-surface);
+    border-color: var(--track);
   }
 
   h2:not(.label) {

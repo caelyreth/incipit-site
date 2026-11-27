@@ -40,48 +40,42 @@
 <PageMeta locale={data.locale} />
 
 <section class="hero band">
-  <div class="intro">
-    <p class="label">{t.home.eyebrow}</p>
-    <h1>{t.home.title}</h1>
-    <p class="lede">{t.home.lede}</p>
-    <div class="actions">
-      <a class="button primary" href={downloadHref}>
-        <svg viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" />
-        </svg>
-        {fill(t.home.downloadFor, {
-          platform: t.download.platforms[platform],
-        })}
-      </a>
-      <a class="button" href={localize('/download', data.locale)}>
-        {t.home.otherPlatforms}
-      </a>
-    </div>
+  <p class="label">{t.home.eyebrow}</p>
+  <h1>{t.home.title}</h1>
+  <p class="lede">{t.home.lede}</p>
+  <div class="actions">
+    <a class="button primary" href={downloadHref}>
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" />
+      </svg>
+      {fill(t.home.downloadFor, {
+        platform: t.download.platforms[platform],
+      })}
+    </a>
+    <a class="button" href={localize('/download', data.locale)}>
+      {t.home.otherPlatforms}
+    </a>
   </div>
-
-  <aside class="install">
+  <dl class="facts">
+    <div>
+      <dt>{t.home.facts.version}</dt>
+      <dd>
+        <a href={localize('/changelog', data.locale)}>{release.version}</a>
+      </dd>
+    </div>
+    <div>
+      <dt>{t.home.facts.systems}</dt>
+      <dd>macOS · Windows · Linux</dd>
+    </div>
+    <div>
+      <dt>{t.home.facts.license}</dt>
+      <dd><a href="https://github.com/caelyreth/incipit">AGPL-3.0</a></dd>
+    </div>
+  </dl>
+  <div class="terminal">
     <p class="label">{t.home.terminal}</p>
     <InstallCommand {command} copy={t.home.copy} copied={t.home.copied} />
-    <dl>
-      <div>
-        <dt>{t.home.facts.version}</dt>
-        <dd>
-          <a href={localize('/changelog', data.locale)}>{release.version}</a
-          >
-        </dd>
-      </div>
-      <div>
-        <dt>{t.home.facts.systems}</dt>
-        <dd>macOS · Windows · Linux</dd>
-      </div>
-      <div>
-        <dt>{t.home.facts.license}</dt>
-        <dd>
-          <a href="https://github.com/caelyreth/incipit">AGPL-3.0</a>
-        </dd>
-      </div>
-    </dl>
-  </aside>
+  </div>
 </section>
 
 <section class="showcase">
@@ -94,8 +88,8 @@
 </section>
 
 <section class="band features">
-  {#each t.home.features as feature, index (feature.id)}
-    <article class="feature" class:flip={index % 2 === 1}>
+  {#each t.home.features as feature (feature.id)}
+    <article class="feature">
       <div class="text">
         <h2>{feature.title}</h2>
         <p>{feature.body}</p>
@@ -167,20 +161,15 @@
 <style>
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    align-items: end;
-    gap: clamp(2rem, 5vw, 4rem);
+    justify-items: center;
+    gap: 1.1rem;
     padding-top: clamp(3rem, 7vw, 5rem);
     padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
-  }
-
-  .intro {
-    display: grid;
-    justify-items: start;
-    gap: 1.25rem;
+    text-align: center;
   }
 
   .hero h1 {
+    max-width: 16ch;
     font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4rem);
     font-weight: 700;
     letter-spacing: -0.035em;
@@ -190,13 +179,14 @@
   :global(:lang(ja)) .hero h1,
   :global(:lang(zh-Hans)) .hero h1,
   :global(:lang(zh-Hant)) .hero h1 {
+    max-width: 14em;
     font-size: clamp(2rem, 1.2rem + 2.8vw, 3.25rem);
     letter-spacing: 0;
     line-height: 1.2;
   }
 
   .lede {
-    max-width: 36rem;
+    max-width: 38rem;
     font-size: var(--text-lg);
     color: var(--ink-soft);
   }
@@ -204,8 +194,9 @@
   .actions {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 0.6rem;
-    margin-top: 0.25rem;
+    margin-top: 0.4rem;
   }
 
   .actions svg {
@@ -218,37 +209,43 @@
     stroke-linejoin: round;
   }
 
-  .install {
-    display: grid;
-    gap: 0.6rem;
-    min-width: 0;
-  }
-
-  .install dl {
-    margin: 0.6rem 0 0;
-    border-top: 1px solid var(--hairline);
-  }
-
-  .install dl div {
+  .facts {
     display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.55rem 0;
-    border-bottom: 1px solid var(--hairline);
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 1.5rem;
+    margin: 0.2rem 0 0;
     font-size: var(--text-sm);
   }
 
-  .install dt {
+  .facts div {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .facts dt {
     color: var(--ink-faint);
   }
 
-  .install dd {
+  .facts dd {
     margin: 0;
-    color: var(--ink-strong);
+    color: var(--ink-soft);
   }
 
-  .install dd a {
+  .facts a {
     text-decoration: none;
+  }
+
+  .terminal {
+    display: grid;
+    gap: 0.5rem;
+    width: min(100%, 36rem);
+    margin-top: 1rem;
+    text-align: left;
+  }
+
+  .terminal .label {
+    text-align: center;
   }
 
   .showcase {
@@ -257,29 +254,28 @@
 
   .features {
     display: grid;
-    gap: clamp(3rem, 6vw, 4.5rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(1.5rem, 3vw, 2.5rem);
+    row-gap: clamp(2.5rem, 5vw, 3.5rem);
     border-top: 1px solid var(--hairline);
   }
 
+  /* Text over its picture; the pictures of a row start on one line. */
   .feature {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    align-items: start;
-    gap: clamp(1.5rem, 4vw, 3.5rem);
-  }
-
-  .feature.flip .text {
-    order: 2;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 1.25rem;
   }
 
   .text {
     display: grid;
-    gap: 0.75rem;
-    padding-top: 0.5rem;
+    align-content: start;
+    gap: 0.5rem;
   }
 
   .text h2 {
-    font-size: var(--text-2xl);
+    font-size: var(--text-xl);
   }
 
   .text p {
@@ -363,7 +359,7 @@
 
   .posts a:hover .title {
     text-decoration: underline;
-    text-decoration-color: var(--halo);
+    text-decoration-color: var(--ink-soft);
   }
 
   .description {
@@ -372,14 +368,9 @@
   }
 
   @media (max-width: 56rem) {
-    .hero,
-    .feature,
+    .features,
     .latest {
       grid-template-columns: 1fr;
-    }
-
-    .feature.flip .text {
-      order: 0;
     }
 
     .more dl {

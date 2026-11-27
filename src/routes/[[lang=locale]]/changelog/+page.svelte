@@ -20,43 +20,47 @@
   <p>{t.changelog.lede}</p>
 </header>
 
-{#each data.editions as edition (edition.version)}
-  <section class="band edition" id={`v${edition.version}`}>
-    <h2><a href={`#v${edition.version}`}>{edition.version}</a></h2>
-    <div lang="en">
-      <Document document={edition.document} />
-    </div>
-  </section>
-{/each}
+<div class="with-index">
+  <nav class="index" aria-label={t.changelog.title}>
+    <ol>
+      {#each data.editions as edition (edition.version)}
+        <li><a href={`#v${edition.version}`}>{edition.version}</a></li>
+      {/each}
+    </ol>
+  </nav>
+
+  <div class="editions" lang="en">
+    {#each data.editions as edition (edition.version)}
+      <section class="edition" id={`v${edition.version}`}>
+        <h2><a href={`#v${edition.version}`}>{edition.version}</a></h2>
+        <Document document={edition.document} />
+      </section>
+    {/each}
+  </div>
+</div>
 
 <style>
+  .index a {
+    font-family: var(--font-mono);
+  }
+
   .edition {
-    display: grid;
-    grid-template-columns: 12rem minmax(0, 1fr);
-    gap: 2rem;
+    scroll-margin-top: calc(var(--header) + 1.5rem);
+  }
+
+  .edition + .edition {
+    margin-top: 2.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--hairline);
   }
 
   h2 {
-    position: sticky;
-    top: calc(var(--header) + 2rem);
-    align-self: start;
+    margin-bottom: 1rem;
     font-family: var(--font-mono);
-    font-size: var(--text-base);
-    font-weight: 600;
+    font-size: var(--text-xl);
   }
 
   h2 a {
     text-decoration: none;
-  }
-
-  @media (max-width: 48rem) {
-    .edition {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-
-    h2 {
-      position: static;
-    }
   }
 </style>

@@ -32,14 +32,14 @@
     display: grid;
     gap: 0.35rem;
     padding: 0.85rem 1rem;
-    border: 1px solid var(--halo-muted);
+    border: 1px solid var(--hairline);
     border-radius: 8px;
-    background: var(--halo-surface);
+    background: var(--inset);
     font-size: var(--text-sm);
   }
 
   .note .label {
-    color: var(--halo);
+    color: var(--ink-soft);
   }
 
   .note.tip {

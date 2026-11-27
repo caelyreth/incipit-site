@@ -85,7 +85,7 @@
 
   a:hover .title {
     text-decoration: underline;
-    text-decoration-color: var(--halo);
+    text-decoration-color: var(--ink-soft);
   }
 
   .description {

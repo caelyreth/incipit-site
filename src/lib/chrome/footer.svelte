@@ -24,7 +24,7 @@
     ['download', 'welcome', 'docs', 'changelog'].includes(section.id),
   )
   const more = sections.filter((section) =>
-    ['blog', 'faq', 'support'].includes(section.id),
+    ['blog', 'faq', 'donate'].includes(section.id),
   )
 </script>
 
@@ -104,9 +104,6 @@
    */
   .footer {
     --edge-surface: var(--footer-surface);
-    --edge-rule: transparent;
-    --footer-surface: var(--halo-strong);
-    --footer-ink: var(--sheet);
     --footer-secondary: color-mix(
       in oklab,
       var(--footer-ink) 78%,

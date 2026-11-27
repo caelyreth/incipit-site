@@ -122,12 +122,12 @@
   }
 
   h1 {
-    font-size: var(--text-3xl);
-    letter-spacing: -0.025em;
+    font-size: var(--text-2xl);
+    letter-spacing: -0.02em;
   }
 
   .lede {
-    margin: 0.75rem 0 2rem;
+    margin: 0.4rem 0 1.75rem;
     max-width: var(--measure);
     font-size: var(--text-lg);
     color: var(--ink-soft);

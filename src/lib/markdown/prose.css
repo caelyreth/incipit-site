@@ -56,11 +56,11 @@
 .prose a {
   color: var(--ink-strong);
   text-decoration: underline;
-  text-decoration-color: var(--halo-muted);
+  text-decoration-color: var(--guide);
 }
 
 .prose a:hover {
-  text-decoration-color: var(--halo);
+  text-decoration-color: var(--ink-soft);
 }
 
 .prose :not(pre) > code {
@@ -102,7 +102,7 @@
 
 .prose .task-list-item-checkbox {
   margin: 0 0.5em 0 0;
-  accent-color: var(--halo);
+  accent-color: var(--ink-soft);
   vertical-align: -0.1em;
 }
 

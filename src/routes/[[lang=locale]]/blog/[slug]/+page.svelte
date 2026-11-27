@@ -4,11 +4,13 @@
   import { localize } from '#lib/i18n/locales.ts'
   import { strings } from '#lib/i18n/strings.ts'
   import Document from '#lib/markdown/document.svelte'
+  import Toc from '#lib/markdown/toc.svelte'
 
   import type { PageProps } from './$types'
 
   let { data }: PageProps = $props()
   const t = $derived(strings(data.locale))
+  const links = $derived(data.post.document.meta.toc?.links ?? [])
 </script>
 
 <PageMeta
@@ -17,84 +19,76 @@
   description={data.post.description}
 />
 
-<article class="post" lang={data.post.fallback ? 'en' : undefined}>
-  <header>
-    <a class="back" href={localize('/blog', data.locale)}>← {t.blog.back}</a
-    >
+<header class="page-head">
+  <a class="back" href={localize('/blog', data.locale)}>← {t.blog.back}</a>
+  <h1 lang={data.post.fallback ? 'en' : undefined}>{data.post.title}</h1>
+  <p>
     <time datetime={data.date}>{longDate(data.date, data.locale)}</time>
-    <h1>{data.post.title}</h1>
     {#if data.post.description}
-      <p class="lede">{data.post.description}</p>
-    {/if}
-  </header>
-
-  {#key data.post.slug}
-    <Document document={data.post.document} />
-  {/key}
-
-  <nav class="around">
-    {#if data.newer}
-      <a href={localize(`/blog/${data.newer.slug}`, data.locale)}>
-        <span class="label">{t.blog.newer}</span>
-        {data.newer.title}
-      </a>
-    {/if}
-    {#if data.older}
-      <a
-        class="older"
-        href={localize(`/blog/${data.older.slug}`, data.locale)}
+      · <span lang={data.post.fallback ? 'en' : undefined}
+        >{data.post.description}</span
       >
-        <span class="label">{t.blog.older}</span>
-        {data.older.title}
-      </a>
     {/if}
-  </nav>
-</article>
+  </p>
+</header>
+
+<div class="post">
+  <article lang={data.post.fallback ? 'en' : undefined}>
+    {#key data.post.slug}
+      <Document document={data.post.document} />
+    {/key}
+
+    <nav class="around">
+      {#if data.newer}
+        <a href={localize(`/blog/${data.newer.slug}`, data.locale)}>
+          <span class="label">{t.blog.newer}</span>
+          {data.newer.title}
+        </a>
+      {/if}
+      {#if data.older}
+        <a
+          class="older"
+          href={localize(`/blog/${data.older.slug}`, data.locale)}
+        >
+          <span class="label">{t.blog.older}</span>
+          {data.older.title}
+        </a>
+      {/if}
+    </nav>
+  </article>
+
+  {#if links.length > 1}
+    <aside class="toc">
+      <Toc label={t.docs.onThisPage} {links} />
+    </aside>
+  {/if}
+</div>
 
 <style>
-  .post {
-    display: grid;
-    justify-items: start;
-    padding: clamp(2rem, 5vw, 3.5rem) var(--pad) 4rem;
-  }
-
-  .post > :global(*) {
-    width: min(100%, var(--measure));
-    margin-inline: auto;
-  }
-
-  header {
-    display: grid;
-    gap: 0.6rem;
-    margin-bottom: 2.5rem;
-  }
-
   .back {
     font-size: var(--text-sm);
+    color: var(--ink-soft);
     text-decoration: none;
-    color: var(--ink-soft);
   }
 
-  time {
-    margin-top: 1rem;
-    font-size: var(--text-sm);
-    color: var(--ink-faint);
+  .post {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 13rem;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    padding: clamp(1.75rem, 4vw, 2.5rem) var(--pad) 4rem;
   }
 
-  h1 {
-    font-size: var(--text-3xl);
-    letter-spacing: -0.025em;
-  }
-
-  .lede {
-    font-size: var(--text-lg);
-    color: var(--ink-soft);
+  .toc {
+    position: sticky;
+    top: calc(var(--header) + 1.5rem);
+    align-self: start;
   }
 
   .around {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
+    max-width: var(--measure);
     margin-top: 3rem;
   }
 
@@ -109,8 +103,22 @@
     text-decoration: none;
   }
 
+  .around a:hover {
+    border-color: var(--guide);
+  }
+
   .around .older {
     grid-column: 2;
     text-align: right;
+  }
+
+  @media (max-width: 56rem) {
+    .post {
+      grid-template-columns: 1fr;
+    }
+
+    .toc {
+      display: none;
+    }
   }
 </style>

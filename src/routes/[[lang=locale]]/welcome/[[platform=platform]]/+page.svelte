@@ -29,36 +29,67 @@
   <p>{t.welcome.lede}</p>
 </header>
 
-<section class="band install">
-  <div class="tabs" role="tablist" aria-label={t.welcome.choose}>
-    {#each platforms as option (option)}
-      <a
-        role="tab"
-        href={localize(`/welcome/${option}`, data.locale)}
-        aria-selected={platform === option}
-        aria-controls="install-steps"
-        data-sveltekit-noscroll
-        onclick={(event) => {
-          event.preventDefault()
-          chosen = option
-          history.replaceState(history.state, '', event.currentTarget.href)
-        }}
-      >
-        {t.download.platforms[option]}
-      </a>
-    {/each}
-  </div>
+<div class="welcome">
+  <section class="install">
+    <div class="tabs" role="tablist" aria-label={t.welcome.choose}>
+      {#each platforms as option (option)}
+        <a
+          role="tab"
+          href={localize(`/welcome/${option}`, data.locale)}
+          aria-selected={platform === option}
+          aria-controls="install-steps"
+          data-sveltekit-noscroll
+          onclick={(event) => {
+            event.preventDefault()
+            chosen = option
+            history.replaceState(
+              history.state,
+              '',
+              event.currentTarget.href,
+            )
+          }}
+        >
+          {t.download.platforms[option]}
+        </a>
+      {/each}
+    </div>
 
-  <div class="steps" id="install-steps" role="tabpanel">
-    <Document document={data.install[platform]} />
-  </div>
-</section>
+    <div class="steps" id="install-steps" role="tabpanel">
+      <Document document={data.install[platform]} />
+    </div>
+  </section>
 
-<section class="band">
-  <Document document={data.first} />
-</section>
+  <section class="first">
+    <Document document={data.first} />
+  </section>
+</div>
 
 <style>
+  /* Installing on one side, the first run on the other: both in sight. */
+  .welcome {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 3rem);
+    padding: clamp(1.75rem, 3.5vw, 2.75rem) var(--pad) 4rem;
+  }
+
+  .first {
+    padding-left: clamp(2rem, 4vw, 3rem);
+    border-left: 1px solid var(--hairline);
+  }
+
+  @media (max-width: 60rem) {
+    .welcome {
+      grid-template-columns: 1fr;
+    }
+
+    .first {
+      padding: 2rem 0 0;
+      border-top: 1px solid var(--hairline);
+      border-left: 0;
+    }
+  }
+
   .tabs {
     display: inline-flex;
     gap: 0.25rem;
@@ -90,7 +121,7 @@
     font-size: var(--text-xl);
   }
 
-  .band :global(.prose h1) {
+  .first :global(.prose h1) {
     display: block;
     margin-bottom: 1rem;
     font-size: var(--text-2xl);

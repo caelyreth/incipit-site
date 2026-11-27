@@ -14,7 +14,7 @@
 <style>
   .margin-note {
     padding: 0.75rem 1rem;
-    border-left: 2px solid var(--halo-muted);
+    border-left: 2px solid var(--guide);
     background: var(--inset);
     font-size: var(--text-sm);
     color: var(--ink-soft);

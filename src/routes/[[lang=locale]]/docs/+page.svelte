@@ -36,33 +36,31 @@
 
 <style>
   .chapters {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
     margin: 0;
     padding: 0;
     list-style: none;
+    border-top: 1px solid var(--hairline);
+  }
+
+  li {
+    border-bottom: 1px solid var(--hairline);
   }
 
   a {
     display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0.25rem 1rem;
-    height: 100%;
-    padding: 1.2rem 1.3rem;
-    border: 1px solid var(--hairline);
-    border-radius: var(--radius);
-    background: var(--raised);
+    grid-template-columns: 2.5rem minmax(0, 16rem) minmax(0, 1fr);
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.95rem 0.5rem;
     text-decoration: none;
-    transition: border-color var(--quick);
+    transition: background-color var(--quick);
   }
 
   a:hover {
-    border-color: var(--guide);
+    background: var(--inset);
   }
 
   .number {
-    grid-row: span 2;
     font-family: var(--font-mono);
     font-size: var(--text-sm);
     color: var(--ink-faint);
@@ -78,9 +76,14 @@
     color: var(--ink-soft);
   }
 
-  @media (max-width: 48rem) {
-    .chapters {
-      grid-template-columns: 1fr;
+  @media (max-width: 40rem) {
+    a {
+      grid-template-columns: 2rem minmax(0, 1fr);
+      gap: 0.2rem 0.75rem;
+    }
+
+    .description {
+      grid-column: 2;
     }
   }
 </style>
