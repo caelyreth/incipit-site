@@ -46,7 +46,6 @@ export const zhHant: Strings = {
     missing: '截圖待補',
   },
   home: {
-    eyebrow: '寫作應用 · macOS、Windows、Linux',
     title: '為桌面而做的極簡寫作應用',
     lede: '以邊寫邊成形的 Markdown 寫作。所有文稿都保存在你自己電腦上的筆記本裡：不需帳號，沒有雲端，也不用註冊。',
     downloadFor: '下載 {platform} 版',

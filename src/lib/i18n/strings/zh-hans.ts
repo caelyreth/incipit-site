@@ -46,7 +46,6 @@ export const zhHans: Strings = {
     missing: '截图待补',
   },
   home: {
-    eyebrow: '写作应用 · macOS、Windows、Linux',
     title: '为桌面而做的极简写作应用',
     lede: '用边写边成形的 Markdown 写作。所有文稿都保存在你自己电脑上的笔记本里：无需账号，没有云端，也不用注册。',
     downloadFor: '下载 {platform} 版',

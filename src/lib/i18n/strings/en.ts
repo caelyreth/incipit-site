@@ -44,7 +44,6 @@ export const en = {
     missing: 'Screenshot to come',
   },
   home: {
-    eyebrow: 'Writing app · macOS, Windows, Linux',
     title: 'A minimalist writing app for the desktop',
     lede: 'Write in Markdown that takes its shape as you type. Keep every sheet in a notebook on your own computer: no account, no cloud, nothing to sign up for.',
     downloadFor: 'Download for {platform}',

@@ -46,7 +46,6 @@ export const ja: Strings = {
     missing: 'スクリーンショット準備中',
   },
   home: {
-    eyebrow: '執筆アプリ · macOS、Windows、Linux',
     title: 'デスクトップのための、ミニマルな執筆アプリ',
     lede: '入力したそばから形になる Markdown で書けます。すべてのシートは自分のコンピュータ上のノートブックに。アカウントもクラウドも登録も不要です。',
     downloadFor: '{platform} 版をダウンロード',

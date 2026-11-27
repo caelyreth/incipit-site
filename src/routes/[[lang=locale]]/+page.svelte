@@ -98,52 +98,56 @@
 <PageMeta locale={data.locale} />
 
 <section class="hero band rise">
-  <p class="label">{t.home.eyebrow}</p>
-  <h1>{t.home.title}</h1>
-  <p class="lede">{t.home.lede}</p>
-  <div class="actions">
-    <a class="button primary" href={downloadHref}>
-      <Download size={15} strokeWidth={1.85} aria-hidden="true" />
-      {fill(t.home.downloadFor, {
-        platform: t.download.platforms[platform],
-      })}
-    </a>
-    <a class="button" href={localize('/download', data.locale)}>
-      <Layers size={15} strokeWidth={1.75} aria-hidden="true" />
-      {t.home.otherPlatforms}
-    </a>
+  <div class="intro">
+    <h1>{t.home.title}</h1>
+    <p class="lede">{t.home.lede}</p>
   </div>
-  <dl class="facts">
-    <div>
-      <dt>
-        <Tag size={13} strokeWidth={1.75} aria-hidden="true" />
-        {t.home.facts.version}
-      </dt>
-      <dd>
-        <a href={localize('/changelog', data.locale)}>{release.version}</a>
-      </dd>
+  <div class="get">
+    <div class="actions">
+      <a class="button primary" href={downloadHref}>
+        <Download size={15} strokeWidth={1.85} aria-hidden="true" />
+        {fill(t.home.downloadFor, {
+          platform: t.download.platforms[platform],
+        })}
+      </a>
+      <a class="button" href={localize('/download', data.locale)}>
+        <Layers size={15} strokeWidth={1.75} aria-hidden="true" />
+        {t.home.otherPlatforms}
+      </a>
     </div>
-    <div>
-      <dt>
-        <Monitor size={13} strokeWidth={1.75} aria-hidden="true" />
-        {t.home.facts.systems}
-      </dt>
-      <dd>macOS · Windows · Linux</dd>
+    <div class="terminal">
+      <p class="label">
+        <Terminal size={13} strokeWidth={1.75} aria-hidden="true" />
+        {t.home.terminal}
+      </p>
+      <InstallCommand {command} copy={t.home.copy} copied={t.home.copied} />
     </div>
-    <div>
-      <dt>
-        <Scale size={13} strokeWidth={1.75} aria-hidden="true" />
-        {t.home.facts.license}
-      </dt>
-      <dd><a href="https://github.com/caelyreth/incipit">AGPL-3.0</a></dd>
-    </div>
-  </dl>
-  <div class="terminal">
-    <p class="label">
-      <Terminal size={13} strokeWidth={1.75} aria-hidden="true" />
-      {t.home.terminal}
-    </p>
-    <InstallCommand {command} copy={t.home.copy} copied={t.home.copied} />
+    <dl class="facts">
+      <div>
+        <dt>
+          <Tag size={13} strokeWidth={1.75} aria-hidden="true" />
+          <span class="sr-only">{t.home.facts.version}</span>
+        </dt>
+        <dd>
+          <a href={localize('/changelog', data.locale)}>{release.version}</a
+          >
+        </dd>
+      </div>
+      <div>
+        <dt>
+          <Monitor size={13} strokeWidth={1.75} aria-hidden="true" />
+          <span class="sr-only">{t.home.facts.systems}</span>
+        </dt>
+        <dd>macOS · Windows · Linux</dd>
+      </div>
+      <div>
+        <dt>
+          <Scale size={13} strokeWidth={1.75} aria-hidden="true" />
+          <span class="sr-only">{t.home.facts.license}</span>
+        </dt>
+        <dd><a href="https://github.com/caelyreth/incipit">AGPL-3.0</a></dd>
+      </div>
+    </dl>
   </div>
 </section>
 
@@ -315,89 +319,97 @@
 </section>
 
 <style>
+  /* Says what it is on the left, how to get it on the right, so the
+     screenshot below starts within the first screen. */
   .hero {
     display: grid;
-    justify-items: center;
-    gap: 1.1rem;
-    padding-top: clamp(3rem, 7vw, 5rem);
-    padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
-    text-align: center;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 1.75rem clamp(2rem, 5vw, 4rem);
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+    padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  }
+
+  .intro {
+    display: grid;
+    gap: 1rem;
   }
 
   .hero h1 {
-    max-width: 16ch;
-    font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4rem);
+    font-size: clamp(2.25rem, 1.3rem + 2.8vw, 3.5rem);
     font-weight: 700;
     letter-spacing: -0.035em;
     line-height: 1.05;
+    text-wrap: balance;
   }
 
   :global(:lang(ja)) .hero h1,
   :global(:lang(zh-Hans)) .hero h1,
   :global(:lang(zh-Hant)) .hero h1 {
-    max-width: 14em;
-    font-size: clamp(2rem, 1.2rem + 2.8vw, 3.25rem);
+    font-size: clamp(1.9rem, 1.2rem + 2.2vw, 2.9rem);
     letter-spacing: 0;
     line-height: 1.2;
   }
 
   .lede {
-    max-width: 38rem;
+    max-width: 36rem;
     font-size: var(--text-lg);
     color: var(--ink-soft);
+  }
+
+  .get {
+    display: grid;
+    gap: 1rem;
   }
 
   .actions {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: 0.6rem;
-    margin-top: 0.4rem;
+  }
+
+  .terminal {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .terminal .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
   }
 
   .facts {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.4rem 1.5rem;
-    margin: 0.2rem 0 0;
+    gap: 0.3rem 1.25rem;
+    margin: 0;
     font-size: var(--text-sm);
+    color: var(--ink-soft);
   }
 
   .facts div {
     display: flex;
-    gap: 0.4rem;
+    align-items: center;
+    gap: 0.35rem;
   }
 
   .facts dt {
     display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    color: var(--ink-soft);
   }
 
   .facts dd {
     margin: 0;
-    color: var(--ink-soft);
   }
 
   .facts a {
     text-decoration: none;
   }
 
-  .terminal {
-    display: grid;
-    gap: 0.5rem;
-    width: min(100%, 36rem);
-    margin-top: 1rem;
-    text-align: left;
-  }
-
-  .terminal .label {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem;
+  @media (max-width: 56rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   .showcase {
