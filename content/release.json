@@ -4,6 +4,7 @@
   "date": null,
   "published": false,
   "base": "https://incipit.data.elm.fm",
+  "filesBase": "https://incipit.data.elm.fm/releases/v1.0.0-alpha.1",
   "files": [
     {
       "platform": "macos",

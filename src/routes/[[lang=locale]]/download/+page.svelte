@@ -21,6 +21,7 @@
   } from '#lib/release/platform.ts'
   import { platforms, type Platform } from '#lib/release/platforms.ts'
   import {
+    checksumsUrl,
     fileUrl,
     installPowerShell,
     installScript,
@@ -159,7 +160,7 @@
       {t.download.files}
     </h2>
     {#if release.published}
-      <a href={`${release.base}/SHA256SUMS`}>{t.download.checksums}</a>
+      <a href={checksumsUrl}>{t.download.checksums}</a>
     {/if}
   </div>
   <div class="table">

@@ -20,6 +20,7 @@ export interface Release {
    */
   readonly published: boolean
   readonly base: string
+  readonly filesBase?: string
   readonly files: readonly ReleaseFile[]
 }
 
@@ -30,9 +31,14 @@ export interface Release {
  */
 export const release = snapshot as Release
 
+export const filesBase =
+  release.filesBase ?? `${release.base}/releases/v${release.version}`
+
 export function fileUrl(file: ReleaseFile) {
-  return `${release.base}/${file.name}`
+  return `${filesBase}/${file.name}`
 }
+
+export const checksumsUrl = `${filesBase}/SHA256SUMS`
 
 export const installScript = `curl -fsSL ${release.base}/install.sh | sh`
 export const installPowerShell = `irm ${release.base}/install.ps1 | iex`

@@ -69,6 +69,17 @@ interface Manifest {
   readonly version: string
   readonly date?: string
   readonly channel?: string
+  readonly artifact?: {
+    readonly url?: string
+  }
+}
+
+function filesBaseFor(latest: Manifest): string {
+  const url = latest.artifact?.url
+  if (url) {
+    return new URL('.', url).href.replace(/\/$/, '')
+  }
+  return `${data}/releases/v${encodeURIComponent(latest.version)}`
 }
 
 async function manifest(channel: string): Promise<Manifest | null> {
@@ -99,18 +110,23 @@ function classify(name: string) {
   return null
 }
 
-async function size(name: string) {
-  const response = await fetch(`${data}/${name}`, { method: 'HEAD' })
+async function size(base: string, name: string) {
+  const response = await fetch(`${base}/${name}`, { method: 'HEAD' })
   const length = response.headers.get('content-length')
   return length ? Number(length) : null
 }
 
-function fileOf(line: string) {
+function fileOf(base: string, line: string) {
   const [sha256 = '', name = ''] = line.trim().split(/\s+\*?/)
   const kind = classify(name)
   if (!sha256 || !kind) return []
   return [
-    size(name).then((bytes) => ({ ...kind, name, size: bytes, sha256 })),
+    size(base, name).then((bytes) => ({
+      ...kind,
+      name,
+      size: bytes,
+      sha256,
+    })),
   ]
 }
 
@@ -119,11 +135,11 @@ async function latestManifest() {
 }
 
 async function edition() {
-  const [latest, sums] = await Promise.all([
-    latestManifest(),
-    fetch(`${data}/SHA256SUMS`),
-  ])
-  if (!latest || !sums.ok) return null
+  const latest = await latestManifest()
+  if (!latest) return null
+  const filesBase = filesBaseFor(latest)
+  const sums = await fetch(`${filesBase}/SHA256SUMS`)
+  if (!sums.ok) return null
   const lines = (await sums.text()).split('\n')
   return {
     version: latest.version,
@@ -131,7 +147,10 @@ async function edition() {
     date: latest.date ?? null,
     published: true,
     base: data,
-    files: await Promise.all(lines.flatMap(fileOf)),
+    filesBase,
+    files: await Promise.all(
+      lines.flatMap((line) => fileOf(filesBase, line)),
+    ),
   }
 }
 
