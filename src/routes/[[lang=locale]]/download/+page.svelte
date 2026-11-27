@@ -232,7 +232,9 @@
         <a href={release.published ? fileUrl(entry) : welcome}>
           <span class="where">
             {t.download.platforms[entry.platform]}
-            <em>{t.download.arches[entry.platform][entry.arch]}</em>
+            <span class="arch"
+              >{t.download.arches[entry.platform][entry.arch]}</span
+            >
           </span>
           <span class="leader" aria-hidden="true"></span>
           <code>{entry.name}</code>
@@ -550,7 +552,8 @@
     text-decoration: none;
   }
 
-  .where em {
+  .where .arch {
+    font-style: italic;
     margin-left: 0.4rem;
     color: var(--ink-soft);
   }

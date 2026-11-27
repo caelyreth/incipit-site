@@ -49,7 +49,7 @@
             <span class="leader" aria-hidden="true"></span>
             <span class="note">
               {way.note[data.locale]}
-              <em class="label">{t.support.soon}</em>
+              <span class="label pending">{t.support.soon}</span>
             </span>
           </span>
         {/if}
@@ -128,7 +128,7 @@
     text-align: right;
   }
 
-  .note em {
+  .note .pending {
     display: block;
     margin-top: 0.2rem;
     font-style: normal;

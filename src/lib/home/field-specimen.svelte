@@ -360,6 +360,12 @@
       filter var(--scene) var(--glide);
   }
 
+  @media (max-width: 40rem) {
+    .card {
+      width: calc(50% - 1.7rem);
+    }
+  }
+
   .card.resting {
     opacity: 0.38;
     filter: saturate(0.4);

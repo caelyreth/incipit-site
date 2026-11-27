@@ -66,4 +66,10 @@
     box-shadow: 0 0 0 0.5px color-mix(in srgb, black 12%, transparent);
     transition: height 160ms linear;
   }
+
+  @media (max-width: 48rem) {
+    .ribbon {
+      display: none;
+    }
+  }
 </style>

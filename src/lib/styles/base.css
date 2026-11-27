@@ -287,6 +287,20 @@ kbd {
   grid-column: text;
 }
 
+/*
+ * On a narrow page the margins fold away: the measure takes the whole
+ * width, as it would otherwise share it evenly with the margins.
+ */
+@media (max-width: 48rem) {
+  .leaf {
+    grid-template-columns:
+      [full-start] var(--gutter)
+      [wide-start text-start] minmax(0, 1fr)
+      [text-end wide-end] var(--gutter)
+      [full-end];
+  }
+}
+
 .leaf > .wide {
   grid-column: wide;
 }
@@ -304,4 +318,30 @@ kbd {
     transition-duration: 1ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Japanese headings break between phrases, never inside a word. */
+:lang(ja) :is(h1, h2, h3, p.dek, .slogan) {
+  word-break: auto-phrase;
+}
+
+/*
+ * CJK has no italic. On a page in Chinese or Japanese, what is italic
+ * elsewhere stands upright, and emphasis takes the marks its own
+ * typography uses: sesame beside Japanese, dots beneath Chinese.
+ */
+:lang(ja) *,
+:lang(zh-Hans) *,
+:lang(zh-Hant) * {
+  font-style: normal !important;
+}
+
+:lang(ja) em {
+  text-emphasis: filled sesame;
+}
+
+:lang(zh-Hans) em,
+:lang(zh-Hant) em {
+  text-emphasis: filled dot;
+  text-emphasis-position: under right;
 }
