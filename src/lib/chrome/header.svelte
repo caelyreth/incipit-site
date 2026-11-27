@@ -107,7 +107,7 @@
         rel="noreferrer"
       >
         <Star size={14} strokeWidth={1.85} aria-hidden="true" />
-        {t.chrome.star}
+        <span class="name">{t.chrome.star}</span>
       </a>
 
       <a
@@ -301,6 +301,30 @@
 
     .pages a[aria-current='page']::after {
       display: none;
+    }
+  }
+
+  /* On a phone, Star keeps only its icon, so the menu button still fits. */
+  @media (max-width: 30rem) {
+    .bar {
+      gap: 0.75rem;
+    }
+
+    .tools {
+      gap: 0.25rem;
+    }
+
+    .star {
+      padding-inline: 0.55rem;
+    }
+
+    .star .name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
   }
 </style>
