@@ -1,7 +1,7 @@
-# A supporter license
+# Support
 
-Incipit is free, and whole. There is no paid tier, no feature behind a key, and nothing in the app that changes if you pay. That is the point of it.
+Incipit is free software. There is no paid tier, no feature behind a key, and nothing in the app changes if you pay.
 
-But it is made by one person, with time and care that have to come from somewhere. If Incipit has earned a place on your computer, you can help it along. In return you get a **supporter license**: something that looks like a license and isn’t one. It unlocks nothing. It is a numbered bookplate, made out to you, that says you helped. Print it, keep it, or never look at it again.
+It is made by one person. If it is useful to you, a contribution helps pay for the time it takes: fixing bugs, testing each release on three systems, and keeping the guide and translations up to date.
 
-It is on trust, as old subscription lists were. Give what you like, in whichever of the ways below suits you, then make out your plate. Nobody checks.
+You can also help without money: report a bug, suggest a change, or tell someone who might like it.
