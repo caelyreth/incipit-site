@@ -47,7 +47,7 @@
     release,
   } from '#lib/release/release.ts'
   import Shot from '#lib/shots/shot.svelte'
-  import { scrollReveal, scrollStagger, staggerIn } from '#lib/ui/motion.ts'
+  import { scrollStagger } from '#lib/ui/motion.ts'
 
   import type { PageProps } from './$types'
 
@@ -97,14 +97,7 @@
 
 <PageMeta locale={data.locale} />
 
-<section
-  class="hero band"
-  {@attach staggerIn(':scope > *', {
-    y: 14,
-    stagger: 0.055,
-    duration: 0.52,
-  })}
->
+<section class="hero band rise">
   <p class="label">{t.home.eyebrow}</p>
   <h1>{t.home.title}</h1>
   <p class="lede">{t.home.lede}</p>
@@ -154,12 +147,10 @@
   </div>
 </section>
 
-<section
-  class="showcase"
-  {@attach scrollReveal({ y: 20, scale: 0.988, duration: 0.65 })}
->
+<section class="showcase">
   <Shot
     name="page"
+    priority
     alt={t.home.shots.page}
     missing={t.shots.missing}
     ratio="16 / 10"
