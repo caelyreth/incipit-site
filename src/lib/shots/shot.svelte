@@ -18,10 +18,11 @@
 <script module lang="ts">
   import type { Picture } from 'vite-imagetools'
 
-  const files = import.meta.glob<Picture>(
-    './*.{png,jpg,jpeg,webp,avif}',
-    { eager: true, query: '?enhanced', import: 'default' },
-  )
+  const files = import.meta.glob<Picture>('./*.{png,jpg,jpeg,webp,avif}', {
+    eager: true,
+    query: '?enhanced',
+    import: 'default',
+  })
 
   function find(name: string): Picture | null {
     for (const [path, picture] of Object.entries(files)) {
