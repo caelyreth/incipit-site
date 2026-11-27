@@ -190,15 +190,28 @@
     width: min(100%, var(--column));
     margin-inline: auto;
     border-inline: 1px solid var(--hairline);
-    border-bottom: 1px solid transparent;
-    transition: border-bottom-color var(--normal) var(--ease);
   }
 
-  .header.scrolled {
-    border-bottom-color: var(--hairline);
+  .header::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background: var(--hairline);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 240ms ease;
+  }
+
+  .header.scrolled::after {
+    opacity: 1;
   }
 
   .bar {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     gap: 1.5rem;
@@ -249,7 +262,7 @@
     content: '';
     position: absolute;
     right: 0.65rem;
-    bottom: calc((var(--header) - 2rem) / -2 - 1px);
+    bottom: calc((var(--header) - 2rem) / -2);
     left: 0.65rem;
     height: 2px;
     background: var(--ink-strong);
