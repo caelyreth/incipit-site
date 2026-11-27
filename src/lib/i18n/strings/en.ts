@@ -13,7 +13,7 @@ export const en = {
     blog: 'Blog',
     faq: 'FAQ',
     changelog: 'Changelog',
-    support: 'Support',
+    donate: 'Donate',
   },
   chrome: {
     skip: 'Skip to content',
@@ -189,10 +189,10 @@ export const en = {
     newer: 'Newer',
     older: 'Older',
   },
-  support: {
-    title: 'Support Incipit',
-    lede: 'Incipit is free and complete. If it is useful to you, you can help keep it going.',
-    ways: 'Ways to help',
+  donate: {
+    title: 'Donate to Incipit',
+    lede: 'Incipit is free and complete. If it is useful to you, a donation helps keep it going.',
+    ways: 'Ways to donate',
     soon: 'Coming soon',
   },
   error: {

@@ -1,4 +1,4 @@
-# Support
+# Donate
 
 Incipit is free software. There is no paid tier, no feature behind a key, and nothing in the app changes if you pay.
 

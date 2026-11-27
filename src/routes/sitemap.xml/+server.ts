@@ -20,7 +20,7 @@ function paths() {
     '/blog',
     ...slugs('blog').map((slug) => `/blog/${slug}`),
     '/faq',
-    '/support',
+    '/donate',
   ]
 }
 

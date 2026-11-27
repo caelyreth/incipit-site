@@ -1,7 +1,9 @@
 <!--
   The header: the column's width, fixed at the top. The wordmark goes home;
-  the pages are named in a row; language and theme sit at the end. On a
-  narrow screen the row folds into a menu.
+  the pages are named in a row; language, theme and Donate sit at the end.
+  The current page is marked by colour and a rule under it, never by
+  weight, so nothing in the row moves. On a narrow screen the row folds
+  into a menu.
 -->
 <script lang="ts">
   import { page } from '$app/state'
@@ -124,6 +126,19 @@
         </svg>
       </button>
 
+      <a
+        class="button primary donate"
+        href={localize('/donate', locale)}
+        aria-current={current === 'donate' ? 'page' : undefined}
+      >
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path
+            d="M8 13.5S2.25 10.1 2.25 6.1A2.85 2.85 0 0 1 8 4.6a2.85 2.85 0 0 1 5.75 1.5c0 4-5.75 7.4-5.75 7.4Z"
+          />
+        </svg>
+        {t.sections.donate}
+      </a>
+
       <button
         type="button"
         class="toggle"
@@ -193,9 +208,22 @@
     color: var(--ink-strong);
   }
 
+  .pages a {
+    position: relative;
+  }
+
   .pages a[aria-current='page'] {
     color: var(--ink-strong);
-    font-weight: 600;
+  }
+
+  .pages a[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    right: 0.65rem;
+    bottom: calc((var(--header) - 2rem) / -2 - 1px);
+    left: 0.65rem;
+    height: 2px;
+    background: var(--ink-strong);
   }
 
   .tools {
@@ -279,8 +307,21 @@
   }
 
   .languages a[aria-current='true'] {
-    font-weight: 600;
+    background: var(--inset);
     color: var(--ink-strong);
+  }
+
+  .donate {
+    height: 2rem;
+    margin-left: 0.4rem;
+    padding: 0 0.8rem;
+    font-size: var(--text-sm);
+  }
+
+  .donate svg {
+    width: 0.9rem;
+    height: 0.9rem;
+    stroke-width: 1.4;
   }
 
   .toggle {
@@ -323,6 +364,10 @@
     .pages a {
       padding: 0.6rem 0;
       font-size: var(--text-base);
+    }
+
+    .pages a[aria-current='page']::after {
+      display: none;
     }
   }
 </style>

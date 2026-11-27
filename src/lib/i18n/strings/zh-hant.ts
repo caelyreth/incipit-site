@@ -15,7 +15,7 @@ export const zhHant: Strings = {
     blog: '部落格',
     faq: '常見問題',
     changelog: '更新紀錄',
-    support: '支持',
+    donate: '捐助',
   },
   chrome: {
     skip: '跳到內文',
@@ -167,10 +167,10 @@ export const zhHant: Strings = {
     newer: '較新',
     older: '較舊',
   },
-  support: {
-    title: '支持 Incipit',
-    lede: 'Incipit 免費且功能完整。如果它對你有用，可以幫它繼續走下去。',
-    ways: '支持方式',
+  donate: {
+    title: '捐助 Incipit',
+    lede: 'Incipit 免費且功能完整。如果它對你有用，你的捐助能幫它繼續走下去。',
+    ways: '捐助方式',
     soon: '即將開放',
   },
   error: {

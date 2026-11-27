@@ -2,7 +2,7 @@
 
 ## Is Incipit free?
 
-Yes. It is free software under the AGPL-3.0: free to use, to study, to change and to share. Nothing in it is held back for a paid tier, and nothing ever will be. [Supporting it](/support) is a way to help, not a key.
+Yes. It is free software under the AGPL-3.0: free to use, to study, to change and to share. Nothing in it is held back for a paid tier, and nothing ever will be. [Supporting it](/donate) is a way to help, not a key.
 
 ## Where is my writing kept?
 

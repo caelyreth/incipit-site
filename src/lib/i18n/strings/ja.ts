@@ -15,7 +15,7 @@ export const ja: Strings = {
     blog: 'ブログ',
     faq: 'よくある質問',
     changelog: '変更履歴',
-    support: '支援',
+    donate: '寄付',
   },
   chrome: {
     skip: '本文へ移動',
@@ -186,10 +186,10 @@ export const ja: Strings = {
     newer: '新しい記事',
     older: '古い記事',
   },
-  support: {
-    title: 'Incipit を支援する',
-    lede: 'Incipit は無料で、機能に制限もありません。役に立っているなら、開発を続ける手助けをお願いします。',
-    ways: '支援の方法',
+  donate: {
+    title: 'Incipit に寄付する',
+    lede: 'Incipit は無料で、機能に制限もありません。役に立っているなら、寄付が開発を続ける助けになります。',
+    ways: '寄付の方法',
     soon: '準備中',
   },
   error: {

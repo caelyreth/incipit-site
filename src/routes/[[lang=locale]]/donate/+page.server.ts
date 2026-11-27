@@ -6,6 +6,6 @@ import type { PageServerLoad } from './$types'
 
 export const load: PageServerLoad = async ({ params }) => {
   const locale = localeOf(params.lang)
-  const essay = await entry('pages', locale, 'support')
-  return { head: strings(locale).sections.support, essay: essay.document }
+  const essay = await entry('pages', locale, 'donate')
+  return { head: strings(locale).sections.donate, essay: essay.document }
 }

@@ -1,8 +1,8 @@
 <script lang="ts">
   import PageMeta from '#lib/chrome/page-meta.svelte'
+  import { ways } from '#lib/donate/ways.ts'
   import { strings } from '#lib/i18n/strings.ts'
   import Document from '#lib/markdown/document.svelte'
-  import { ways } from '#lib/support/ways.ts'
 
   import type { PageProps } from './$types'
 
@@ -12,20 +12,20 @@
 
 <PageMeta
   locale={data.locale}
-  title={t.support.title}
-  description={t.support.lede}
+  title={t.donate.title}
+  description={t.donate.lede}
 />
 
 <header class="page-head">
-  <h1>{t.support.title}</h1>
-  <p>{t.support.lede}</p>
+  <h1>{t.donate.title}</h1>
+  <p>{t.donate.lede}</p>
 </header>
 
-<section class="band support">
+<section class="band donate">
   <Document document={data.essay} />
 
   <div class="ways">
-    <h2 class="label">{t.support.ways}</h2>
+    <h2 class="label">{t.donate.ways}</h2>
     <ul>
       {#each ways as way (way.name)}
         <li>
@@ -39,7 +39,7 @@
             <span class="way closed">
               <span class="name">{way.name}</span>
               <span class="note">{way.note[data.locale]}</span>
-              <span class="soon">{t.support.soon}</span>
+              <span class="soon">{t.donate.soon}</span>
             </span>
           {/if}
         </li>
@@ -49,7 +49,7 @@
 </section>
 
 <style>
-  .support {
+  .donate {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: clamp(2rem, 5vw, 4rem);
@@ -82,7 +82,7 @@
   }
 
   a.way:hover {
-    border-color: var(--halo-muted);
+    border-color: var(--guide);
   }
 
   .name {
@@ -119,7 +119,7 @@
   }
 
   @media (max-width: 52rem) {
-    .support {
+    .donate {
       grid-template-columns: 1fr;
     }
   }

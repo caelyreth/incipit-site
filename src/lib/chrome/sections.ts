@@ -13,7 +13,7 @@ export const sections = [
   { id: 'changelog', path: '/changelog' },
   { id: 'blog', path: '/blog' },
   { id: 'faq', path: '/faq' },
-  { id: 'support', path: '/support' },
+  { id: 'donate', path: '/donate' },
 ] as const satisfies readonly { id: SectionId; path: string }[]
 
 export type Section = (typeof sections)[number]
@@ -22,7 +22,7 @@ export type Section = (typeof sections)[number]
  * What the header links to: everything but home, which the wordmark is.
  */
 export const navigation = sections.filter(
-  (section) => section.id !== 'home' && section.id !== 'welcome',
+  (section) => !['home', 'welcome', 'donate'].includes(section.id),
 )
 
 /**
