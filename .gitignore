@@ -5,6 +5,8 @@ node_modules
 /.svelte-kit
 /.direnv
 /build
+/src/lib/paraglide
+/project.inlang/cache
 
 # agents
 /.claude

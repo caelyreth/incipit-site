@@ -1,4 +1,4 @@
-import { htmlLang, type Locale } from '#lib/i18n/locales.ts'
+import { htmlLang, type Locale } from '#lib/i18n/locale.ts'
 
 /**
  * A date as each language writes it: 27 November 2026, 2026年11月27日.

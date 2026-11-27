@@ -6,7 +6,8 @@
   import { page } from '$app/state'
   import type { Snippet } from 'svelte'
 
-  import { localize, type Locale } from '#lib/i18n/locales.ts'
+  import type { Locale } from '#lib/i18n/locale.ts'
+  import { localizeHref } from '#lib/paraglide/runtime.js'
 
   let {
     href = '',
@@ -24,7 +25,7 @@
 
 <a
   {...rest}
-  href={local ? localize(href, locale) : href}
+  href={local ? localizeHref(href, { locale }) : href}
   rel={external ? 'noreferrer' : undefined}
   class={{ external }}
 >

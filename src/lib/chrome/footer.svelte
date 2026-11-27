@@ -19,14 +19,19 @@
     Scale,
   } from '@lucide/svelte'
 
+  import { sectionLabel } from '#lib/i18n/labels.ts'
   import {
     endonym,
-    localize,
+    htmlLang,
     locales,
-    splitPath,
     type Locale,
-  } from '#lib/i18n/locales.ts'
-  import { strings } from '#lib/i18n/strings.ts'
+  } from '#lib/i18n/locale.ts'
+  import { m } from '#lib/paraglide/messages.js'
+  import {
+    deLocalizeHref,
+    localizeHref,
+    setLocale,
+  } from '#lib/paraglide/runtime.js'
   import { release } from '#lib/release/release.ts'
 
   import BrandIcon from './brand-icon.svelte'
@@ -35,8 +40,7 @@
   import Wordmark from './wordmark.svelte'
 
   let { locale }: { locale: Locale } = $props()
-  const t = $derived(strings(locale))
-  const path = $derived(splitPath(page.url.pathname).path)
+  const path = $derived(deLocalizeHref(page.url.pathname))
 
   const repository = 'https://github.com/caelyreth/incipit'
   const product = sections.filter((section) =>
@@ -65,64 +69,65 @@
           <BrandIcon kind="profile" size="2.65rem" />
           <Wordmark size="1.35rem" />
         </div>
-        <p>{t.footer.about}</p>
+        <p>{m.footer_about(undefined, { locale })}</p>
         <p class="version">{release.version}</p>
       </div>
 
-      <nav aria-label={t.footer.product}>
-        <p class="label">{t.footer.product}</p>
+      <nav aria-label={m.footer_product(undefined, { locale })}>
+        <p class="label">{m.footer_product(undefined, { locale })}</p>
         <ul>
           {#each product as section (section.id)}
             {@const Icon =
               sectionIcons[section.id as keyof typeof sectionIcons]}
             <li>
-              <a href={localize(section.path, locale)}>
+              <a href={localizeHref(section.path, { locale })}>
                 <Icon size={14} strokeWidth={1.75} aria-hidden="true" />
-                {t.sections[section.id]}
+                {sectionLabel(section.id, locale)}
               </a>
             </li>
           {/each}
         </ul>
       </nav>
 
-      <nav aria-label={t.footer.resources}>
-        <p class="label">{t.footer.resources}</p>
+      <nav aria-label={m.footer_resources(undefined, { locale })}>
+        <p class="label">{m.footer_resources(undefined, { locale })}</p>
         <ul>
           {#each more as section (section.id)}
             {@const Icon =
               sectionIcons[section.id as keyof typeof sectionIcons]}
             <li>
-              <a href={localize(section.path, locale)}>
+              <a href={localizeHref(section.path, { locale })}>
                 <Icon size={14} strokeWidth={1.75} aria-hidden="true" />
-                {t.sections[section.id]}
+                {sectionLabel(section.id, locale)}
               </a>
             </li>
           {/each}
           <li>
             <a href={repository}>
               <GitBranch size={14} strokeWidth={1.75} aria-hidden="true" />
-              {t.footer.source}
+              {m.footer_source(undefined, { locale })}
             </a>
           </li>
           <li>
-            <a href={localize('/blog/feed.xml', locale)}>
+            <a href={localizeHref('/blog/feed.xml', { locale })}>
               <Rss size={14} strokeWidth={1.75} aria-hidden="true" />
-              {t.footer.feed}
+              {m.footer_feed(undefined, { locale })}
             </a>
           </li>
         </ul>
       </nav>
 
-      <nav aria-label={t.chrome.language}>
-        <p class="label">{t.chrome.language}</p>
+      <nav aria-label={m.chrome_language(undefined, { locale })}>
+        <p class="label">{m.chrome_language(undefined, { locale })}</p>
         <ul>
           {#each locales as other (other)}
             <li>
               <a
-                href={localize(path, other)}
-                hreflang={other}
+                href={localizeHref(path, { locale: other })}
+                hreflang={htmlLang[other]}
                 aria-current={other === locale ? 'true' : undefined}
                 data-sveltekit-reset="false"
+                onclick={() => setLocale(other, { reload: false })}
               >
                 {#if other === locale}
                   <Check size={14} strokeWidth={2} aria-hidden="true" />
@@ -136,11 +141,15 @@
     </div>
 
     <div class="fine">
-      <span>© 2026 Yu (Caelyreth). {t.footer.license}</span>
+      <span
+        >© 2026 Yu (Caelyreth). {m.footer_license(undefined, {
+          locale,
+        })}</span
+      >
       <span class="links">
         <a href={`${repository}/blob/main/BRAND.md`}>
           <Scale size={13} strokeWidth={1.75} aria-hidden="true" />
-          {t.footer.brand}
+          {m.footer_brand(undefined, { locale })}
         </a>
         <a href="mailto:incipit@elm.fm">
           <Mail size={13} strokeWidth={1.75} aria-hidden="true" />

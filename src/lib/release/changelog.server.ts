@@ -1,7 +1,10 @@
 import type { Node } from 'comark'
 
 import { parse, type Document } from '#lib/content/parse.server.ts'
-import { sourceLocale, type Locale } from '#lib/i18n/locales.ts'
+import {
+  baseLocale as sourceLocale,
+  type Locale,
+} from '#lib/i18n/locale.ts'
 
 const sources = import.meta.glob('/content/changelogs/*.md', {
   eager: true,

@@ -1,6 +1,4 @@
-import type { Strings } from '#lib/i18n/strings/en.ts'
-
-type SectionId = keyof Strings['sections']
+import type { SectionId } from '#lib/i18n/labels.ts'
 
 /**
  * The site's pages, in the order the header and footer list them.

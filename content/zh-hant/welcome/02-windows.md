@@ -1,13 +1,13 @@
-# 在 Windows 上
+# 在 Windows 上安裝
 
 ::steps
 
-1. **執行安裝程式。** 打開你下載的 `incipit-setup` 檔案。
-2. **跟著它走完。** 它會為你裝好 Incipit。
-3. **打開 Incipit。**
+1. **執行安裝程式。** 開啟剛下載完成的 `incipit-setup` 安裝檔。
+2. **依步驟完成安裝。** 跟著安裝精靈的引導完成即可。
+3. **開啟 Incipit 開始書寫。**
    ::
 
-也可以在 PowerShell 裡一行裝好：
+也能直接在 PowerShell 裡輸入下面這行指令快速安裝：
 
 ```powershell
 irm https://incipit.data.elm.fm/install.ps1 | iex

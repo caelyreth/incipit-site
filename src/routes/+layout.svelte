@@ -1,18 +1,28 @@
 <script lang="ts">
   import '#lib/styles/tokens.css'
   import '#lib/styles/base.css'
-  import { onNavigate } from '$app/navigation'
+  import { goto, onNavigate } from '$app/navigation'
+  import { onMount } from 'svelte'
 
   import Edge from '#lib/chrome/edge.svelte'
   import Footer from '#lib/chrome/footer.svelte'
   import Header from '#lib/chrome/header.svelte'
-  import { htmlLang } from '#lib/i18n/locales.ts'
-  import { strings } from '#lib/i18n/strings.ts'
+  import { autoRedirectTarget, htmlLang } from '#lib/i18n/locale.ts'
+  import { m } from '#lib/paraglide/messages.js'
 
   import type { LayoutProps } from './$types'
 
   let { data, children }: LayoutProps = $props()
-  const t = $derived(strings(data.locale))
+
+  onMount(() => {
+    if (navigator.webdriver) return
+    const target = autoRedirectTarget(
+      new URL(window.location.href),
+      navigator.languages,
+      document.cookie,
+    )
+    if (target) void goto(target, { replaceState: true })
+  })
 
   onNavigate((navigation) => {
     if (
@@ -36,7 +46,9 @@
   }}
 />
 
-<a class="skip" href="#content">{t.chrome.skip}</a>
+<a class="skip" href="#content">
+  {m.chrome_skip(undefined, { locale: data.locale })}
+</a>
 
 <div class="column-rails" aria-hidden="true"></div>
 

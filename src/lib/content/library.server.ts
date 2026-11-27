@@ -1,6 +1,9 @@
 import { error } from '@sveltejs/kit'
 
-import { sourceLocale, type Locale } from '#lib/i18n/locales.ts'
+import {
+  baseLocale as sourceLocale,
+  type Locale,
+} from '#lib/i18n/locale.ts'
 
 import { parse, type Document } from './parse.server.ts'
 

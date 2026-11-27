@@ -1,5 +1,6 @@
 import { slugs } from '#lib/content/library.server.ts'
-import { htmlLang, localize, locales } from '#lib/i18n/locales.ts'
+import { baseLocale, htmlLang, locales } from '#lib/i18n/locale.ts'
+import { localizeHref } from '#lib/paraglide/runtime.js'
 import { platforms } from '#lib/release/platforms.ts'
 
 import type { RequestHandler } from './$types'
@@ -25,16 +26,18 @@ function paths() {
 }
 
 function entry(path: string) {
-  const alternates = locales
-    .map(
-      (locale) =>
-        `    <xhtml:link rel="alternate" hreflang="${htmlLang[locale]}" href="${origin}${localize(path, locale)}"/>`,
-    )
-    .join('\n')
+  const languageLinks = locales.map(
+    (locale) =>
+      `    <xhtml:link rel="alternate" hreflang="${htmlLang[locale]}" href="${origin}${localizeHref(path, { locale })}"/>`,
+  )
+  const alternates = [
+    ...languageLinks,
+    `    <xhtml:link rel="alternate" hreflang="x-default" href="${origin}${localizeHref(path, { locale: baseLocale })}"/>`,
+  ].join('\n')
   return locales
     .map(
       (locale) => `  <url>
-    <loc>${origin}${localize(path, locale)}</loc>
+    <loc>${origin}${localizeHref(path, { locale })}</loc>
 ${alternates}
   </url>`,
     )

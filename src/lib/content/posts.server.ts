@@ -1,6 +1,6 @@
 import type { Node } from 'comark'
 
-import { htmlLang, type Locale } from '#lib/i18n/locales.ts'
+import { htmlLang, type Locale } from '#lib/i18n/locale.ts'
 
 import { entries, translated } from './library.server.ts'
 

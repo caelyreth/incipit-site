@@ -1,14 +1,14 @@
-# 在 Linux 上
+# 在 Linux 上安装
 
 ::steps
 
-1. **运行安装脚本。** 它会把 Incipit 装到 `~/.local`，在那里它能自己更新：
+1. **运行安装脚本。** 脚本会把 Incipit 安装到 `~/.local` 目录下，方便它日后在用户权限内完成自动更新：
 
    ```sh
    curl -fsSL https://incipit.data.elm.fm/install.sh | sh
    ```
 
-2. **打开 Incipit。** 从启动器，或运行 `incipit`。
+2. **启动 Incipit。** 从桌面应用启动器打开，或在终端中直接运行 `incipit`。
    ::
 
-每次发布除了脚本所用的便携归档（`.tar.gz` 与 `.tar.zst`），还提供 Debian（`.deb`）和 RPM（`.rpm`）安装包。
+每个版本除了上述脚本使用的便携归档包（`.tar.gz` 与 `.tar.zst`）外，还同时提供 Debian/Ubuntu（`.deb`）与 Fedora/RHEL（`.rpm`）安装包。

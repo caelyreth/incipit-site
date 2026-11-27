@@ -8,8 +8,10 @@
   import { Heart, Menu, Moon, Star, Sun, SunMoon, X } from '@lucide/svelte'
   import type { Attachment } from 'svelte/attachments'
 
-  import { localize, splitPath, type Locale } from '#lib/i18n/locales.ts'
-  import { strings } from '#lib/i18n/strings.ts'
+  import { sectionLabel, themeLabel } from '#lib/i18n/labels.ts'
+  import type { Locale } from '#lib/i18n/locale.ts'
+  import { m } from '#lib/paraglide/messages.js'
+  import { deLocalizeHref, localizeHref } from '#lib/paraglide/runtime.js'
   import {
     applyTheme,
     readTheme,
@@ -23,11 +25,11 @@
 
   let { locale }: { locale: Locale } = $props()
 
-  const t = $derived(strings(locale))
-  const path = $derived(splitPath(page.url.pathname).path)
+  const path = $derived(deLocalizeHref(page.url.pathname))
   const current = $derived(sectionOf(path).id)
 
   let theme = $state<ThemeChoice>('system')
+  const themeName = $derived(themeLabel(theme, locale))
   let open = $state(false)
   let scrollY = $state(0)
   const scrolled = $derived(scrollY > 0)
@@ -64,20 +66,27 @@
   {@attach syncTheme}
 >
   <div class="bar">
-    <a class="home" href={localize('/', locale)} aria-label={t.chrome.home}>
+    <a
+      class="home"
+      href={localizeHref('/', { locale })}
+      aria-label={m.chrome_home(undefined, { locale })}
+    >
       <BrandIcon kind="app" size="1.5rem" />
       <Wordmark size="1.15rem" />
     </a>
 
-    <nav class={['pages', open && 'open']} aria-label={t.chrome.menu}>
+    <nav
+      class={['pages', open && 'open']}
+      aria-label={m.chrome_menu(undefined, { locale })}
+    >
       <ul>
         {#each navigation as section (section.id)}
           <li>
             <a
-              href={localize(section.path, locale)}
+              href={localizeHref(section.path, { locale })}
               aria-current={current === section.id ? 'page' : undefined}
             >
-              {t.sections[section.id]}
+              {sectionLabel(section.id, locale)}
             </a>
           </li>
         {/each}
@@ -89,8 +98,8 @@
         type="button"
         class="theme"
         onclick={cycleTheme}
-        aria-label={`${t.chrome.theme}: ${t.chrome.themes[theme]}`}
-        title={`${t.chrome.theme}: ${t.chrome.themes[theme]}`}
+        aria-label={`${m.chrome_theme(undefined, { locale })}: ${themeName}`}
+        title={`${m.chrome_theme(undefined, { locale })}: ${themeName}`}
       >
         {#if theme === 'starfield'}
           <Moon size={15} strokeWidth={1.75} aria-hidden="true" />
@@ -107,23 +116,25 @@
         rel="noreferrer"
       >
         <Star size={14} strokeWidth={1.85} aria-hidden="true" />
-        <span class="name">{t.chrome.star}</span>
+        <span class="name">{m.chrome_star(undefined, { locale })}</span>
       </a>
 
       <a
         class="button primary action donate"
-        href={localize('/donate', locale)}
+        href={localizeHref('/donate', { locale })}
         aria-current={current === 'donate' ? 'page' : undefined}
       >
         <Heart size={14} strokeWidth={1.85} aria-hidden="true" />
-        {t.sections.donate}
+        {m.sections_donate(undefined, { locale })}
       </a>
 
       <button
         type="button"
         class="toggle"
         aria-expanded={open}
-        aria-label={open ? t.chrome.close : t.chrome.menu}
+        aria-label={open
+          ? m.chrome_close(undefined, { locale })
+          : m.chrome_menu(undefined, { locale })}
         onclick={() => (open = !open)}
       >
         {#if open}

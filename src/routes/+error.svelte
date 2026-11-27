@@ -2,11 +2,10 @@
   import { page } from '$app/state'
   import { ArrowLeft, CircleAlert } from '@lucide/svelte'
 
-  import { localize, splitPath } from '#lib/i18n/locales.ts'
-  import { strings } from '#lib/i18n/strings.ts'
+  import { m } from '#lib/paraglide/messages.js'
+  import { getLocaleForUrl, localizeHref } from '#lib/paraglide/runtime.js'
 
-  const locale = $derived(splitPath(page.url.pathname).locale)
-  const t = $derived(strings(locale))
+  const locale = $derived(getLocaleForUrl(page.url.href))
 </script>
 
 <svelte:head>
@@ -17,13 +16,15 @@
   <p class="label">{page.status}</p>
   <h1>
     <CircleAlert size={26} strokeWidth={1.75} aria-hidden="true" />
-    {page.status === 404 ? t.error.title : page.error?.message}
+    {page.status === 404
+      ? m.error_title(undefined, { locale })
+      : page.error?.message}
   </h1>
-  <p>{t.error.body}</p>
+  <p>{m.error_body(undefined, { locale })}</p>
   <p>
-    <a class="button" href={localize('/', locale)}>
+    <a class="button" href={localizeHref('/', { locale })}>
       <ArrowLeft size={15} strokeWidth={1.75} aria-hidden="true" />
-      {t.error.home}
+      {m.error_home(undefined, { locale })}
     </a>
   </p>
 </header>
