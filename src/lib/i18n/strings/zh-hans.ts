@@ -49,4 +49,27 @@ export const zhHans = {
     contact: '来信',
     edition: '本版',
   },
+  docs: {
+    title: '怎样书写，东西在哪',
+    dek: '七个短章：足够认清道路，也讲明每一个开关。',
+    chapter: '章',
+    inChapter: '本章',
+    previous: '上一章',
+    next: '下一章',
+    turn: '翻页',
+    untranslated: '本页尚无此语言版本，以英文显示。',
+  },
+  faq: {
+    title: '有问，有答',
+    dek: '动笔之前，人们常问的事。',
+    more: '这里没有答到？',
+    write: '写信到 incipit@elm.fm',
+  },
+  blog: {
+    title: '工作台札记',
+    dek: '版本、取舍，以及让一页更好读的小事。',
+    feed: '订阅',
+    in: '语言',
+    back: '全部札记',
+  },
 } satisfies Strings

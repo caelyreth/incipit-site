@@ -49,6 +49,29 @@ export const en = {
     contact: 'Write',
     edition: 'This edition',
   },
+  docs: {
+    title: 'How it writes, and where things are',
+    dek: 'Seven short chapters: enough to find your way round, and every switch explained.',
+    chapter: 'Chapter',
+    inChapter: 'In this chapter',
+    previous: 'Before',
+    next: 'Next',
+    turn: 'Turn the page',
+    untranslated: 'Not yet in this language; shown in English.',
+  },
+  faq: {
+    title: 'Asked, and answered',
+    dek: 'What people ask before they begin.',
+    more: 'Not answered here?',
+    write: 'Write to incipit@elm.fm',
+  },
+  blog: {
+    title: 'Notes from the workbench',
+    dek: 'Editions, decisions, and the small things that make a page read well.',
+    feed: 'Feed',
+    in: 'In',
+    back: 'All notes',
+  },
 }
 
 export type Strings = typeof en

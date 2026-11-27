@@ -51,4 +51,27 @@ export const ja = {
     contact: 'お便り',
     edition: 'この版',
   },
+  docs: {
+    title: '書き心地と、ものの在りか',
+    dek: '七つの短い章で、迷わず歩けるように。スイッチのひとつひとつまで。',
+    chapter: '章',
+    inChapter: 'この章',
+    previous: '前へ',
+    next: '次へ',
+    turn: 'ページをめくる',
+    untranslated: 'この言語版はまだありません。英語で表示しています。',
+  },
+  faq: {
+    title: '問いと、その答え',
+    dek: '書きはじめる前に、よく聞かれること。',
+    more: 'ここにない問いは',
+    write: 'incipit@elm.fm へお便りを',
+  },
+  blog: {
+    title: '仕事場からの便り',
+    dek: '版のこと、決めたこと、ページを読みやすくする小さなこと。',
+    feed: 'フィード',
+    in: '言語',
+    back: 'すべての便り',
+  },
 } satisfies Strings

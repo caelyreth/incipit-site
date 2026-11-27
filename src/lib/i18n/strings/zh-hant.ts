@@ -49,4 +49,27 @@ export const zhHant = {
     contact: '來信',
     edition: '本版',
   },
+  docs: {
+    title: '怎麼書寫，東西在哪',
+    dek: '七個短章：足以認清道路，也講明每一個開關。',
+    chapter: '章',
+    inChapter: '本章',
+    previous: '上一章',
+    next: '下一章',
+    turn: '翻頁',
+    untranslated: '本頁尚無此語言版本，以英文顯示。',
+  },
+  faq: {
+    title: '有問，有答',
+    dek: '動筆之前，大家常問的事。',
+    more: '這裡沒有答到？',
+    write: '寫信到 incipit@elm.fm',
+  },
+  blog: {
+    title: '工作檯札記',
+    dek: '版本、取捨，以及讓一頁更好讀的小事。',
+    feed: '訂閱',
+    in: '語言',
+    back: '全部札記',
+  },
 } satisfies Strings
