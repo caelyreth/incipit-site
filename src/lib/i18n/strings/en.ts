@@ -72,6 +72,41 @@ export const en = {
     in: 'In',
     back: 'All notes',
   },
+  download: {
+    title: 'Take a copy',
+    dek: 'Free, and yours: no account, nothing to sign up for. The first public alpha, for macOS, Windows and Linux.',
+    for: 'For',
+    platforms: { macos: 'macOS', windows: 'Windows', linux: 'Linux' },
+    arches: {
+      macos: { arm64: 'Apple silicon', amd64: 'Intel' },
+      windows: { arm64: 'ARM', amd64: 'x64' },
+      linux: { arm64: 'ARM64', amd64: 'x86-64' },
+    },
+    take: 'Download',
+    command: 'Or in a terminal',
+    every: 'Every file of this edition',
+    checksum: 'SHA-256',
+    pressing: 'In the press',
+    pressingNote:
+      'This edition is being bound. Its files go up here the day it is published; until then the guide below shows what to expect.',
+    signed: 'Updates are signed, and checked before they install.',
+    inEdition: 'In this edition',
+    whole: 'The whole changelog',
+    after: 'After the download',
+  },
+  changelog: {
+    title: 'Every edition, in order',
+    dek: 'What each version of Incipit brought, newest first.',
+    edition: 'Edition',
+    unreleased: 'Not yet dated',
+  },
+  welcome: {
+    title: 'Now, the first page',
+    dek: 'While your copy comes down: how to put it in place, and what Incipit asks the first time it opens.',
+    install: 'Putting it in place',
+    choose: 'Your system',
+    first: 'The first pages',
+  },
 }
 
 export type Strings = typeof en
