@@ -153,29 +153,17 @@
 
 <style>
   /*
-   * As ../site's footer: a second sheet in the accent, torn at its top,
-   * its words in the colour of the page above.
+   * As ../site's footer: a torn sheet using the dark content palette in both themes.
    */
   .footer {
     --focus: var(--footer-ink);
     --edge-surface: var(--footer-surface);
-    --grain: url('../assets/noise-tile.webp');
-    --grain-sheet: 0.3;
-    --footer-secondary: color-mix(
-      in oklab,
-      var(--footer-ink) 84%,
-      var(--footer-surface)
-    );
-    --footer-muted: color-mix(
-      in oklab,
-      var(--footer-ink) 82%,
-      var(--footer-surface)
-    );
-    --footer-rule: color-mix(
-      in oklab,
-      var(--footer-ink) 30%,
-      var(--footer-surface)
-    );
+    --edge-rule: #2c2c2a;
+    --grain: url('../assets/noise-tile-dark.webp');
+    --grain-sheet: 0.22;
+    --footer-secondary: #c1bfb3;
+    --footer-muted: #92918b;
+    --footer-rule: #2c2c2a;
     width: min(100%, var(--column));
     margin: var(--seam-gap) auto 0;
     color: var(--footer-ink);

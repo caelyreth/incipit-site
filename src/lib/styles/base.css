@@ -41,9 +41,9 @@
     var(--field-hatch) 7px 8px
   );
 
-  /* The footer: a grey sheet, the inverse of the page. */
-  --footer-surface: oklch(30% 0 0);
-  --footer-ink: oklch(95% 0 0);
+  /* The footer: always the dark content sheet in both light and dark modes. */
+  --footer-surface: #1b1b19;
+  --footer-ink: #d9d7cd;
 
   /* Grain, as ../site lays it: on the ground, and finer on the sheets. */
   --grain: url('../assets/noise-tile.webp');
