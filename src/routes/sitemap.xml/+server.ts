@@ -4,6 +4,8 @@ import { platforms } from '#lib/release/platforms.ts'
 
 import type { RequestHandler } from './$types'
 
+export const prerender = true
+
 const origin = 'https://incipit.elm.fm'
 
 function paths() {

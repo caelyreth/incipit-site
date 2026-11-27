@@ -9,6 +9,8 @@ import { strings } from '#lib/i18n/strings.ts'
 
 import type { RequestHandler } from './$types'
 
+export const prerender = true
+
 const origin = 'https://incipit.elm.fm'
 
 function escape(value: string) {
