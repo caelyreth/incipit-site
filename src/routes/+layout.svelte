@@ -9,7 +9,7 @@
   import '#lib/styles/tokens.css'
   import '#lib/styles/base.css'
   import '#lib/styles/motion.css'
-  import { afterNavigate, onNavigate } from '$app/navigation'
+  import { onNavigate } from '$app/navigation'
   import { page } from '$app/state'
 
   import Colophon from '#lib/chrome/colophon.svelte'
@@ -19,8 +19,6 @@
   import { sectionOf } from '#lib/chrome/sections.ts'
   import { splitPath } from '#lib/i18n/locales.ts'
   import { strings } from '#lib/i18n/strings.ts'
-  import { turnPage } from '#lib/paper/drift.ts'
-  import PaperGround from '#lib/paper/paper-ground.svelte'
 
   import type { LayoutProps } from './$types'
 
@@ -47,13 +45,8 @@
       })
     })
   })
-
-  afterNavigate(({ from }) => {
-    if (from) turnPage()
-  })
 </script>
 
-<PaperGround />
 <RunningHead
   locale={data.locale}
   {section}

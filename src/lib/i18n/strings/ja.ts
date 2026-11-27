@@ -33,7 +33,7 @@ export const ja = {
     skip: '本文へ',
     home: 'Incipit、最初のページ',
     language: '言語',
-    paper: '紙',
+    paper: 'テーマ',
     themes: {
       system: 'システムに合わせる',
       daybreak: 'Daybreak',
@@ -45,7 +45,7 @@ export const ja = {
     explicit: 'ここにページを終える',
     about:
       '摩擦のない、ミニマルなデスクトップの執筆アプリ。手元に置き、静かに、ていねいに組む。',
-    text: '本文は Newsreader と Noto Serif、見出しまわりはアプリと同じくシステムの書体で組んでいます。地はレイド紙。アプリのウォークスルーが最初に刷られたシェーダーで描いています。夜は Starfield、昼は Daybreak。色は Cosmofi のものです。',
+    text: '本文は Newsreader と Noto Serif、見出しまわりはアプリと同じくシステムの書体で組んでいます。夜は Starfield、昼は Daybreak。色はアプリと同じく Cosmofi のものです。',
     license: 'Incipit は AGPL-3.0 のもとで公開される自由ソフトウェアです。',
     brand: '名称とマークについて',
     contact: 'お便り',

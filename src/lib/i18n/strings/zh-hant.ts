@@ -32,7 +32,7 @@ export const zhHant = {
     skip: '跳到正文',
     home: 'Incipit，第一頁',
     language: '語言',
-    paper: '紙張',
+    paper: '主題',
     themes: {
       system: '跟隨系統',
       daybreak: 'Daybreak',
@@ -43,7 +43,7 @@ export const zhHant = {
   colophon: {
     explicit: '本頁至此終篇',
     about: '順手而簡約的桌面寫作應用：留在本機，安靜，用心排版。',
-    text: '正文以 Newsreader 與 Noto Serif 排印，周邊的標識則如應用本身，用系統字體。底紋是一張直紋紙，由應用導覽頁最初印用的著色器繪出。夜裡是 Starfield，白天是 Daybreak；配色出自 Cosmofi。',
+    text: '正文以 Newsreader 與 Noto Serif 排印，周邊的標識則如應用本身，用系統字體。夜裡是 Starfield，白天是 Daybreak；配色與應用一樣，出自 Cosmofi。',
     license: 'Incipit 是以 AGPL-3.0 發佈的自由軟體。',
     brand: '名稱與標識',
     contact: '來信',

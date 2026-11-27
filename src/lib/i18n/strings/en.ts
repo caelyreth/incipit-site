@@ -31,7 +31,7 @@ export const en = {
     skip: 'Skip to the text',
     home: 'Incipit, the first page',
     language: 'Language',
-    paper: 'Paper',
+    paper: 'Theme',
     themes: {
       system: 'As the system',
       daybreak: 'Daybreak',
@@ -43,7 +43,7 @@ export const en = {
     explicit: 'Here ends the page',
     about:
       'A frictionless, minimalist writing app for the desktop. Local, quiet, typeset with care.',
-    text: 'Set in Newsreader and Noto Serif, with the system’s own face for the furniture, as the app sets it. The ground is laid paper, drawn by the shader the app’s walkthrough first printed on. Starfield by night, Daybreak by day; the colours are Cosmofi’s.',
+    text: 'Set in Newsreader and Noto Serif, with the system’s own face for the furniture, as the app sets it. Starfield by night, Daybreak by day; the colours are Cosmofi’s, as the app’s are.',
     license: 'Incipit is free software under the AGPL-3.0.',
     brand: 'The name and marks',
     contact: 'Write',

@@ -32,7 +32,7 @@ export const zhHans = {
     skip: '跳到正文',
     home: 'Incipit，第一页',
     language: '语言',
-    paper: '纸张',
+    paper: '主题',
     themes: {
       system: '跟随系统',
       daybreak: 'Daybreak',
@@ -43,7 +43,7 @@ export const zhHans = {
   colophon: {
     explicit: '本页至此终篇',
     about: '顺手而简约的桌面写作应用：留在本机，安静，用心排版。',
-    text: '正文以 Newsreader 与 Noto Serif 排印，周边的标识则如应用本身，用系统字体。底纹是一张直纹纸，由应用引导页最初印用的着色器绘出。夜里是 Starfield，白天是 Daybreak；配色出自 Cosmofi。',
+    text: '正文以 Newsreader 与 Noto Serif 排印，周边的标识则如应用本身，用系统字体。夜里是 Starfield，白天是 Daybreak；配色与应用一样，出自 Cosmofi。',
     license: 'Incipit 是以 AGPL-3.0 发布的自由软件。',
     brand: '名称与标识',
     contact: '来信',

@@ -33,7 +33,7 @@ export function applyTheme(choice: ThemeChoice) {
     change()
     return
   }
-  root.dataset.transition = 'paper'
+  root.dataset.transition = 'theme'
   const transition = document.startViewTransition(change)
   void transition.finished.finally(() => {
     delete root.dataset.transition

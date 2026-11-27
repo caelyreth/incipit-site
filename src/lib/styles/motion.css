@@ -1,7 +1,7 @@
 /*
  * Turning a page: the old leaf lifts away to the left and dims, the new one
  * comes up from the right, the head and the ribbon stay where they are.
- * Changing the paper wipes the new one down from the head, as a sheet laid
+ * Changing the theme wipes the new one down from the head, as a sheet laid
  * over the last.
  */
 
@@ -44,19 +44,19 @@ main {
   }
 }
 
-:root[data-transition='paper']::view-transition-old(root),
-:root[data-transition='paper']::view-transition-old(leaf),
-:root[data-transition='paper']::view-transition-old(head) {
+:root[data-transition='theme']::view-transition-old(root),
+:root[data-transition='theme']::view-transition-old(leaf),
+:root[data-transition='theme']::view-transition-old(head) {
   animation: none;
 }
 
-:root[data-transition='paper']::view-transition-new(root),
-:root[data-transition='paper']::view-transition-new(leaf),
-:root[data-transition='paper']::view-transition-new(head) {
-  animation: paper-down 900ms cubic-bezier(0.7, 0, 0.2, 1) both;
+:root[data-transition='theme']::view-transition-new(root),
+:root[data-transition='theme']::view-transition-new(leaf),
+:root[data-transition='theme']::view-transition-new(head) {
+  animation: theme-down 900ms cubic-bezier(0.7, 0, 0.2, 1) both;
 }
 
-@keyframes paper-down {
+@keyframes theme-down {
   from {
     clip-path: inset(0 0 100% 0);
   }
