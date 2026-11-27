@@ -17,8 +17,8 @@
   import InstallCommand from '#lib/release/install-command.svelte'
   import {
     formatSize,
+    primaryFiles,
     readerPlatform,
-    usualArch,
   } from '#lib/release/platform.ts'
   import { platforms, type Platform } from '#lib/release/platforms.ts'
   import {
@@ -42,18 +42,6 @@
   $effect(() => {
     reader = readerPlatform()
   })
-
-  function filesOf(platform: Platform) {
-    return release.files
-      .filter((file) => file.platform === platform)
-      .toSorted((a, b) =>
-        a.arch === usualArch[platform]
-          ? -1
-          : b.arch === usualArch[platform]
-            ? 1
-            : 0,
-      )
-  }
 
   function hrefOf(file: ReleaseFile) {
     return release.published
@@ -104,7 +92,7 @@
           {platformLabel(platform, locale)}
         </h2>
         <div class="files">
-          {#each filesOf(platform) as file, index (file.name)}
+          {#each primaryFiles(platform) as file, index (file.name)}
             <a
               class={['button', index === 0 && 'primary']}
               href={hrefOf(file)}

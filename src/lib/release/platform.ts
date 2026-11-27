@@ -48,3 +48,18 @@ export function primaryFile(
       installers.has(file.kind),
   )
 }
+
+const arches: readonly Arch[] = ['arm64', 'amd64']
+
+/**
+ * One primary download per architecture for a platform, usual architecture
+ * first.
+ */
+export function primaryFiles(platform: Platform) {
+  const ordered = arches.toSorted((a, b) =>
+    a === usualArch[platform] ? -1 : b === usualArch[platform] ? 1 : 0,
+  )
+  return ordered
+    .map((arch) => primaryFile(platform, arch))
+    .filter((file) => file !== undefined)
+}
