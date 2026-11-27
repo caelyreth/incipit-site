@@ -2,6 +2,7 @@
   A code block: its language above it, and a copy button.
 -->
 <script lang="ts">
+  import { Check, Copy, FileCode } from '@lucide/svelte'
   import type { Snippet } from 'svelte'
 
   let {
@@ -34,8 +35,18 @@
 
 <figure class="code">
   <figcaption>
-    <span class="label">{shown}</span>
+    <span class="label">
+      {#if shown}
+        <FileCode size={13} strokeWidth={1.75} aria-hidden="true" />
+      {/if}
+      {shown}
+    </span>
     <button type="button" class="copy" onclick={copy}>
+      {#if copied}
+        <Check size={12} strokeWidth={2} aria-hidden="true" />
+      {:else}
+        <Copy size={12} strokeWidth={1.75} aria-hidden="true" />
+      {/if}
       {copied ? 'Copied' : 'Copy'}
     </button>
   </figcaption>
@@ -63,10 +74,16 @@
   }
 
   figcaption .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
     color: var(--ink);
   }
 
   .copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
     padding: 0.15rem 0.5rem;
     border-radius: 4px;
     font-size: var(--text-xs);

@@ -1,5 +1,5 @@
 import { entry } from '#lib/content/library.server.ts'
-import { posts } from '#lib/content/posts.server.ts'
+import { estimateReadingMinutes, posts } from '#lib/content/posts.server.ts'
 import { localeOf } from '#lib/i18n/locales.ts'
 
 import type { PageServerLoad } from './$types'
@@ -15,6 +15,7 @@ export const load: PageServerLoad = async ({ params }) => {
     head: post.title,
     post,
     date: post.date,
+    readingMinutes: estimateReadingMinutes(post.document.nodes),
     newer: all[at - 1],
     older: all[at + 1],
   }

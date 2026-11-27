@@ -188,6 +188,8 @@ export const en = {
     back: 'All posts',
     newer: 'Newer',
     older: 'Older',
+    readTime: '{minutes} min read',
+    readMore: 'Read article',
   },
   donate: {
     title: 'Donate to Incipit',

@@ -1,4 +1,13 @@
 <script lang="ts">
+  import {
+    ArrowRight,
+    BookOpen,
+    Download,
+    FileArchive,
+    ShieldCheck,
+    Terminal,
+  } from '@lucide/svelte'
+
   import PageMeta from '#lib/chrome/page-meta.svelte'
   import { fill } from '#lib/i18n/format.ts'
   import { htmlLang, localize } from '#lib/i18n/locales.ts'
@@ -18,6 +27,7 @@
     release,
     type ReleaseFile,
   } from '#lib/release/release.ts'
+  import { platformIcons } from '#lib/ui/icons.ts'
 
   import type { PageProps } from './$types'
 
@@ -65,17 +75,19 @@
 <section class="band">
   <ul class="platforms">
     {#each platforms as platform (platform)}
+      {@const Icon = platformIcons[platform]}
       <li class:here={reader === platform}>
-        <h2>{t.download.platforms[platform]}</h2>
+        <h2>
+          <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
+          {t.download.platforms[platform]}
+        </h2>
         <div class="files">
           {#each filesOf(platform) as file, index (file.name)}
             <a
               class={['button', index === 0 && 'primary']}
               href={hrefOf(file)}
             >
-              <svg viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10" />
-              </svg>
+              <Download size={15} strokeWidth={1.85} aria-hidden="true" />
               {t.download.arches[platform][file.arch]}
             </a>
           {/each}
@@ -84,7 +96,9 @@
           class="guide"
           href={localize(`/welcome/${platform}`, data.locale)}
         >
-          {t.download.guide} →
+          <BookOpen size={14} strokeWidth={1.75} aria-hidden="true" />
+          {t.download.guide}
+          <ArrowRight size={13} strokeWidth={1.75} aria-hidden="true" />
         </a>
       </li>
     {/each}
@@ -92,7 +106,10 @@
 </section>
 
 <section class="band terminal">
-  <h2 class="label">{t.download.terminal}</h2>
+  <h2 class="label">
+    <Terminal size={14} strokeWidth={1.75} aria-hidden="true" />
+    {t.download.terminal}
+  </h2>
   <div class="commands">
     <div>
       <p>macOS · Linux</p>
@@ -111,12 +128,18 @@
       />
     </div>
   </div>
-  <p class="note">{t.download.signed}</p>
+  <p class="note">
+    <ShieldCheck size={14} strokeWidth={1.75} aria-hidden="true" />
+    {t.download.signed}
+  </p>
 </section>
 
 <section class="band">
   <div class="head">
-    <h2 class="label">{t.download.files}</h2>
+    <h2 class="label">
+      <FileArchive size={14} strokeWidth={1.75} aria-hidden="true" />
+      {t.download.files}
+    </h2>
     {#if release.published}
       <a href={`${release.base}/SHA256SUMS`}>{t.download.checksums}</a>
     {/if}
@@ -197,7 +220,16 @@
   }
 
   h2:not(.label) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     font-size: var(--text-xl);
+  }
+
+  h2.label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
   }
 
   .files {
@@ -206,17 +238,10 @@
     gap: 0.5rem;
   }
 
-  .files svg {
-    width: 1rem;
-    height: 1rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
   .guide {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
     font-size: var(--text-sm);
     text-decoration: none;
     color: var(--ink-soft);
@@ -236,6 +261,9 @@
   }
 
   .note {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
     margin-top: 1rem;
     font-size: var(--text-sm);
     color: var(--ink-soft);

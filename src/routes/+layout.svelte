@@ -31,6 +31,8 @@
 
 <a class="skip" href="#content">{t.chrome.skip}</a>
 
+<div class="column-rails" aria-hidden="true"></div>
+
 <Header locale={data.locale} />
 
 <main id="content" class="column sheet" tabindex="-1">
@@ -61,7 +63,6 @@
   main {
     min-height: calc(100svh - var(--header));
     overflow-x: clip;
-    overscroll-behavior: none;
     outline: none;
   }
 

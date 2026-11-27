@@ -166,6 +166,8 @@ export const zhHant: Strings = {
     back: '所有文章',
     newer: '較新',
     older: '較舊',
+    readTime: '約 {minutes} 分鐘',
+    readMore: '閱讀全文',
   },
   donate: {
     title: '捐助 Incipit',

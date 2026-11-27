@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { Tag } from '@lucide/svelte'
+
   import PageMeta from '#lib/chrome/page-meta.svelte'
   import { htmlLang } from '#lib/i18n/locales.ts'
   import { strings } from '#lib/i18n/strings.ts'
@@ -37,7 +39,12 @@
         id={`v${edition.version}`}
         lang={htmlLang[edition.lang]}
       >
-        <h2><a href={`#v${edition.version}`}>{edition.version}</a></h2>
+        <h2>
+          <a href={`#v${edition.version}`}>
+            <Tag size={17} strokeWidth={1.75} aria-hidden="true" />
+            {edition.version}
+          </a>
+        </h2>
         <Document document={edition.document} />
       </section>
     {/each}
@@ -66,6 +73,9 @@
   }
 
   h2 a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     text-decoration: none;
   }
 </style>

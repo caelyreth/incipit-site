@@ -1,6 +1,9 @@
 <script lang="ts">
+  import { ArrowLeft, ArrowRight, Calendar, Clock } from '@lucide/svelte'
+
   import PageMeta from '#lib/chrome/page-meta.svelte'
   import { longDate } from '#lib/content/dates.ts'
+  import { fill } from '#lib/i18n/format.ts'
   import { localize } from '#lib/i18n/locales.ts'
   import { strings } from '#lib/i18n/strings.ts'
   import Document from '#lib/markdown/document.svelte'
@@ -20,68 +23,139 @@
 />
 
 <header class="page-head">
-  <a class="back" href={localize('/blog', data.locale)}>← {t.blog.back}</a>
   <h1 lang={data.post.fallback ? 'en' : undefined}>{data.post.title}</h1>
-  <p>
-    <time datetime={data.date}>{longDate(data.date, data.locale)}</time>
-    {#if data.post.description}
-      · <span lang={data.post.fallback ? 'en' : undefined}
-        >{data.post.description}</span
-      >
-    {/if}
-  </p>
+  {#if data.post.description}
+    <p lang={data.post.fallback ? 'en' : undefined}>
+      {data.post.description}
+    </p>
+  {/if}
 </header>
 
 <div class="post">
+  <aside class="rail">
+    <a class="back" href={localize('/blog', data.locale)}>
+      <ArrowLeft size={14} strokeWidth={1.75} aria-hidden="true" />
+      {t.blog.back}
+    </a>
+
+    <dl class="facts">
+      <div>
+        <dt>
+          <Calendar size={13} strokeWidth={1.75} aria-hidden="true" />
+          <span class="sr-only">{t.blog.title}</span>
+        </dt>
+        <dd>
+          <time datetime={data.date}
+            >{longDate(data.date, data.locale)}</time
+          >
+        </dd>
+      </div>
+      <div>
+        <dt>
+          <Clock size={13} strokeWidth={1.75} aria-hidden="true" />
+          <span class="sr-only">{t.blog.readTime}</span>
+        </dt>
+        <dd>
+          {fill(t.blog.readTime, { minutes: String(data.readingMinutes) })}
+        </dd>
+      </div>
+    </dl>
+
+    {#if links.length > 0}
+      <Toc label={t.docs.onThisPage} {links} />
+    {/if}
+  </aside>
+
   <article lang={data.post.fallback ? 'en' : undefined}>
     {#key data.post.slug}
       <Document document={data.post.document} />
     {/key}
 
-    <nav class="around">
-      {#if data.newer}
-        <a href={localize(`/blog/${data.newer.slug}`, data.locale)}>
-          <span class="label">{t.blog.newer}</span>
-          {data.newer.title}
-        </a>
-      {/if}
-      {#if data.older}
-        <a
-          class="older"
-          href={localize(`/blog/${data.older.slug}`, data.locale)}
-        >
-          <span class="label">{t.blog.older}</span>
-          {data.older.title}
-        </a>
-      {/if}
-    </nav>
+    {#if data.newer || data.older}
+      <nav class="around">
+        {#if data.newer}
+          <a href={localize(`/blog/${data.newer.slug}`, data.locale)}>
+            <span class="label">
+              <ArrowLeft size={12} strokeWidth={1.75} aria-hidden="true" />
+              {t.blog.newer}
+            </span>
+            {data.newer.title}
+          </a>
+        {/if}
+        {#if data.older}
+          <a
+            class="older"
+            href={localize(`/blog/${data.older.slug}`, data.locale)}
+          >
+            <span class="label">
+              {t.blog.older}
+              <ArrowRight size={12} strokeWidth={1.75} aria-hidden="true" />
+            </span>
+            {data.older.title}
+          </a>
+        {/if}
+      </nav>
+    {/if}
   </article>
-
-  {#if links.length > 1}
-    <aside class="toc">
-      <Toc label={t.docs.onThisPage} {links} />
-    </aside>
-  {/if}
 </div>
 
 <style>
-  .back {
-    font-size: var(--text-sm);
-    color: var(--ink-soft);
-    text-decoration: none;
-  }
-
   .post {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 13rem;
+    grid-template-columns: 13rem minmax(0, 1fr);
     gap: clamp(1.5rem, 4vw, 3rem);
     padding: clamp(1.75rem, 4vw, 2.5rem) var(--pad) 4rem;
   }
 
-  .toc {
+  .rail {
     position: sticky;
     top: calc(var(--header) + 1.5rem);
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
     align-self: start;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    justify-self: start;
+    padding: 0.35rem 0.65rem;
+    margin-left: -0.65rem;
+    border-radius: 6px;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition:
+      background-color var(--quick),
+      color var(--quick);
+  }
+
+  .back:hover {
+    background: var(--hover);
+    color: var(--ink-strong);
+  }
+
+  .facts {
+    display: grid;
+    gap: 0.45rem;
+    margin: 0;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--hairline);
+    font-size: var(--text-sm);
+    color: var(--ink-soft);
+  }
+
+  .facts div {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .facts dd {
+    margin: 0;
   }
 
   .around {
@@ -94,7 +168,7 @@
 
   .around a {
     display: grid;
-    gap: 0.2rem;
+    gap: 0.25rem;
     padding: 0.9rem 1.1rem;
     border: 1px solid var(--hairline);
     border-radius: 8px;
@@ -111,9 +185,19 @@
     background: var(--hover);
   }
 
+  .around .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
   .around .older {
     grid-column: 2;
     text-align: right;
+  }
+
+  .around .older .label {
+    justify-content: flex-end;
   }
 
   @media (max-width: 56rem) {
@@ -121,8 +205,18 @@
       grid-template-columns: 1fr;
     }
 
-    .toc {
-      display: none;
+    .rail {
+      position: static;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+      padding-bottom: 0;
+      border-bottom: 0;
     }
   }
 </style>

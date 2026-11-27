@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Hash } from '@lucide/svelte'
   import type { Snippet } from 'svelte'
 
   let {
@@ -16,16 +17,20 @@
 <svelte:element this={`h${level}`} {id} {...rest}>
   {@render children?.()}
   {#if id}
-    <a class="mark" href={`#${id}`} aria-hidden="true" tabindex="-1">#</a>
+    <a class="mark" href={`#${id}`} aria-hidden="true" tabindex="-1">
+      <Hash size={14} strokeWidth={2} />
+    </a>
   {/if}
 </svelte:element>
 
 <style>
   .mark {
+    display: inline-flex;
+    align-items: center;
     margin-left: 0.35em;
-    font-size: 0.75em;
     color: var(--ink-faint);
     text-decoration: none;
+    vertical-align: middle;
     opacity: 0;
     transition: opacity var(--quick);
   }

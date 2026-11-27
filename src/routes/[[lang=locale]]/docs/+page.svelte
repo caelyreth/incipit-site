@@ -1,7 +1,10 @@
 <script lang="ts">
+  import { ArrowRight, BookOpen } from '@lucide/svelte'
+
   import PageMeta from '#lib/chrome/page-meta.svelte'
   import { localize } from '#lib/i18n/locales.ts'
   import { strings } from '#lib/i18n/strings.ts'
+  import { chapterIcons } from '#lib/ui/icons.ts'
 
   import type { PageProps } from './$types'
 
@@ -23,11 +26,18 @@
 <section class="band">
   <ol class="chapters">
     {#each data.chapters as chapter, index (chapter.slug)}
+      {@const Icon = chapterIcons[chapter.slug] ?? BookOpen}
       <li>
         <a href={localize(`/docs/${chapter.slug}`, data.locale)}>
-          <span class="number">{String(index + 1).padStart(2, '0')}</span>
+          <span class="num-icon">
+            <Icon size={15} strokeWidth={1.75} aria-hidden="true" />
+            <span class="number">{String(index + 1).padStart(2, '0')}</span>
+          </span>
           <span class="title">{chapter.title}</span>
           <span class="description">{chapter.description}</span>
+          <span class="go" aria-hidden="true">
+            <ArrowRight size={14} strokeWidth={1.75} />
+          </span>
         </a>
       </li>
     {/each}
@@ -48,7 +58,7 @@
 
   a {
     display: grid;
-    grid-template-columns: 2.5rem minmax(0, 16rem) minmax(0, 1fr);
+    grid-template-columns: 4.5rem minmax(0, 15rem) minmax(0, 1fr) auto;
     align-items: baseline;
     gap: 1rem;
     padding: 0.95rem 0.6rem;
@@ -62,8 +72,17 @@
   }
 
   a:hover .number,
-  a:hover .description {
-    color: var(--ink);
+  a:hover .description,
+  a:hover .num-icon,
+  a:hover .go {
+    color: var(--ink-strong);
+  }
+
+  .num-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--ink-soft);
   }
 
   .number {
@@ -82,14 +101,24 @@
     color: var(--ink-soft);
   }
 
-  @media (max-width: 40rem) {
+  .go {
+    color: var(--ink-faint);
+    align-self: center;
+  }
+
+  @media (max-width: 44rem) {
     a {
-      grid-template-columns: 2rem minmax(0, 1fr);
+      grid-template-columns: 4rem minmax(0, 1fr) auto;
       gap: 0.2rem 0.75rem;
     }
 
     .description {
       grid-column: 2;
+    }
+
+    .go {
+      grid-row: 1 / span 2;
+      grid-column: 3;
     }
   }
 </style>

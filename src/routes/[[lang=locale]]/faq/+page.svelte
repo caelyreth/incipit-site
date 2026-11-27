@@ -3,6 +3,8 @@
   a long list reads better open than folded.
 -->
 <script lang="ts">
+  import { CircleHelp, Mail } from '@lucide/svelte'
+
   import PageMeta from '#lib/chrome/page-meta.svelte'
   import { strings } from '#lib/i18n/strings.ts'
   import Document from '#lib/markdown/document.svelte'
@@ -36,14 +38,20 @@
   <div class="questions">
     {#each data.questions as item (item.id)}
       <section id={item.id}>
-        <h2>{item.question}</h2>
+        <h2>
+          <CircleHelp size={18} strokeWidth={1.75} aria-hidden="true" />
+          <span>{item.question}</span>
+        </h2>
         <Document
           document={{ nodes: item.answer, frontmatter: {}, meta: {} }}
         />
       </section>
     {/each}
     <p class="more">
-      <a href="mailto:incipit@elm.fm">{t.faq.more}</a>
+      <a href="mailto:incipit@elm.fm">
+        <Mail size={14} strokeWidth={1.75} aria-hidden="true" />
+        {t.faq.more}
+      </a>
     </p>
   </div>
 </div>
@@ -61,6 +69,9 @@
   }
 
   h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
     margin-bottom: 0.5rem;
     font-size: var(--text-lg);
   }
@@ -72,5 +83,11 @@
   .more {
     margin-top: 2.5rem;
     font-size: var(--text-sm);
+  }
+
+  .more a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
   }
 </style>

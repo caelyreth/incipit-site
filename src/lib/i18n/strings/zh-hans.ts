@@ -166,6 +166,8 @@ export const zhHans: Strings = {
     back: '全部文章',
     newer: '较新',
     older: '较早',
+    readTime: '约 {minutes} 分钟',
+    readMore: '阅读全文',
   },
   donate: {
     title: '捐助 Incipit',

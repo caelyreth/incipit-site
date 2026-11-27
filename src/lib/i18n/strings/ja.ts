@@ -185,6 +185,8 @@ export const ja: Strings = {
     back: 'すべての記事',
     newer: '新しい記事',
     older: '古い記事',
+    readTime: '約 {minutes} 分',
+    readMore: '記事を読む',
   },
   donate: {
     title: 'Incipit に寄付する',

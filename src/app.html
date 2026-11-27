@@ -5,15 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <link
+      id="site-icon"
       rel="icon"
       href="%sveltekit.assets%/favicon.svg"
+      data-base="%sveltekit.assets%"
       type="image/svg+xml"
     />
     <script>
       try {
         const theme = localStorage.getItem('incipit:theme')
-        if (theme === 'daybreak' || theme === 'starfield')
+        if (theme === 'daybreak' || theme === 'starfield') {
           document.documentElement.dataset.theme = theme
+          const icon = document.getElementById('site-icon')
+          if (icon) {
+            const base = icon.dataset.base ?? ''
+            icon.href = base + '/favicon-' + theme + '.svg'
+          }
+        }
       } catch {}
     </script>
     %sveltekit.head%

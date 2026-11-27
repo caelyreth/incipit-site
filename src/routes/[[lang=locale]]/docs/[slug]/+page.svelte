@@ -1,9 +1,17 @@
 <script lang="ts">
+  import {
+    ArrowLeft,
+    ArrowRight,
+    BookOpen,
+    Languages,
+  } from '@lucide/svelte'
+
   import PageMeta from '#lib/chrome/page-meta.svelte'
   import { localize } from '#lib/i18n/locales.ts'
   import { strings } from '#lib/i18n/strings.ts'
   import Document from '#lib/markdown/document.svelte'
   import Toc from '#lib/markdown/toc.svelte'
+  import { chapterIcons } from '#lib/ui/icons.ts'
 
   import type { PageProps } from './$types'
 
@@ -24,12 +32,14 @@
     >
     <ol>
       {#each data.chapters as chapter, index (chapter.slug)}
+        {@const Icon = chapterIcons[chapter.slug] ?? BookOpen}
         <li>
           <a
             href={localize(`/docs/${chapter.slug}`, data.locale)}
             aria-current={index === data.at ? 'page' : undefined}
           >
-            {chapter.title}
+            <Icon size={14} strokeWidth={1.75} aria-hidden="true" />
+            <span>{chapter.title}</span>
           </a>
         </li>
       {/each}
@@ -38,7 +48,10 @@
 
   <article lang={data.page.fallback ? 'en' : undefined}>
     {#if data.page.fallback}
-      <p class="fallback">{t.docs.untranslated}</p>
+      <p class="fallback">
+        <Languages size={15} strokeWidth={1.75} aria-hidden="true" />
+        <span>{t.docs.untranslated}</span>
+      </p>
     {/if}
     <h1>{data.page.title}</h1>
     {#if data.page.description}
@@ -51,7 +64,10 @@
     <nav class="turn">
       {#if data.previous}
         <a href={localize(`/docs/${data.previous.slug}`, data.locale)}>
-          <span class="label">{t.docs.previous}</span>
+          <span class="label">
+            <ArrowLeft size={12} strokeWidth={1.75} aria-hidden="true" />
+            {t.docs.previous}
+          </span>
           {data.previous.title}
         </a>
       {/if}
@@ -60,7 +76,10 @@
           class="next"
           href={localize(`/docs/${data.next.slug}`, data.locale)}
         >
-          <span class="label">{t.docs.next}</span>
+          <span class="label">
+            {t.docs.next}
+            <ArrowRight size={12} strokeWidth={1.75} aria-hidden="true" />
+          </span>
           {data.next.title}
         </a>
       {/if}
@@ -102,7 +121,9 @@
   }
 
   .chapters li a {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     padding: 0.35rem 0.6rem;
     margin-left: -0.6rem;
     border-radius: 6px;
@@ -138,6 +159,9 @@
   }
 
   .fallback {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     margin-bottom: 1.5rem;
     padding: 0.6rem 0.9rem;
     border-radius: 6px;
@@ -173,9 +197,19 @@
     background: var(--hover);
   }
 
+  .turn .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
   .turn .next {
     grid-column: 2;
     text-align: right;
+  }
+
+  .turn .next .label {
+    justify-content: flex-end;
   }
 
   @media (max-width: 64rem) {

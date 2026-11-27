@@ -11,6 +11,18 @@ export function readTheme(): ThemeChoice {
     : 'system'
 }
 
+export function syncFavicon(choice: ThemeChoice) {
+  const icon = document.getElementById(
+    'site-icon',
+  ) as HTMLLinkElement | null
+  if (!icon) return
+  const base = icon.dataset.base ?? ''
+  icon.href =
+    choice === 'daybreak' || choice === 'starfield'
+      ? `${base}/favicon-${choice}.svg`
+      : `${base}/favicon.svg`
+}
+
 /**
  * Sets the paper. "As the system" is the default and keeps nothing; a
  * chosen paper is remembered, as it was chosen.
@@ -19,6 +31,7 @@ export function applyTheme(choice: ThemeChoice) {
   const root = document.documentElement
   const change = () => {
     root.dataset.theme = choice
+    syncFavicon(choice)
   }
   try {
     if (choice === 'system') localStorage.removeItem(key)

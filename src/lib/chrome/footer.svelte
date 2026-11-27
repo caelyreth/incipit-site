@@ -4,6 +4,21 @@
 -->
 <script lang="ts">
   import {
+    BookOpen,
+    Check,
+    CircleHelp,
+    Compass,
+    Download,
+    GitBranch,
+    Heart,
+    History,
+    Mail,
+    Newspaper,
+    Rss,
+    Scale,
+  } from '@lucide/svelte'
+
+  import {
     endonym,
     localize,
     locales,
@@ -12,6 +27,7 @@
   import { strings } from '#lib/i18n/strings.ts'
   import { release } from '#lib/release/release.ts'
 
+  import BrandIcon from './brand-icon.svelte'
   import Edge from './edge.svelte'
   import { sections } from './sections.ts'
   import Wordmark from './wordmark.svelte'
@@ -26,6 +42,15 @@
   const more = sections.filter((section) =>
     ['blog', 'faq', 'donate'].includes(section.id),
   )
+  const sectionIcons = {
+    download: Download,
+    welcome: Compass,
+    docs: BookOpen,
+    changelog: History,
+    blog: Newspaper,
+    faq: CircleHelp,
+    donate: Heart,
+  } as const
 </script>
 
 <footer class="footer">
@@ -33,7 +58,10 @@
   <div class="sheet surface">
     <div class="body">
       <div class="about">
-        <Wordmark size="1.25rem" />
+        <div class="brand">
+          <BrandIcon kind="profile" size="1.8rem" />
+          <Wordmark size="1.25rem" />
+        </div>
         <p>{t.footer.about}</p>
         <p class="version">{release.version}</p>
       </div>
@@ -42,10 +70,13 @@
         <p class="label">{t.footer.product}</p>
         <ul>
           {#each product as section (section.id)}
+            {@const Icon =
+              sectionIcons[section.id as keyof typeof sectionIcons]}
             <li>
-              <a href={localize(section.path, locale)}
-                >{t.sections[section.id]}</a
-              >
+              <a href={localize(section.path, locale)}>
+                <Icon size={14} strokeWidth={1.75} aria-hidden="true" />
+                {t.sections[section.id]}
+              </a>
             </li>
           {/each}
         </ul>
@@ -55,15 +86,26 @@
         <p class="label">{t.footer.resources}</p>
         <ul>
           {#each more as section (section.id)}
+            {@const Icon =
+              sectionIcons[section.id as keyof typeof sectionIcons]}
             <li>
-              <a href={localize(section.path, locale)}
-                >{t.sections[section.id]}</a
-              >
+              <a href={localize(section.path, locale)}>
+                <Icon size={14} strokeWidth={1.75} aria-hidden="true" />
+                {t.sections[section.id]}
+              </a>
             </li>
           {/each}
-          <li><a href={repository}>{t.footer.source}</a></li>
           <li>
-            <a href={localize('/blog/feed.xml', locale)}>{t.footer.feed}</a>
+            <a href={repository}>
+              <GitBranch size={14} strokeWidth={1.75} aria-hidden="true" />
+              {t.footer.source}
+            </a>
+          </li>
+          <li>
+            <a href={localize('/blog/feed.xml', locale)}>
+              <Rss size={14} strokeWidth={1.75} aria-hidden="true" />
+              {t.footer.feed}
+            </a>
           </li>
         </ul>
       </nav>
@@ -79,6 +121,9 @@
                 aria-current={other === locale ? 'true' : undefined}
                 data-sveltekit-reload
               >
+                {#if other === locale}
+                  <Check size={14} strokeWidth={2} aria-hidden="true" />
+                {/if}
                 {endonym[other]}
               </a>
             </li>
@@ -90,8 +135,14 @@
     <div class="fine">
       <span>© 2026 Yu (Caelyreth). {t.footer.license}</span>
       <span class="links">
-        <a href={`${repository}/blob/main/BRAND.md`}>{t.footer.brand}</a>
-        <a href="mailto:incipit@elm.fm">incipit@elm.fm</a>
+        <a href={`${repository}/blob/main/BRAND.md`}>
+          <Scale size={13} strokeWidth={1.75} aria-hidden="true" />
+          {t.footer.brand}
+        </a>
+        <a href="mailto:incipit@elm.fm">
+          <Mail size={13} strokeWidth={1.75} aria-hidden="true" />
+          incipit@elm.fm
+        </a>
       </span>
     </div>
   </div>
@@ -153,6 +204,12 @@
     max-width: 22rem;
   }
 
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
   .about p {
     font-size: var(--text-sm);
     color: var(--footer-secondary);
@@ -178,6 +235,9 @@
   }
 
   a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
     text-decoration: none;
   }
 

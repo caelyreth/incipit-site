@@ -2,6 +2,8 @@
   An install command, set as a terminal line with a copy button.
 -->
 <script lang="ts">
+  import { Check, Copy } from '@lucide/svelte'
+
   let {
     command,
     copy,
@@ -21,7 +23,14 @@
 
 <div class="command">
   <code><span class="prompt" aria-hidden="true">$</span>{command}</code>
-  <button type="button" onclick={take}>{done ? copied : copy}</button>
+  <button type="button" onclick={take}>
+    {#if done}
+      <Check size={13} strokeWidth={2} aria-hidden="true" />
+    {:else}
+      <Copy size={13} strokeWidth={1.75} aria-hidden="true" />
+    {/if}
+    {done ? copied : copy}
+  </button>
 </div>
 
 <style>
@@ -54,6 +63,9 @@
 
   button {
     flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
     height: 1.9rem;
     padding: 0 0.75rem;
     border: 1px solid var(--hairline);

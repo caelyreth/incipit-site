@@ -1,4 +1,13 @@
 <script lang="ts">
+  import {
+    ArrowUpRight,
+    Clock,
+    Coffee,
+    Heart,
+    Mail,
+    Users,
+  } from '@lucide/svelte'
+
   import PageMeta from '#lib/chrome/page-meta.svelte'
   import { ways } from '#lib/donate/ways.ts'
   import { strings } from '#lib/i18n/strings.ts'
@@ -8,6 +17,13 @@
 
   let { data }: PageProps = $props()
   const t = $derived(strings(data.locale))
+
+  const wayIcons: Record<string, typeof Heart> = {
+    'GitHub Sponsors': Heart,
+    'Ko-fi': Coffee,
+    'Open Collective': Users,
+    'incipit@elm.fm': Mail,
+  }
 </script>
 
 <PageMeta
@@ -28,18 +44,30 @@
     <h2 class="label">{t.donate.ways}</h2>
     <ul>
       {#each ways as way (way.name)}
+        {@const Icon = wayIcons[way.name] ?? Heart}
         <li>
           {#if way.href}
             <a class="way" href={way.href} rel="noreferrer">
-              <span class="name">{way.name}</span>
+              <span class="name">
+                <Icon size={15} strokeWidth={1.75} aria-hidden="true" />
+                {way.name}
+              </span>
               <span class="note">{way.note[data.locale]}</span>
-              <span class="arrow" aria-hidden="true">→</span>
+              <span class="arrow" aria-hidden="true">
+                <ArrowUpRight size={15} strokeWidth={1.75} />
+              </span>
             </a>
           {:else}
             <span class="way closed">
-              <span class="name">{way.name}</span>
+              <span class="name">
+                <Icon size={15} strokeWidth={1.75} aria-hidden="true" />
+                {way.name}
+              </span>
               <span class="note">{way.note[data.locale]}</span>
-              <span class="soon">{t.donate.soon}</span>
+              <span class="soon">
+                <Clock size={12} strokeWidth={1.75} aria-hidden="true" />
+                {t.donate.soon}
+              </span>
             </span>
           {/if}
         </li>
@@ -89,6 +117,9 @@
   }
 
   .name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
     font-weight: 650;
     color: var(--ink-strong);
   }
@@ -110,6 +141,9 @@
   }
 
   .soon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
     padding: 0.2rem 0.55rem;
     border-radius: 999px;
     background: var(--inset);

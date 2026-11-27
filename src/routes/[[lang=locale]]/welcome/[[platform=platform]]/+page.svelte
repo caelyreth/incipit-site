@@ -5,6 +5,7 @@
   import Document from '#lib/markdown/document.svelte'
   import { readerPlatform } from '#lib/release/platform.ts'
   import { platforms, type Platform } from '#lib/release/platforms.ts'
+  import { platformIcons } from '#lib/ui/icons.ts'
 
   import type { PageProps } from './$types'
 
@@ -33,6 +34,7 @@
   <section class="install">
     <div class="tabs" role="tablist" aria-label={t.welcome.choose}>
       {#each platforms as option (option)}
+        {@const Icon = platformIcons[option]}
         <a
           role="tab"
           href={localize(`/welcome/${option}`, data.locale)}
@@ -49,6 +51,7 @@
             )
           }}
         >
+          <Icon size={15} strokeWidth={1.75} aria-hidden="true" />
           {t.download.platforms[option]}
         </a>
       {/each}
@@ -101,6 +104,9 @@
   }
 
   .tabs a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
     padding: 0.4rem 1rem;
     border-radius: 6px;
     font-size: var(--text-sm);

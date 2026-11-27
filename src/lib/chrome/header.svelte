@@ -1,12 +1,26 @@
 <!--
-  The header: the column's width, fixed at the top. The wordmark goes home;
-  the pages are named in a row; language, theme and Donate sit at the end.
-  The current page is marked by colour and a rule under it, never by
-  weight, so nothing in the row moves. On a narrow screen the row folds
-  into a menu.
+  The header: the column's width, fixed at the top. The icon and wordmark go
+  home; the pages are named in a row; language, theme and Donate sit at the
+  end. The bottom divider only fades in once the reader scrolls down.
 -->
 <script lang="ts">
   import { page } from '$app/state'
+  import {
+    BookOpen,
+    Check,
+    ChevronDown,
+    CircleHelp,
+    Download,
+    Globe,
+    Heart,
+    History,
+    Menu,
+    Moon,
+    Newspaper,
+    Sun,
+    SunMoon,
+    X,
+  } from '@lucide/svelte'
 
   import {
     endonym,
@@ -23,6 +37,7 @@
     type ThemeChoice,
   } from '#lib/state/theme.ts'
 
+  import BrandIcon from './brand-icon.svelte'
   import { navigation, sectionOf } from './sections.ts'
   import Wordmark from './wordmark.svelte'
 
@@ -38,6 +53,14 @@
   let scrollY = $state(0)
   let langMenu = $state<HTMLDetailsElement>()
   const scrolled = $derived(scrollY > 0)
+
+  const navIcons = {
+    download: Download,
+    docs: BookOpen,
+    changelog: History,
+    blog: Newspaper,
+    faq: CircleHelp,
+  } as const
 
   $effect(() => {
     theme = readTheme()
@@ -81,17 +104,20 @@
 <header class="header sheet" class:scrolled>
   <div class="bar">
     <a class="home" href={localize('/', locale)} aria-label={t.chrome.home}>
+      <BrandIcon kind="app" size="1.45rem" />
       <Wordmark size="1.125rem" />
     </a>
 
     <nav class="pages" aria-label={t.chrome.menu} class:open>
       <ul>
         {#each navigation as section (section.id)}
+          {@const Icon = navIcons[section.id as keyof typeof navIcons]}
           <li>
             <a
               href={localize(section.path, locale)}
               aria-current={current === section.id ? 'page' : undefined}
             >
+              <Icon size={14} strokeWidth={1.75} aria-hidden="true" />
               {t.sections[section.id]}
             </a>
           </li>
@@ -102,13 +128,9 @@
     <div class="tools">
       <details class="languages" bind:this={langMenu} bind:open={langOpen}>
         <summary aria-label={t.chrome.language}>
-          <svg viewBox="0 0 16 16" aria-hidden="true">
-            <circle cx="8" cy="8" r="6.25" />
-            <path
-              d="M1.75 8h12.5M8 1.75c-1.9 2-2.6 4-2.6 6.25S6.1 12.25 8 14.25M8 1.75c1.9 2 2.6 4 2.6 6.25s-.7 4.25-2.6 6.25"
-            />
-          </svg>
+          <Globe size={15} strokeWidth={1.75} aria-hidden="true" />
           <span class="current">{endonym[locale]}</span>
+          <ChevronDown size={13} strokeWidth={1.75} aria-hidden="true" />
         </summary>
         <ul>
           {#each locales as other (other)}
@@ -119,7 +141,10 @@
                 aria-current={other === locale ? 'true' : undefined}
                 data-sveltekit-reload
               >
-                {endonym[other]}
+                <span>{endonym[other]}</span>
+                {#if other === locale}
+                  <Check size={14} strokeWidth={2} aria-hidden="true" />
+                {/if}
               </a>
             </li>
           {/each}
@@ -133,21 +158,13 @@
         aria-label={`${t.chrome.theme}: ${t.chrome.themes[theme]}`}
         title={`${t.chrome.theme}: ${t.chrome.themes[theme]}`}
       >
-        <svg viewBox="0 0 16 16" aria-hidden="true">
-          {#if theme === 'starfield'}
-            <path
-              d="M13.5 9.8A5.75 5.75 0 0 1 6.2 2.5a5.75 5.75 0 1 0 7.3 7.3Z"
-            />
-          {:else if theme === 'daybreak'}
-            <circle cx="8" cy="8" r="3" />
-            <path
-              d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"
-            />
-          {:else}
-            <circle cx="8" cy="8" r="6.25" />
-            <path d="M8 1.75v12.5A6.25 6.25 0 0 0 8 1.75Z" class="fill" />
-          {/if}
-        </svg>
+        {#if theme === 'starfield'}
+          <Moon size={15} strokeWidth={1.75} aria-hidden="true" />
+        {:else if theme === 'daybreak'}
+          <Sun size={15} strokeWidth={1.75} aria-hidden="true" />
+        {:else}
+          <SunMoon size={15} strokeWidth={1.75} aria-hidden="true" />
+        {/if}
       </button>
 
       <a
@@ -155,11 +172,7 @@
         href={localize('/donate', locale)}
         aria-current={current === 'donate' ? 'page' : undefined}
       >
-        <svg viewBox="0 0 16 16" aria-hidden="true">
-          <path
-            d="M8 13.5S2.25 10.1 2.25 6.1A2.85 2.85 0 0 1 8 4.6a2.85 2.85 0 0 1 5.75 1.5c0 4-5.75 7.4-5.75 7.4Z"
-          />
-        </svg>
+        <Heart size={14} strokeWidth={1.85} aria-hidden="true" />
         {t.sections.donate}
       </a>
 
@@ -170,13 +183,11 @@
         aria-label={open ? t.chrome.close : t.chrome.menu}
         onclick={() => (open = !open)}
       >
-        <svg viewBox="0 0 16 16" aria-hidden="true">
-          {#if open}
-            <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
-          {:else}
-            <path d="M2 5h12M2 11h12" />
-          {/if}
-        </svg>
+        {#if open}
+          <X size={16} strokeWidth={1.75} aria-hidden="true" />
+        {:else}
+          <Menu size={16} strokeWidth={1.75} aria-hidden="true" />
+        {/if}
       </button>
     </div>
   </div>
@@ -189,7 +200,6 @@
     z-index: 50;
     width: min(100%, var(--column));
     margin-inline: auto;
-    border-inline: 1px solid var(--hairline);
   }
 
   .header::after {
@@ -214,13 +224,15 @@
     z-index: 1;
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1.25rem;
     height: var(--header);
     padding-inline: var(--pad);
   }
 
   .home {
     display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     text-decoration: none;
   }
 
@@ -230,7 +242,7 @@
 
   .pages ul {
     display: flex;
-    gap: 0.25rem;
+    gap: 0.2rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -238,12 +250,15 @@
 
   .pages a {
     position: relative;
-    display: block;
-    padding: 0.35rem 0.65rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.6rem;
     border-radius: 6px;
     font-size: var(--text-sm);
     color: var(--ink-soft);
     text-decoration: none;
+    white-space: nowrap;
     transition:
       background-color var(--quick),
       color var(--quick);
@@ -261,9 +276,9 @@
   .pages a[aria-current='page']::after {
     content: '';
     position: absolute;
-    right: 0.65rem;
+    right: 0.6rem;
     bottom: calc((var(--header) - 2rem) / -2);
-    left: 0.65rem;
+    left: 0.6rem;
     height: 2px;
     background: var(--ink-strong);
   }
@@ -272,21 +287,6 @@
     display: flex;
     align-items: center;
     gap: 0.25rem;
-  }
-
-  svg {
-    width: 1rem;
-    height: 1rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.25;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  svg .fill {
-    fill: currentColor;
-    stroke: none;
   }
 
   summary,
@@ -330,7 +330,7 @@
     position: absolute;
     top: calc(100% + 0.4rem);
     right: 0;
-    min-width: 9rem;
+    min-width: 9.5rem;
     margin: 0;
     padding: 0.3rem;
     border: 1px solid var(--hairline);
@@ -341,7 +341,10 @@
   }
 
   .languages a {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
     padding: 0.35rem 0.6rem;
     border-radius: 5px;
     font-size: var(--text-sm);
@@ -370,17 +373,11 @@
     font-size: var(--text-sm);
   }
 
-  .donate svg {
-    width: 0.9rem;
-    height: 0.9rem;
-    stroke-width: 1.4;
-  }
-
   .toggle {
     display: none;
   }
 
-  @media (max-width: 56rem) {
+  @media (max-width: 60rem) {
     .bar {
       justify-content: space-between;
     }
@@ -396,12 +393,11 @@
     .pages {
       position: absolute;
       top: 100%;
-      right: -1px;
-      left: -1px;
+      right: 0;
+      left: 0;
       display: none;
       padding: 0.5rem var(--pad) 1rem;
-      border: 1px solid var(--hairline);
-      border-top: 0;
+      border-bottom: 1px solid var(--hairline);
       background: var(--sheet);
     }
 
@@ -414,6 +410,7 @@
     }
 
     .pages a {
+      display: flex;
       padding: 0.6rem 0.75rem;
       font-size: var(--text-base);
     }

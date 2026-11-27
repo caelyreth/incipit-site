@@ -17,6 +17,9 @@
     "lint:fix": "oxlint --fix",
     "sync:app": "oxnode scripts/sync-app.ts"
   },
+  "dependencies": {
+    "@lucide/svelte": "^1.82.0"
+  },
   "devDependencies": {
     "@comark/svelte": "^0.9.2",
     "@oxc-node/cli": "^1.0.3",
