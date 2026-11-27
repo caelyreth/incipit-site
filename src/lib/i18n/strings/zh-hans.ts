@@ -155,4 +155,22 @@ export const zhHans = {
     },
     closing: '由此开篇。',
   },
+  support: {
+    title: '像许可证，又不是许可证',
+    dek: 'Incipit 免费，且完整。如果它值得留在你的电脑上，可以帮它一把，留一张藏书票作证。',
+    ways: '支持的方式',
+    soon: '即将开放',
+    plate: {
+      heading: '支持者许可证',
+      number: 'No.',
+      granted: '这份 Incipit 的支持者是',
+      name: '藏书票上的名字',
+      placeholder: '你的名字',
+      unlocks: '它什么也不解锁。Incipit 之前完整，之后也完整。',
+      issued: '签发',
+      print: '打印藏书票',
+      trust:
+        '凭信任，就像旧时的预订名录：先支持，再填你的藏书票。没人核对。',
+    },
+  },
 } satisfies Strings

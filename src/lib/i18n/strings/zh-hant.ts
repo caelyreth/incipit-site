@@ -155,4 +155,22 @@ export const zhHant = {
     },
     closing: '由此開篇。',
   },
+  support: {
+    title: '像授權，又不是授權',
+    dek: 'Incipit 免費，且完整。如果它值得留在你的電腦上，可以幫它一把，留一張藏書票作證。',
+    ways: '支持的方式',
+    soon: '即將開放',
+    plate: {
+      heading: '支持者授權',
+      number: 'No.',
+      granted: '這份 Incipit 的支持者是',
+      name: '藏書票上的名字',
+      placeholder: '你的名字',
+      unlocks: '它什麼也不解鎖。Incipit 之前完整，之後也完整。',
+      issued: '簽發',
+      print: '列印藏書票',
+      trust:
+        '憑信任，就像舊時的預訂名錄：先支持，再填你的藏書票。沒人核對。',
+    },
+  },
 } satisfies Strings

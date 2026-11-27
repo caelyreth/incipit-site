@@ -166,4 +166,23 @@ export const ja = {
     },
     closing: 'ここから、はじまる。',
   },
+  support: {
+    title: 'ライセンスのようで、ライセンスでないもの',
+    dek: 'Incipit は無料で、欠けたところもありません。役に立ったなら、少し後押しを。そのしるしに蔵書票をどうぞ。',
+    ways: '支援の方法',
+    soon: '準備中',
+    plate: {
+      heading: 'サポーター・ライセンス',
+      number: 'No.',
+      granted: 'この Incipit を支えているのは',
+      name: '蔵書票に記す名前',
+      placeholder: 'あなたの名前',
+      unlocks:
+        '何も解除しません。Incipit は前から完全で、これからも完全です。',
+      issued: '発行',
+      print: '蔵書票を印刷する',
+      trust:
+        '昔の予約購読者名簿と同じく、信頼にもとづくもの。先に支援し、それから蔵書票を。確かめる人はいません。',
+    },
+  },
 } satisfies Strings

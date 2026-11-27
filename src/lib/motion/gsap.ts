@@ -23,7 +23,9 @@ export function motion() {
     // Keep real time: an entrance lands when it should, even after a slow
     // frame, rather than stretching to make up every one.
     gsap.ticker.lagSmoothing(0)
-    void document.fonts.ready.then(() => ScrollTrigger.refresh())
+    void document.fonts.ready.then(() => {
+      ScrollTrigger.refresh()
+    })
     registered = true
   }
   return { gsap, ScrollTrigger, SplitText, Flip, DrawSVGPlugin }

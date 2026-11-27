@@ -164,6 +164,25 @@ export const en = {
     },
     closing: 'Here it begins.',
   },
+  support: {
+    title: 'A license that isn’t one',
+    dek: 'Incipit is free and whole. If it has earned its place, you can help it along, and keep a bookplate that says so.',
+    ways: 'Ways to help',
+    soon: 'Opening soon',
+    plate: {
+      heading: 'Supporter License',
+      number: 'No.',
+      granted: 'This copy of Incipit is supported by',
+      name: 'Name on the plate',
+      placeholder: 'Your name',
+      unlocks:
+        'It unlocks nothing. Incipit was whole before, and is whole after.',
+      issued: 'Issued',
+      print: 'Print the plate',
+      trust:
+        'On trust, as the old subscription lists were: give first, then make out your plate. Nobody checks.',
+    },
+  },
 }
 
 export type Strings = typeof en
