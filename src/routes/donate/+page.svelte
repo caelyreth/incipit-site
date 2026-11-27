@@ -26,12 +26,17 @@
     'Open Collective': Users,
     'incipit@elm.fm': Mail,
   }
+  const breadcrumbs = $derived([
+    { name: m.sections_home(undefined, { locale }), path: '/' },
+    { name: m.sections_donate(undefined, { locale }), path: '/donate' },
+  ])
 </script>
 
 <PageMeta
   {locale}
   title={m.donate_title(undefined, { locale })}
   description={m.donate_lede(undefined, { locale })}
+  {breadcrumbs}
 />
 
 <header class="page-head rise">

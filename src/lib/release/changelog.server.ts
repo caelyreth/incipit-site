@@ -88,3 +88,14 @@ export async function editions(
     }
   })
 }
+
+/**
+ * Raw Markdown text of the changelog for `.md` and agent endpoints.
+ */
+export function rawChangelog(locale: Locale = sourceLocale): string {
+  return (
+    sources[`/content/changelogs/${locale}.md`] ??
+    sources[`/content/changelogs/${sourceLocale}.md`] ??
+    ''
+  ).trim()
+}

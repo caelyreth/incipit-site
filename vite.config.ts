@@ -26,7 +26,14 @@ export default defineConfig({
         origin: 'https://incipit.elm.fm',
       },
       prerender: {
-        entries: ['*', '/sitemap.xml'],
+        entries: [
+          '*',
+          '/sitemap.xml',
+          '/llms.txt',
+          '/llms-full.txt',
+          '/faq.md',
+          '/changelog.md',
+        ],
         handleHttpError: 'fail',
         handleMissingId: 'fail',
       },

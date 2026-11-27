@@ -19,12 +19,17 @@
   const locale = $derived(data.locale)
   const featured = $derived(data.posts[0])
   const rest = $derived(data.posts.slice(1))
+  const breadcrumbs = $derived([
+    { name: m.sections_home(undefined, { locale }), path: '/' },
+    { name: m.sections_blog(undefined, { locale }), path: '/blog' },
+  ])
 </script>
 
 <PageMeta
   {locale}
   title={m.blog_title(undefined, { locale })}
   description={m.blog_lede(undefined, { locale })}
+  {breadcrumbs}
 />
 
 <header class="page-head blog-head rise">

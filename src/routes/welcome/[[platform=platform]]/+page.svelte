@@ -22,12 +22,17 @@
   $effect(() => {
     if (!data.platform) chosen = readerPlatform()
   })
+  const breadcrumbs = $derived([
+    { name: m.sections_home(undefined, { locale }), path: '/' },
+    { name: m.sections_welcome(undefined, { locale }), path: '/welcome' },
+  ])
 </script>
 
 <PageMeta
   {locale}
   title={m.welcome_title(undefined, { locale })}
   description={m.welcome_lede(undefined, { locale })}
+  {breadcrumbs}
 />
 
 <header class="page-head rise">

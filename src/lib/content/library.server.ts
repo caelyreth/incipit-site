@@ -139,3 +139,16 @@ export async function entries(
     slugs(collection).map((slug) => entry(collection, locale, slug)),
   )
 }
+
+/**
+ * Raw Markdown source of a collection item for agent / `.md` endpoints.
+ */
+export function rawEntry(
+  collection: string,
+  locale: Locale,
+  slug: string,
+): string | null {
+  const source =
+    find(collection, locale, slug) ?? find(collection, sourceLocale, slug)
+  return source ? source.text.trim() : null
+}

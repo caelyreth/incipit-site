@@ -19,12 +19,19 @@
   const locale = $derived(data.locale)
   const links = $derived(data.page.document.meta.toc?.links ?? [])
   const PageIcon = $derived(chapterIcons[data.page.slug] ?? BookOpen)
+  const breadcrumbs = $derived([
+    { name: m.sections_home(undefined, { locale }), path: '/' },
+    { name: m.sections_docs(undefined, { locale }), path: '/docs' },
+    { name: data.page.title, path: `/docs/${data.page.slug}` },
+  ])
 </script>
 
 <PageMeta
   {locale}
   title={data.page.title}
   description={data.page.description}
+  markdownPath={`/docs/${data.page.slug}.md`}
+  {breadcrumbs}
 />
 
 <div class="docs">

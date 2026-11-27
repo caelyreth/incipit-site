@@ -10,6 +10,7 @@
 
 <svelte:head>
   <title>{page.status} — Incipit</title>
+  <meta name="robots" content="noindex" />
 </svelte:head>
 
 <header class="page-head">

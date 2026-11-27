@@ -9,6 +9,7 @@ import type { PageServerLoad } from './$types'
 interface Question {
   readonly id: string
   readonly question: string
+  readonly answerText: string
   readonly answer: Node[]
 }
 
@@ -40,7 +41,10 @@ function questions(nodes: readonly Node[]): Question[] {
     if (question) out.push(question)
     else out.at(-1)?.answer.push(node)
   }
-  return out
+  return out.map((item) => ({
+    ...item,
+    answerText: item.answer.map(text).join(' ').replace(/\s+/g, ' ').trim(),
+  }))
 }
 
 export const load: PageServerLoad = async ({ url }) => {

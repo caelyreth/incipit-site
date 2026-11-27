@@ -125,11 +125,15 @@ export function hasLocalePrefix(pathname: string): boolean {
   return prefixLocale(pathname) !== undefined
 }
 
+const extensionPattern = /\.[a-z0-9]+$/i
+
 function shouldAutoRedirect(
   pathname: string,
   cookieHeader: string | null | undefined,
 ): boolean {
-  if (pathname.endsWith('.xml') || hasLocalePrefix(pathname)) return false
+  if (extensionPattern.test(pathname) || hasLocalePrefix(pathname)) {
+    return false
+  }
   return !hasLocaleCookie(cookieHeader)
 }
 

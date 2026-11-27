@@ -11,12 +11,21 @@
 
   let { data }: PageProps = $props()
   const locale = $derived(data.locale)
+  const breadcrumbs = $derived([
+    { name: m.sections_home(undefined, { locale }), path: '/' },
+    {
+      name: m.sections_changelog(undefined, { locale }),
+      path: '/changelog',
+    },
+  ])
 </script>
 
 <PageMeta
   {locale}
   title={m.changelog_title(undefined, { locale })}
   description={m.changelog_lede(undefined, { locale })}
+  markdownPath="/changelog.md"
+  {breadcrumbs}
 />
 
 <header class="page-head rise">

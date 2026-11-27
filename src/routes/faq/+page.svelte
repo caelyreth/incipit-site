@@ -8,18 +8,31 @@
   import PageMeta from '#lib/chrome/page-meta.svelte'
   import Document from '#lib/markdown/document.svelte'
   import { m } from '#lib/paraglide/messages.js'
+  import { localizeHref } from '#lib/paraglide/runtime.js'
+  import { faqPageSchema, siteOrigin } from '#lib/seo/structured-data.ts'
   import { scrollStagger } from '#lib/ui/motion.ts'
 
   import type { PageProps } from './$types'
 
   let { data }: PageProps = $props()
   const locale = $derived(data.locale)
+  const faqUrl = $derived(
+    `${siteOrigin}${localizeHref('/faq', { locale })}`,
+  )
+  const schemas = $derived([faqPageSchema(data.questions, faqUrl, locale)])
+  const breadcrumbs = $derived([
+    { name: m.sections_home(undefined, { locale }), path: '/' },
+    { name: m.sections_faq(undefined, { locale }), path: '/faq' },
+  ])
 </script>
 
 <PageMeta
   {locale}
   title={m.faq_title(undefined, { locale })}
   description={m.faq_lede(undefined, { locale })}
+  markdownPath="/faq.md"
+  {breadcrumbs}
+  {schemas}
 />
 
 <header class="page-head rise">

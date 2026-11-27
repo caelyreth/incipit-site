@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://incipit.elm.fm/sitemap.xml
+# Agent / LLM index: https://incipit.elm.fm/llms.txt

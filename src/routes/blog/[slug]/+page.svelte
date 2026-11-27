@@ -13,18 +13,44 @@
   import Toc from '#lib/markdown/toc.svelte'
   import { m } from '#lib/paraglide/messages.js'
   import { localizeHref } from '#lib/paraglide/runtime.js'
+  import {
+    blogPostingSchema,
+    siteOrigin,
+  } from '#lib/seo/structured-data.ts'
 
   import type { PageProps } from './$types'
 
   let { data }: PageProps = $props()
   const locale = $derived(data.locale)
   const links = $derived(data.post.document.meta.toc?.links ?? [])
+  const postUrl = $derived(
+    `${siteOrigin}${localizeHref(`/blog/${data.post.slug}`, { locale })}`,
+  )
+  const schemas = $derived([
+    blogPostingSchema({
+      title: data.post.title,
+      description: data.post.description,
+      date: data.date,
+      url: postUrl,
+      locale,
+    }),
+  ])
+  const breadcrumbs = $derived([
+    { name: m.sections_home(undefined, { locale }), path: '/' },
+    { name: m.sections_blog(undefined, { locale }), path: '/blog' },
+    { name: data.post.title, path: `/blog/${data.post.slug}` },
+  ])
 </script>
 
 <PageMeta
   {locale}
   title={data.post.title}
   description={data.post.description}
+  type="article"
+  publishedTime={data.date}
+  markdownPath={`/blog/${data.post.slug}.md`}
+  {breadcrumbs}
+  {schemas}
 />
 
 <header class="page-head rise">

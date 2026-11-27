@@ -29,6 +29,7 @@
     release,
     type ReleaseFile,
   } from '#lib/release/release.ts'
+  import { softwareApplicationSchema } from '#lib/seo/structured-data.ts'
   import { platformIcons } from '#lib/ui/icons.ts'
   import { scrollStagger } from '#lib/ui/motion.ts'
 
@@ -59,12 +60,20 @@
       ? fileUrl(file)
       : localizeHref(`/welcome/${file.platform}`, { locale })
   }
+
+  const schemas = $derived([softwareApplicationSchema(locale)])
+  const breadcrumbs = $derived([
+    { name: m.sections_home(undefined, { locale }), path: '/' },
+    { name: m.sections_download(undefined, { locale }), path: '/download' },
+  ])
 </script>
 
 <PageMeta
   {locale}
   title={m.download_title(undefined, { locale })}
   description={m.download_lede({ version: release.version }, { locale })}
+  {breadcrumbs}
+  {schemas}
 />
 
 <header class="page-head rise">

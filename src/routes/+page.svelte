@@ -46,6 +46,10 @@
     installScript,
     release,
   } from '#lib/release/release.ts'
+  import {
+    softwareApplicationSchema,
+    websiteSchema,
+  } from '#lib/seo/structured-data.ts'
   import Shot from '#lib/shots/shot.svelte'
   import { scrollStagger } from '#lib/ui/motion.ts'
 
@@ -165,9 +169,13 @@
 
   const featuredPost = $derived(data.posts[0])
   const olderPosts = $derived(data.posts.slice(1))
+  const schemas = $derived([
+    websiteSchema(locale),
+    softwareApplicationSchema(locale),
+  ])
 </script>
 
-<PageMeta {locale} />
+<PageMeta {locale} {schemas} />
 
 <section class="hero band rise">
   <div class="intro">
