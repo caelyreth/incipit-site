@@ -54,3 +54,10 @@ export function localize(path: string, locale: Locale) {
   if (locale === sourceLocale) return path
   return path === '/' ? `/${locale}` : `/${locale}${path}`
 }
+
+/**
+ * The locale a route's optional `lang` param names.
+ */
+export function localeOf(param: string | undefined): Locale {
+  return isLocale(param) ? param : sourceLocale
+}
