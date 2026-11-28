@@ -2,6 +2,7 @@ import type { Handle } from '@sveltejs/kit/hooks'
 
 import {
   autoRedirectTarget,
+  filterRequestForPublishedLocales,
   htmlLang,
   parseAcceptLanguage,
 } from '#lib/i18n/locale.ts'
@@ -30,9 +31,10 @@ function preferredRedirect(request: Request, url: URL): Response | null {
 }
 
 export const handle: Handle = ({ event, resolve }) => {
-  const redirect = preferredRedirect(event.request, event.url)
+  const request = filterRequestForPublishedLocales(event.request)
+  const redirect = preferredRedirect(request, event.url)
   if (redirect) return redirect
-  return paraglideMiddleware(event.request, ({ locale }) =>
+  return paraglideMiddleware(request, ({ locale }) =>
     resolve(event, {
       transformPageChunk: ({ html }) =>
         html.replace('%lang%', htmlLang[locale]),

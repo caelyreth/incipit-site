@@ -63,7 +63,7 @@
 <footer class="footer">
   <Edge side="top" />
   <div class="sheet surface">
-    <div class="body">
+    <div class="body" class:single-locale={locales.length <= 1}>
       <div class="about">
         <div class="brand">
           <BrandIcon kind="profile" size="2.65rem" />
@@ -117,27 +117,29 @@
         </ul>
       </nav>
 
-      <nav aria-label={m.chrome_language(undefined, { locale })}>
-        <p class="label">{m.chrome_language(undefined, { locale })}</p>
-        <ul>
-          {#each locales as other (other)}
-            <li>
-              <a
-                href={localizeHref(path, { locale: other })}
-                hreflang={htmlLang[other]}
-                aria-current={other === locale ? 'true' : undefined}
-                data-sveltekit-reset="false"
-                onclick={() => setLocale(other, { reload: false })}
-              >
-                {#if other === locale}
-                  <Check size={14} strokeWidth={2} aria-hidden="true" />
-                {/if}
-                {endonym[other]}
-              </a>
-            </li>
-          {/each}
-        </ul>
-      </nav>
+      {#if locales.length > 1}
+        <nav aria-label={m.chrome_language(undefined, { locale })}>
+          <p class="label">{m.chrome_language(undefined, { locale })}</p>
+          <ul>
+            {#each locales as other (other)}
+              <li>
+                <a
+                  href={localizeHref(path, { locale: other })}
+                  hreflang={htmlLang[other]}
+                  aria-current={other === locale ? 'true' : undefined}
+                  data-sveltekit-reset="false"
+                  onclick={() => setLocale(other, { reload: false })}
+                >
+                  {#if other === locale}
+                    <Check size={14} strokeWidth={2} aria-hidden="true" />
+                  {/if}
+                  {endonym[other]}
+                </a>
+              </li>
+            {/each}
+          </ul>
+        </nav>
+      {/if}
     </div>
 
     <div class="fine">
@@ -197,6 +199,10 @@
     grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
     gap: 2rem;
     padding: 2.5rem var(--pad) 2rem;
+  }
+
+  .body.single-locale {
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
   }
 
   .about {

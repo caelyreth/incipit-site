@@ -3,12 +3,25 @@ import {
   cookieName,
   getLocale,
   localizeHref,
-  locales,
+  locales as allLocales,
   toLocale,
   type Locale,
 } from '#lib/paraglide/runtime.js'
 
-export { baseLocale, locales, type Locale }
+export const locales: readonly Locale[] = allLocales.filter((locale) =>
+  __PUBLISHED_LOCALES__.includes(locale),
+)
+
+export { baseLocale, type Locale }
+
+/**
+ * Whether `locale` is included in the active `PUBLIC_LOCALES` list.
+ */
+export function isPublishedLocale(
+  locale: Locale | undefined,
+): locale is Locale {
+  return locale !== undefined && locales.includes(locale)
+}
 
 /**
  * The BCP 47 tag each locale's pages are marked with.
@@ -52,7 +65,8 @@ const regionLocale: Record<string, Locale> = {
 }
 
 function lookupLocale(candidate: string): Locale | undefined {
-  return toLocale(candidate) ?? regionLocale[candidate]
+  const resolved = toLocale(candidate) ?? regionLocale[candidate]
+  return isPublishedLocale(resolved) ? resolved : undefined
 }
 
 function matchTag(raw: string): Locale | undefined {
@@ -115,7 +129,8 @@ export function hasLocaleCookie(
 
 function prefixLocale(pathname: string): Locale | undefined {
   const [first = ''] = pathname.slice(1).split('/')
-  return toLocale(first)
+  const parsed = toLocale(first)
+  return isPublishedLocale(parsed) ? parsed : undefined
 }
 
 /**
@@ -152,6 +167,44 @@ export function autoRedirectTarget(
   return localizeHref(`${url.pathname}${url.search}${url.hash}`, {
     locale: preferred,
   })
+}
+
+function stripDisabledCookie(header: string): string {
+  const prefix = `${cookieName}=`
+  return header
+    .split(';')
+    .filter((part) => {
+      const trimmed = part.trim()
+      if (!trimmed.startsWith(prefix)) return true
+      return isPublishedLocale(toLocale(trimmed.slice(prefix.length)))
+    })
+    .join('; ')
+}
+
+function stripDisabledAcceptLanguage(header: string): string {
+  return parseAcceptLanguage(header)
+    .filter((tag) => matchTag(tag) !== undefined)
+    .join(', ')
+}
+
+/**
+ * Strip disabled locale preferences from `Cookie` and `Accept-Language` so
+ * Paraglide stays within the active `PUBLIC_LOCALES` subset.
+ */
+export function filterRequestForPublishedLocales(
+  request: Request,
+): Request {
+  if (locales.length === allLocales.length) return request
+  const headers = new Headers(request.headers)
+  const cookie = headers.get('cookie')
+  if (cookie) {
+    headers.set('cookie', stripDisabledCookie(cookie))
+  }
+  const accept = headers.get('accept-language')
+  if (accept) {
+    headers.set('accept-language', stripDisabledAcceptLanguage(accept))
+  }
+  return new Request(request, { headers })
 }
 
 /**
