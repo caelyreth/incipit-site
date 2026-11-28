@@ -1,10 +1,9 @@
 <!--
   A screenshot of the app, by name. The pictures live in
-  `references/Incipit Screenshots/` as `<File>_Light.webp` (Daybreak) and
+  `src/lib/assets/shots/` as `<File>_Light.webp` (Daybreak) and
   `<File>_Dark.webp` (Starfield); `files` below says which file each name
-  shows. That folder is kept out of Git, so a checkout without it shows the
-  placeholder in each slot. The build turns each picture into AVIF and WebP
-  at 1x and 2x (`?enhanced`), with its size fixed so nothing shifts.
+  shows. The build turns each picture into AVIF and WebP at 1x and 2x
+  (`?enhanced`), with its size fixed so nothing shifts.
 
   Only the current theme's picture is fetched first, decided without
   script:
@@ -22,7 +21,7 @@
   import type { Picture } from 'vite-imagetools'
 
   const pictures = import.meta.glob<Picture>(
-    '/references/Incipit Screenshots/*_{Light,Dark}.webp',
+    '/src/lib/assets/shots/*_{Light,Dark}.webp',
     { eager: true, query: '?enhanced', import: 'default' },
   )
 
@@ -40,9 +39,7 @@
   function find(name: string, theme: 'Light' | 'Dark'): Picture | null {
     const file = files[name]
     return file
-      ? (pictures[
-          `/references/Incipit Screenshots/${file}_${theme}.webp`
-        ] ?? null)
+      ? (pictures[`/src/lib/assets/shots/${file}_${theme}.webp`] ?? null)
       : null
   }
 
