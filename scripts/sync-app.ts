@@ -7,8 +7,8 @@
  * The changelog is read from ../neverland when it is checked out beside
  * this site, otherwise from raw.githubusercontent.com (or the GitHub API
  * when INCIPIT_REPO_TOKEN is set). The edition is read from the public
- * feed; while nothing is published there, the snapshot keeps the names the
- * build will give its files, marked unpublished.
+ * feed; when it cannot be read, a local run keeps the committed snapshot,
+ * while a CI or Vercel build fails rather than ship a stale edition.
  */
 import { existsSync } from 'node:fs'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
@@ -87,11 +87,18 @@ function filesBaseFor(latest: Manifest): string {
   return `${data}/releases/v${encodeURIComponent(latest.version)}`
 }
 
+/**
+ * Why the edition could not be read, for the log and the CI failure.
+ */
+const misses: string[] = []
+
 async function manifest(channel: string): Promise<Manifest | null> {
-  const response = await fetch(
-    `${feed}/${channel}/update-darwin-arm64.json`,
-  )
-  if (!response.ok) return null
+  const url = `${feed}/${channel}/update-darwin-arm64.json`
+  const response = await fetch(url)
+  if (!response.ok) {
+    misses.push(`${url}: ${response.status}`)
+    return null
+  }
   const envelope = (await response.json()) as { payload: string }
   return JSON.parse(atob(envelope.payload)) as Manifest
 }
@@ -144,7 +151,10 @@ async function edition() {
   if (!latest) return null
   const filesBase = filesBaseFor(latest)
   const sums = await fetch(`${filesBase}/SHA256SUMS`)
-  if (!sums.ok) return null
+  if (!sums.ok) {
+    misses.push(`${filesBase}/SHA256SUMS: ${sums.status}`)
+    return null
+  }
   const lines = (await sums.text()).split('\n')
   return {
     version: latest.version,
@@ -185,6 +195,14 @@ if (next) {
     `${JSON.stringify(next, null, 2)}\n`,
   )
   console.log(`release: ${next.version}, ${next.files.length} files`)
+} else if (process.env.CI || process.env.VERCEL) {
+  // A build must not ship the committed snapshot in place of what is
+  // published: when the feed cannot be read, the deploy fails instead.
+  throw new Error(
+    `release: could not read the edition\n${misses.join('\n')}`,
+  )
 } else {
-  console.log('release: nothing published yet; the snapshot is kept')
+  console.log(
+    `release: not read, the snapshot is kept\n  ${misses.join('\n  ')}`,
+  )
 }
