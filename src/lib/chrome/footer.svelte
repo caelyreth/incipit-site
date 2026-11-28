@@ -209,7 +209,6 @@
     display: grid;
     align-content: start;
     gap: 0.75rem;
-    max-width: 22rem;
   }
 
   .brand {
@@ -274,16 +273,31 @@
 
   .links {
     display: flex;
-    gap: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
   }
 
   @media (max-width: 48rem) {
-    .body {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .body,
+    .body.single-locale {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+      padding-block: 2rem 1.75rem;
     }
 
-    .about {
-      grid-column: 1 / -1;
+    .body nav {
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--footer-rule);
+    }
+
+    .label {
+      margin-bottom: 0.55rem;
+    }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
     }
   }
 </style>
