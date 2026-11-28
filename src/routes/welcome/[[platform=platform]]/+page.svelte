@@ -87,29 +87,22 @@
 </div>
 
 <style>
-  /* Installing on one side, the first run on the other: both in sight. */
+  /* Installing first, then the first run, one under the other: each at
+     a reading measure, as both can run long. */
   .welcome {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(2rem, 4vw, 3rem);
     padding: clamp(1.75rem, 3.5vw, 2.75rem) var(--pad) 4rem;
   }
 
+  .install,
   .first {
-    padding-left: clamp(2rem, 4vw, 3rem);
-    border-left: 1px solid var(--hairline);
+    max-width: var(--measure);
   }
 
-  @media (max-width: 60rem) {
-    .welcome {
-      grid-template-columns: 1fr;
-    }
-
-    .first {
-      padding: 2rem 0 0;
-      border-top: 1px solid var(--hairline);
-      border-left: 0;
-    }
+  .first {
+    padding-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--hairline);
   }
 
   .tabs {
