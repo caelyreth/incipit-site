@@ -1,16 +1,19 @@
 <!--
-  A screenshot of the app, by name. Put `<name>.png` (Daybreak) in this
-  folder, and `<name>-dark.png` (Starfield) beside it if there is one. The
-  build turns each into AVIF and WebP at 1x and 2x (`?enhanced`), with its
-  size fixed so nothing shifts as it loads. Until a file is there, the slot
-  keeps its place and says what goes in it.
+  A screenshot of the app, by name. The pictures live in
+  `references/Incipit Screenshots/` as `<File>_Light.webp` (Daybreak) and
+  `<File>_Dark.webp` (Starfield); `files` below says which file each name
+  shows. That folder is kept out of Git, so a checkout without it shows the
+  placeholder in each slot. The build turns each picture into AVIF and WebP
+  at 1x and 2x (`?enhanced`), with its size fixed so nothing shifts.
 
-  Which theme to show is decided without script, so the right file is the
-  only one fetched:
-  - one <picture> follows the system's light or dark, which is what most
-    readers see;
+  Only the current theme's picture is fetched first, decided without
+  script:
+  - one <picture> follows the system's light or dark;
   - a reader who chose a theme against their system gets a second, lazy
     <picture> in that theme, shown in place of the first.
+  Once the page is idle, the other theme's pictures are fetched at low
+  priority, so switching theme shows them at once; not on Save-Data or a
+  slow connection.
 
   `priority` is for the one shot in the first screen: fetched at once, at
   high priority, as it may be the largest thing painted.
@@ -18,19 +21,29 @@
 <script module lang="ts">
   import type { Picture } from 'vite-imagetools'
 
-  const files = import.meta.glob<Picture>('./*.{png,jpg,jpeg,webp,avif}', {
-    eager: true,
-    query: '?enhanced',
-    import: 'default',
-  })
+  const pictures = import.meta.glob<Picture>(
+    '/references/Incipit Screenshots/*_{Light,Dark}.webp',
+    { eager: true, query: '?enhanced', import: 'default' },
+  )
 
-  function find(name: string): Picture | null {
-    for (const [path, picture] of Object.entries(files)) {
-      if (path.replace(/^\.\//, '').replace(/\.[a-z]+$/, '') === name) {
-        return picture
-      }
-    }
-    return null
+  /**
+   * Which reference file each shot shows.
+   */
+  const files: Record<string, string> = {
+    page: 'Page',
+    marks: 'Desk',
+    field: 'Field',
+    desk: 'Sheet',
+    settings: 'Settings',
+  }
+
+  function find(name: string, theme: 'Light' | 'Dark'): Picture | null {
+    const file = files[name]
+    return file
+      ? (pictures[
+          `/references/Incipit Screenshots/${file}_${theme}.webp`
+        ] ?? null)
+      : null
   }
 
   const mime: Record<string, string> = {
@@ -42,6 +55,59 @@
   }
 
   const darkScheme = '(prefers-color-scheme: dark)'
+
+  let prefetching = false
+
+  function slowConnection() {
+    const { connection } = navigator as {
+      connection?: { saveData?: boolean; effectiveType?: string }
+    }
+    return (
+      connection?.saveData === true ||
+      /(^|-)2g$/.test(connection?.effectiveType ?? '')
+    )
+  }
+
+  function showsDark() {
+    const { theme } = document.documentElement.dataset
+    return (
+      theme === 'starfield' ||
+      (theme !== 'daybreak' && matchMedia(darkScheme).matches)
+    )
+  }
+
+  /* A detached copy of each hidden picture, eager and low priority: the
+     browser picks the format and density it would show, and caches it. */
+  function fetchOtherTheme() {
+    if (slowConnection()) {
+      return
+    }
+    const other = showsDark() ? '.chosen-light' : '.chosen-dark'
+    for (const picture of document.querySelectorAll(`.shot ${other}`)) {
+      const copy = picture.cloneNode(true) as HTMLPictureElement
+      const img = copy.querySelector('img')
+      if (img) {
+        img.fetchPriority = 'low'
+        img.loading = 'eager'
+      }
+    }
+  }
+
+  function prefetchOtherTheme() {
+    if (prefetching) {
+      return
+    }
+    prefetching = true
+    const idle = () =>
+      'requestIdleCallback' in window
+        ? requestIdleCallback(fetchOtherTheme, { timeout: 4000 })
+        : setTimeout(fetchOtherTheme, 1500)
+    if (document.readyState === 'complete') {
+      idle()
+    } else {
+      addEventListener('load', idle, { once: true })
+    }
+  }
 </script>
 
 <script lang="ts">
@@ -61,9 +127,15 @@
     priority?: boolean
   } = $props()
 
-  const light = $derived(find(name))
-  const dark = $derived(find(`${name}-dark`))
+  const light = $derived(find(name, 'Light'))
+  const dark = $derived(find(name, 'Dark'))
   const fallback = $derived(light ?? dark)
+
+  $effect(() => {
+    if (light && dark) {
+      prefetchOtherTheme()
+    }
+  })
 </script>
 
 {#snippet sources(picture: Picture, media?: string)}
@@ -108,7 +180,7 @@
     {:else}
       <div class="empty" role="img" aria-label={alt}>
         <span class="label">{missing}</span>
-        <code>{name}.png</code>
+        <code>{files[name] ?? name}_Light.webp</code>
       </div>
     {/if}
   </div>
