@@ -311,7 +311,6 @@
       </div>
       <Document
         document={data.latest.document}
-        class="compact"
         lang={htmlLang[data.latest.lang]}
       />
     </div>
@@ -510,9 +509,7 @@
 
   .latest {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    align-items: start;
-    gap: clamp(2rem, 5vw, 4rem);
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .head {
@@ -542,8 +539,7 @@
 
   @media (max-width: 56rem) {
     .feature,
-    .feature:nth-child(even),
-    .latest {
+    .feature:nth-child(even) {
       grid-template-columns: 1fr;
     }
 
