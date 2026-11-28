@@ -267,7 +267,7 @@
         name={feature.id}
         alt={feature.alt}
         missing={m.shots_missing(undefined, { locale })}
-        ratio="4 / 3"
+        ratio="16 / 10"
         caption
       />
     </article>
@@ -529,18 +529,25 @@
 
   .features {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 clamp(1.5rem, 3vw, 2.5rem);
-    row-gap: clamp(2.5rem, 5vw, 3.5rem);
+    row-gap: clamp(3rem, 6vw, 4.5rem);
     border-top: 1px solid var(--hairline);
   }
 
-  /* Text over its picture; the pictures of a row start on one line. */
+  /* One feature a row: text beside a wide picture, sides alternating, so
+     each screenshot is shown large enough to read. */
   .feature {
     display: grid;
-    grid-row: span 2;
-    grid-template-rows: subgrid;
-    row-gap: 1.25rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: center;
+    gap: 1.25rem clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .feature:nth-child(even) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .feature:nth-child(even) .text {
+    order: 2;
   }
 
   .text {
@@ -749,9 +756,14 @@
   }
 
   @media (max-width: 56rem) {
-    .features,
+    .feature,
+    .feature:nth-child(even),
     .latest {
       grid-template-columns: 1fr;
+    }
+
+    .feature:nth-child(even) .text {
+      order: 0;
     }
 
     .more dl {
