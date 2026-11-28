@@ -1,14 +1,16 @@
 /**
  * Brings in what the site shows of the app: its changelog, and its latest
- * edition as the update feed and the data host describe it.
+ * edition as its GitHub release describes it.
  *
  * Bun run sync:app
  *
  * The changelog is read from ../neverland when it is checked out beside
  * this site, otherwise from raw.githubusercontent.com (or the GitHub API
- * when INCIPIT_REPO_TOKEN is set). The edition is read from the public
- * feed; when it cannot be read, a local run keeps the committed snapshot,
- * while a CI or Vercel build fails rather than ship a stale edition.
+ * when INCIPIT_REPO_TOKEN is set). The edition is read from the app's
+ * GitHub releases, not the update feed: Cloudflare's Bot Fight Mode refuses
+ * build machines there. When it cannot be read, a local run keeps the
+ * committed snapshot, while a CI or Vercel build fails rather than ship a
+ * stale edition.
  */
 import { existsSync } from 'node:fs'
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
@@ -18,7 +20,6 @@ const root = resolve(import.meta.dirname, '..')
 const app = resolve(root, '../neverland')
 const repository = 'caelyreth/incipit'
 const branch = 'main'
-const feed = 'https://incipit.updates.elm.fm'
 const data = 'https://incipit.data.elm.fm'
 
 const changelogFiles = {
@@ -70,21 +71,18 @@ async function changelogFile(
   return fetchChangelogFile(filename, required)
 }
 
-interface Manifest {
-  readonly version: string
-  readonly date?: string
-  readonly channel?: string
-  readonly artifact?: {
-    readonly url?: string
-  }
+interface Asset {
+  readonly name: string
+  readonly size: number
+  readonly browser_download_url: string
 }
 
-function filesBaseFor(latest: Manifest): string {
-  const url = latest.artifact?.url
-  if (url) {
-    return new URL('.', url).href.replace(/\/$/, '')
-  }
-  return `${data}/releases/v${encodeURIComponent(latest.version)}`
+interface GitHubRelease {
+  readonly tag_name: string
+  readonly draft: boolean
+  readonly prerelease: boolean
+  readonly published_at: string | null
+  readonly assets: readonly Asset[]
 }
 
 /**
@@ -92,15 +90,38 @@ function filesBaseFor(latest: Manifest): string {
  */
 const misses: string[] = []
 
-async function manifest(channel: string): Promise<Manifest | null> {
-  const url = `${feed}/${channel}/update-darwin-arm64.json`
-  const response = await fetch(url)
+function githubHeaders(accept: string): Record<string, string> {
+  const token = process.env.INCIPIT_REPO_TOKEN ?? process.env.GITHUB_TOKEN
+  return token
+    ? { Accept: accept, Authorization: `Bearer ${token}` }
+    : { Accept: accept }
+}
+
+async function releases(): Promise<GitHubRelease[]> {
+  const url = `https://api.github.com/repos/${repository}/releases?per_page=20`
+  const response = await fetch(url, {
+    headers: githubHeaders('application/vnd.github+json'),
+  })
   if (!response.ok) {
     misses.push(`${url}: ${response.status}`)
-    return null
+    return []
   }
-  const envelope = (await response.json()) as { payload: string }
-  return JSON.parse(atob(envelope.payload)) as Manifest
+  return ((await response.json()) as GitHubRelease[]).filter(
+    (release) =>
+      !release.draft &&
+      release.assets.some((asset) => asset.name === 'SHA256SUMS'),
+  )
+}
+
+/**
+ * The newest release, else the newest prerelease: as the update feed has
+ * it.
+ */
+async function latestRelease() {
+  const published = await releases()
+  return (
+    published.find((release) => !release.prerelease) ?? published[0] ?? null
+  )
 }
 
 const kinds = [
@@ -122,50 +143,49 @@ function classify(name: string) {
   return null
 }
 
-async function size(base: string, name: string) {
-  const response = await fetch(`${base}/${name}`, { method: 'HEAD' })
-  const length = response.headers.get('content-length')
-  return length ? Number(length) : null
+function fields(line: string): [string, string] {
+  const [sha256 = '', name = ''] = line.trim().split(/\s+\*?/)
+  return [sha256, name]
 }
 
-function fileOf(base: string, line: string) {
-  const [sha256 = '', name = ''] = line.trim().split(/\s+\*?/)
+function fileOf(sizes: ReadonlyMap<string, number>, line: string) {
+  const [sha256, name] = fields(line)
   const kind = classify(name)
   if (!sha256 || !kind) return []
-  return [
-    size(base, name).then((bytes) => ({
-      ...kind,
-      name,
-      size: bytes,
-      sha256,
-    })),
-  ]
+  return [{ ...kind, name, size: sizes.get(name) ?? null, sha256 }]
 }
 
-async function latestManifest() {
-  return (await manifest('release')) ?? manifest('prerelease')
-}
-
-async function edition() {
-  const latest = await latestManifest()
-  if (!latest) return null
-  const filesBase = filesBaseFor(latest)
-  const sums = await fetch(`${filesBase}/SHA256SUMS`)
-  if (!sums.ok) {
-    misses.push(`${filesBase}/SHA256SUMS: ${sums.status}`)
+async function checksums(release: GitHubRelease) {
+  const asset = release.assets.find((each) => each.name === 'SHA256SUMS')
+  const response = await fetch(asset?.browser_download_url ?? '')
+  if (!response.ok) {
+    misses.push(`${release.tag_name} SHA256SUMS: ${response.status}`)
     return null
   }
-  const lines = (await sums.text()).split('\n')
+  return (await response.text()).split('\n')
+}
+
+/**
+ * The latest edition, read from the app's GitHub releases. The files are
+ * served from the data host, under the same names.
+ */
+async function edition() {
+  const latest = await latestRelease()
+  if (!latest) return null
+  const lines = await checksums(latest)
+  if (!lines) return null
+  const version = latest.tag_name.replace(/^v/, '')
+  const sizes = new Map(
+    latest.assets.map((asset) => [asset.name, asset.size]),
+  )
   return {
-    version: latest.version,
-    channel: latest.channel ?? 'prerelease',
-    date: latest.date ?? null,
+    version,
+    channel: latest.prerelease ? 'prerelease' : 'release',
+    date: latest.published_at,
     published: true,
     base: data,
-    filesBase,
-    files: await Promise.all(
-      lines.flatMap((line) => fileOf(filesBase, line)),
-    ),
+    filesBase: `${data}/releases/v${encodeURIComponent(version)}`,
+    files: lines.flatMap((line) => fileOf(sizes, line)),
   }
 }
 
