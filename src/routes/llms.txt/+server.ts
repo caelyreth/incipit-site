@@ -34,7 +34,7 @@ export const GET: RequestHandler = async () => {
 
   const body = `# Incipit
 
-> Incipit is a free, open-source (AGPL-3.0), minimalist desktop writing app for macOS, Windows, and Linux. Write Markdown that takes its shape as you type, and keep every sheet in a local SQLite notebook folder on your computer—with no account, no cloud, and no telemetry.
+> Incipit is a free, open-source (AGPL-3.0) desktop writing app for macOS, Windows, and Linux. Markdown-style typing shapes the page as you write (the page is stored as structured content, not as Markdown text), and every sheet is kept in a local notebook folder on your computer, with no account, no cloud, and no telemetry. Markdown and PDF are export formats.
 
 Current version: ${release.version} (${release.channel}).
 Install (macOS / Linux): \`${installScript}\`

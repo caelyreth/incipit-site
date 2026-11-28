@@ -36,7 +36,7 @@ export const GET: RequestHandler = () => {
 
   const body = `# Incipit — Full Documentation
 
-> Free, minimalist desktop writing app for macOS, Windows, and Linux (AGPL-3.0).
+> Free, quiet desktop writing app for macOS, Windows, and Linux (AGPL-3.0).
 
 ## Release & Installation (${release.version})
 
