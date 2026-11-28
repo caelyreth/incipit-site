@@ -257,9 +257,10 @@
   .fine {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
     gap: 0.5rem 1.5rem;
-    padding: 1rem var(--pad) 1.5rem;
+    padding: 1.25rem var(--pad);
     border-top: 1px solid var(--footer-rule);
     font-size: var(--text-xs);
     color: var(--footer-secondary);
