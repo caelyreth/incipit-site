@@ -58,6 +58,8 @@
     border-left: 1px solid var(--hairline);
   }
 
+  /* Hover only tints the entry; the marker on the rail belongs to the
+     heading being read, and appears without motion. */
   a {
     position: relative;
     display: block;
@@ -67,33 +69,12 @@
     line-height: 1.35;
     color: var(--ink-soft);
     text-decoration: none;
-    transition:
-      color var(--quick),
-      background-color var(--quick);
-  }
-
-  a::before {
-    content: '';
-    position: absolute;
-    left: -1px;
-    top: 0.3rem;
-    bottom: 0.3rem;
-    width: 2px;
-    background: var(--ink-strong);
-    transform: scaleY(0);
-    transition:
-      transform var(--normal) var(--ease),
-      background-color var(--quick);
+    transition: none;
   }
 
   a:hover {
     background: var(--hover);
     color: var(--ink-strong);
-  }
-
-  a:hover::before {
-    transform: scaleY(1);
-    background: var(--guide);
   }
 
   a.active {
@@ -103,7 +84,12 @@
   }
 
   a.active::before {
-    transform: scaleY(1);
+    content: '';
+    position: absolute;
+    top: 0.3rem;
+    bottom: 0.3rem;
+    left: -1px;
+    width: 2px;
     background: var(--ink-strong);
   }
 </style>
