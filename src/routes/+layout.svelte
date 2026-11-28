@@ -1,7 +1,9 @@
 <script lang="ts">
   import '#lib/styles/tokens.css'
   import '#lib/styles/base.css'
+  import { dev } from '$app/env'
   import { goto, onNavigate } from '$app/navigation'
+  import { injectAnalytics } from '@vercel/analytics/sveltekit'
   import { onMount } from 'svelte'
 
   import Edge from '#lib/chrome/edge.svelte'
@@ -11,6 +13,8 @@
   import { m } from '#lib/paraglide/messages.js'
 
   import type { LayoutProps } from './$types'
+
+  injectAnalytics({ mode: dev ? 'development' : 'production' })
 
   let { data, children }: LayoutProps = $props()
 
