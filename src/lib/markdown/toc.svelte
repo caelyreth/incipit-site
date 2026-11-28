@@ -58,8 +58,8 @@
     border-left: 1px solid var(--hairline);
   }
 
-  /* Hover only tints the entry; the marker on the rail belongs to the
-     heading being read, and appears without motion. */
+  /* Hover fades a tint in; the marker on the rail belongs to the heading
+     being read, and never animates, so it cannot flash. */
   a {
     position: relative;
     display: block;
@@ -69,7 +69,9 @@
     line-height: 1.35;
     color: var(--ink-soft);
     text-decoration: none;
-    transition: none;
+    transition:
+      background-color var(--quick),
+      color var(--quick);
   }
 
   a:hover {

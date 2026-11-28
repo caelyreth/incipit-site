@@ -142,7 +142,9 @@
     font-size: var(--text-sm);
     color: var(--ink-soft);
     text-decoration: none;
-    transition: none;
+    transition:
+      background-color var(--quick),
+      color var(--quick);
   }
 
   .chapters li a:hover {

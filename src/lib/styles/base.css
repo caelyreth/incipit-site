@@ -345,7 +345,9 @@ img {
   line-height: 1.4;
   color: var(--ink-soft);
   text-decoration: none;
-  transition: none;
+  transition:
+    background-color var(--quick),
+    color var(--quick);
 }
 
 .index a:hover {
