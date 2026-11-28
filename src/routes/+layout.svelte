@@ -1,11 +1,10 @@
 <script lang="ts">
   import '#lib/styles/tokens.css'
   import '#lib/styles/base.css'
-  import { dev } from '$app/env'
   import { goto, onNavigate } from '$app/navigation'
-  import { injectAnalytics } from '@vercel/analytics/sveltekit'
   import { onMount } from 'svelte'
 
+  import { injectAnalytics } from '#lib/analytics.svelte.ts'
   import Edge from '#lib/chrome/edge.svelte'
   import Footer from '#lib/chrome/footer.svelte'
   import Header from '#lib/chrome/header.svelte'
@@ -14,7 +13,7 @@
 
   import type { LayoutProps } from './$types'
 
-  injectAnalytics({ mode: dev ? 'development' : 'production' })
+  injectAnalytics()
 
   let { data, children }: LayoutProps = $props()
 
