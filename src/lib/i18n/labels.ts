@@ -58,9 +58,7 @@ const archMessages: Record<Platform, Record<Arch, MessageGetter>> = {
 }
 
 const wayMessages: Record<string, MessageGetter> = {
-  'GitHub Sponsors': m.donate_way_github_sponsors,
   'Ko-fi': m.donate_way_kofi,
-  'Open Collective': m.donate_way_open_collective,
   'incipit@elm.fm': m.donate_way_contact,
 }
 

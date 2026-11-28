@@ -1,12 +1,5 @@
 <script lang="ts">
-  import {
-    ArrowUpRight,
-    Clock,
-    Coffee,
-    Heart,
-    Mail,
-    Users,
-  } from '@lucide/svelte'
+  import { ArrowUpRight, Clock, Coffee, Heart, Mail } from '@lucide/svelte'
 
   import PageMeta from '#lib/chrome/page-meta.svelte'
   import { ways } from '#lib/donate/ways.ts'
@@ -21,9 +14,7 @@
   const locale = $derived(data.locale)
 
   const wayIcons: Record<string, typeof Heart> = {
-    'GitHub Sponsors': Heart,
     'Ko-fi': Coffee,
-    'Open Collective': Users,
     'incipit@elm.fm': Mail,
   }
   const breadcrumbs = $derived([

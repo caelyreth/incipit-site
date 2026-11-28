@@ -9,8 +9,6 @@ export interface Way {
 }
 
 export const ways: readonly Way[] = [
-  { name: 'GitHub Sponsors', href: null },
-  { name: 'Ko-fi', href: null },
-  { name: 'Open Collective', href: null },
+  { name: 'Ko-fi', href: 'https://ko-fi.com/caelyreth' },
   { name: 'incipit@elm.fm', href: 'mailto:incipit@elm.fm' },
 ]
