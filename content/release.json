@@ -1,90 +1,90 @@
 {
-  "version": "1.0.0-alpha.1",
+  "version": "1.0.0-alpha.2",
   "channel": "prerelease",
-  "date": "2026-11-27T15:59:04Z",
+  "date": "2026-11-28T05:05:01Z",
   "published": true,
   "base": "https://incipit.data.elm.fm",
-  "filesBase": "https://incipit.data.elm.fm/releases/v1.0.0-alpha.1",
+  "filesBase": "https://incipit.data.elm.fm/releases/v1.0.0-alpha.2",
   "files": [
     {
       "platform": "macos",
       "arch": "amd64",
       "kind": "dmg",
-      "name": "incipit-1.0.0-alpha.1-amd64.dmg",
-      "size": 18162709,
-      "sha256": "19053dc4cf1560e96e0e0633d6bb551d6b7a0cf22ac483b2d2e35ccd4e1eba49"
+      "name": "incipit-1.0.0-alpha.2-amd64.dmg",
+      "size": 18161685,
+      "sha256": "fd8a0ebc50812a99f109ad151a378e8c629832216f64be3b2ab5ace2012e488e"
     },
     {
       "platform": "macos",
       "arch": "arm64",
       "kind": "dmg",
-      "name": "incipit-1.0.0-alpha.1-arm64.dmg",
-      "size": 15865366,
-      "sha256": "7e981a253f25bdde5a3f9814f74508e5fc3327628b561803e51cf67f32da35a7"
+      "name": "incipit-1.0.0-alpha.2-arm64.dmg",
+      "size": 15853589,
+      "sha256": "06f6b30ab2ddbca598b731245fe44967d101f492f43cc5b774e6d3da506875ee"
     },
     {
       "platform": "linux",
       "arch": "amd64",
       "kind": "tarball",
-      "name": "incipit-1.0.0-alpha.1-linux-amd64.tar.gz",
-      "size": 20854550,
-      "sha256": "3f82143a316f3370185a62937136446a61d0505e5a7236bc3f6870f4651352b1"
+      "name": "incipit-1.0.0-alpha.2-linux-amd64.tar.gz",
+      "size": 20855038,
+      "sha256": "d51416d334ce48fb8ee0937d01f9502fa8869e5f5b6d5780f8c82234e9668a39"
     },
     {
       "platform": "linux",
       "arch": "arm64",
       "kind": "tarball",
-      "name": "incipit-1.0.0-alpha.1-linux-arm64.tar.gz",
-      "size": 19252226,
-      "sha256": "7404c9899e9a2f1cbfbc1be5696691d2b802411e95f87e5b07d39ede0209bb0a"
+      "name": "incipit-1.0.0-alpha.2-linux-arm64.tar.gz",
+      "size": 19253809,
+      "sha256": "1a3f8f26115a15ab83aa2f3051e5ec11982ed9c2490c8d7762ca4af9535c1c8d"
     },
     {
       "platform": "linux",
       "arch": "arm64",
       "kind": "rpm",
-      "name": "incipit-1.0.0.alpha.1-1.aarch64.rpm",
-      "size": 19222089,
-      "sha256": "6250697bfbc8082babcc8a356294f59d4bab5309db3ee4af743b3e35b0345f27"
+      "name": "incipit-1.0.0.alpha.2-1.aarch64.rpm",
+      "size": 19223409,
+      "sha256": "6456d332745203ca928819bbfc821af9eb6f9c58b39e95fd604ff1f3003b81fd"
     },
     {
       "platform": "linux",
       "arch": "amd64",
       "kind": "rpm",
-      "name": "incipit-1.0.0.alpha.1-1.x86_64.rpm",
-      "size": 20824252,
-      "sha256": "972a78dd2b3d0f8bb77031b8fe3b9eb4a75f061fabd9ffda4b0647652d179292"
+      "name": "incipit-1.0.0.alpha.2-1.x86_64.rpm",
+      "size": 20824899,
+      "sha256": "7be11999a9985970828342ea777591e8d11d920616c246b2c871f5c83337fac3"
     },
     {
       "platform": "windows",
       "arch": "amd64",
       "kind": "setup",
-      "name": "incipit-setup-1.0.0-alpha.1-amd64.exe",
-      "size": 15347576,
-      "sha256": "df47e5f13e1a95e1f07d5c434d182c170616b702e1386023930de5fc0917fd9c"
+      "name": "incipit-setup-1.0.0-alpha.2-amd64.exe",
+      "size": 15348972,
+      "sha256": "2f1ae597d2b9f07745b04ed8c92066c9ad9bb8a59dc169bd3d91fa8840f0d14d"
     },
     {
       "platform": "windows",
       "arch": "arm64",
       "kind": "setup",
-      "name": "incipit-setup-1.0.0-alpha.1-arm64.exe",
-      "size": 13286859,
-      "sha256": "e6d94eb942bde45bd38d5cb1ec4731ea83f72fbeaafe6939d31c87dad994f02c"
+      "name": "incipit-setup-1.0.0-alpha.2-arm64.exe",
+      "size": 13286246,
+      "sha256": "5cf0eb662ecd9011073bca327c373947d0559b2d2dfcbdf830ab4f2326b91367"
     },
     {
       "platform": "linux",
       "arch": "amd64",
       "kind": "deb",
-      "name": "incipit_1.0.0.alpha.1_amd64.deb",
-      "size": 20822544,
-      "sha256": "77d8d37e4d40a644dbc1f0f6127ceca56e28f3bc028fa9eadebadaf29d28c57a"
+      "name": "incipit_1.0.0.alpha.2_amd64.deb",
+      "size": 20822628,
+      "sha256": "eed88da9575fa197ced169001ff1ce7e4c01cb717e3ab5a2e4cd6d8dd9f7e341"
     },
     {
       "platform": "linux",
       "arch": "arm64",
       "kind": "deb",
-      "name": "incipit_1.0.0.alpha.1_arm64.deb",
-      "size": 19219778,
-      "sha256": "3eb2134bcbf9010f78123f22c1cae18192c2af97dc89ae15e0b290dc93f755e6"
+      "name": "incipit_1.0.0.alpha.2_arm64.deb",
+      "size": 19221280,
+      "sha256": "ce4412b88ab96754adb2bf2d197ed23bbe3323984c32f559f652cd5179862ed3"
     }
   ]
 }
