@@ -81,12 +81,6 @@
     hreflang="x-default"
     href={`${siteOrigin}${localizeHref(path, { locale: baseLocale })}`}
   />
-  <link
-    rel="alternate"
-    type="application/rss+xml"
-    title={`${name} — ${m.blog_title(undefined, { locale })}`}
-    href={`${siteOrigin}${localizeHref('/blog/feed.xml', { locale })}`}
-  />
   {#if markdownPath}
     <link
       rel="alternate"

@@ -9,7 +9,6 @@ export const sections = [
   { id: 'welcome', path: '/welcome' },
   { id: 'docs', path: '/docs' },
   { id: 'changelog', path: '/changelog' },
-  { id: 'blog', path: '/blog' },
   { id: 'faq', path: '/faq' },
   { id: 'donate', path: '/donate' },
 ] as const satisfies readonly { id: SectionId; path: string }[]

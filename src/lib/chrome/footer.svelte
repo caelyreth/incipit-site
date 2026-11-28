@@ -14,8 +14,6 @@
     Heart,
     History,
     Mail,
-    Newspaper,
-    Rss,
     Scale,
   } from '@lucide/svelte'
 
@@ -47,14 +45,13 @@
     ['download', 'welcome', 'docs', 'changelog'].includes(section.id),
   )
   const more = sections.filter((section) =>
-    ['blog', 'faq', 'donate'].includes(section.id),
+    ['faq', 'donate'].includes(section.id),
   )
   const sectionIcons = {
     download: Download,
     welcome: Compass,
     docs: BookOpen,
     changelog: History,
-    blog: Newspaper,
     faq: CircleHelp,
     donate: Heart,
   } as const
@@ -106,12 +103,6 @@
             <a href={repository}>
               <GitBranch size={14} strokeWidth={1.75} aria-hidden="true" />
               {m.footer_source(undefined, { locale })}
-            </a>
-          </li>
-          <li>
-            <a href={localizeHref('/blog/feed.xml', { locale })}>
-              <Rss size={14} strokeWidth={1.75} aria-hidden="true" />
-              {m.footer_feed(undefined, { locale })}
             </a>
           </li>
         </ul>

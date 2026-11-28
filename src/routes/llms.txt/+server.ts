@@ -14,22 +14,15 @@ import type { RequestHandler } from './$types'
 export const prerender = true
 
 export const GET: RequestHandler = async () => {
-  const [docs, blog] = await Promise.all([
-    entries('docs', 'en'),
-    entries('blog', 'en'),
-  ])
+  const docs = await entries('docs', 'en')
 
   const docLines = docs.map(
     (doc) =>
       `- [${doc.title}](${siteOrigin}/docs/${doc.slug}.md): ${doc.description}`,
   )
-  const blogLines = blog.map(
-    (post) =>
-      `- [${post.title}](${siteOrigin}/blog/${post.slug}.md): ${post.description} (${post.date})`,
-  )
   const languageLines = locales.map(
     (locale) =>
-      `- [${endonym[locale]} (${htmlLang[locale]})](${siteOrigin}${localizeHref('/', { locale })}): RSS feed at ${siteOrigin}${localizeHref('/blog/feed.xml', { locale })}`,
+      `- [${endonym[locale]} (${htmlLang[locale]})](${siteOrigin}${localizeHref('/', { locale })})`,
   )
 
   const body = `# Incipit
@@ -52,10 +45,6 @@ ${docLines.join('\n')}
 - [Getting Started](${siteOrigin}/welcome): Platform install guides and first-run walkthrough.
 - [Changelog](${siteOrigin}/changelog.md): Release notes across versions, newest first.
 - [Frequently Asked Questions](${siteOrigin}/faq.md): Licensing, storage, export, sync, updates, CJK typography, and support.
-
-## Blog
-
-${blogLines.join('\n')}
 
 ## Languages
 

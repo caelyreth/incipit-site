@@ -1,8 +1,6 @@
 <script lang="ts">
   import {
     ArrowRight,
-    Calendar,
-    Clock,
     Columns2,
     Download,
     FileOutput,
@@ -16,11 +14,9 @@
     Layers,
     LayoutGrid,
     Monitor,
-    Newspaper,
     Palette,
     PenLine,
     RefreshCw,
-    Rss,
     Scale,
     Sigma,
     SlidersHorizontal,
@@ -31,7 +27,6 @@
   } from '@lucide/svelte'
 
   import PageMeta from '#lib/chrome/page-meta.svelte'
-  import { longDate } from '#lib/content/dates.ts'
   import { platformLabel } from '#lib/i18n/labels.ts'
   import { htmlLang } from '#lib/i18n/locale.ts'
   import Document from '#lib/markdown/document.svelte'
@@ -167,8 +162,6 @@
     ],
   ] as const)
 
-  const featuredPost = $derived(data.posts[0])
-  const olderPosts = $derived(data.posts.slice(1))
   const schemas = $derived([
     websiteSchema(locale),
     softwareApplicationSchema(locale),
@@ -321,86 +314,6 @@
         class="compact"
         lang={htmlLang[data.latest.lang]}
       />
-    </div>
-  {/if}
-  {#if featuredPost}
-    <div class="posts">
-      <div class="head">
-        <h2 class="label">
-          <Newspaper size={14} strokeWidth={1.75} aria-hidden="true" />
-          {m.home_from_blog(undefined, { locale })}
-        </h2>
-        <a href={localizeHref('/blog', { locale })}>
-          {m.home_all_posts(undefined, { locale })}
-          <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
-        </a>
-      </div>
-
-      <a
-        class="post-card"
-        href={localizeHref(`/blog/${featuredPost.slug}`, { locale })}
-      >
-        <div class="post-meta">
-          <time datetime={featuredPost.date}>
-            <Calendar size={13} strokeWidth={1.75} aria-hidden="true" />
-            {longDate(featuredPost.date, locale)}
-          </time>
-          <span class="read-time">
-            <Clock size={13} strokeWidth={1.75} aria-hidden="true" />
-            {m.blog_read_time(
-              { minutes: String(featuredPost.readingMinutes) },
-              { locale },
-            )}
-          </span>
-        </div>
-
-        <h3 class="post-title" lang={featuredPost.lang ?? undefined}>
-          {featuredPost.title}
-        </h3>
-        <p class="post-description" lang={featuredPost.lang ?? undefined}>
-          {featuredPost.description}
-        </p>
-
-        {#if featuredPost.headings.length > 0 && olderPosts.length === 0}
-          <ul class="post-topics" lang={featuredPost.lang ?? undefined}>
-            {#each featuredPost.headings as heading (heading)}
-              <li>{heading}</li>
-            {/each}
-          </ul>
-        {/if}
-
-        <span class="post-cta">
-          {m.blog_read_more(undefined, { locale })}
-          <ArrowRight size={14} strokeWidth={1.75} aria-hidden="true" />
-        </span>
-      </a>
-
-      {#if olderPosts.length > 0}
-        <ul class="older-posts">
-          {#each olderPosts as post (post.slug)}
-            <li>
-              <a href={localizeHref(`/blog/${post.slug}`, { locale })}>
-                <time datetime={post.date}>
-                  {longDate(post.date, locale)}
-                </time>
-                <span class="title" lang={post.lang ?? undefined}>
-                  {post.title}
-                </span>
-              </a>
-            </li>
-          {/each}
-        </ul>
-      {/if}
-
-      <div class="posts-foot">
-        <a
-          class="feed-link"
-          href={localizeHref('/blog/feed.xml', { locale })}
-        >
-          <Rss size={13} strokeWidth={1.75} aria-hidden="true" />
-          {m.footer_feed(undefined, { locale })}
-        </a>
-      </div>
     </div>
   {/if}
 </section>
@@ -625,134 +538,6 @@
     font-size: var(--text-sm);
     text-decoration: none;
     white-space: nowrap;
-  }
-
-  .posts {
-    display: grid;
-    gap: 0.9rem;
-  }
-
-  .post-card {
-    display: grid;
-    gap: 0.65rem;
-    padding: 1.2rem;
-    border: 1px solid var(--hairline);
-    border-radius: var(--radius);
-    background: var(--raised);
-    text-decoration: none;
-    transition:
-      background-color var(--quick),
-      border-color var(--quick);
-  }
-
-  .post-card:hover {
-    border-color: var(--track);
-    background: var(--hover);
-  }
-
-  .post-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 0.9rem;
-    font-size: var(--text-xs);
-    color: var(--ink-soft);
-  }
-
-  time,
-  .read-time {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-  }
-
-  .post-title {
-    font-size: var(--text-lg);
-    font-weight: 650;
-    color: var(--ink-strong);
-  }
-
-  .post-description {
-    margin: 0;
-    font-size: var(--text-sm);
-    color: var(--ink-soft);
-  }
-
-  .post-topics {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin: 0.15rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .post-topics li {
-    padding: 0.18rem 0.55rem;
-    border: 1px solid var(--hairline);
-    border-radius: 999px;
-    background: var(--inset);
-    font-size: var(--text-xs);
-    color: var(--ink-soft);
-  }
-
-  .post-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    margin-top: 0.2rem;
-    font-size: var(--text-sm);
-    font-weight: 600;
-    color: var(--ink-strong);
-  }
-
-  .older-posts {
-    display: grid;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-top: 1px solid var(--hairline);
-  }
-
-  .older-posts li {
-    border-bottom: 1px solid var(--hairline);
-  }
-
-  .older-posts a {
-    display: grid;
-    gap: 0.2rem;
-    padding: 0.65rem 0.5rem;
-    margin-inline: -0.5rem;
-    border-radius: 6px;
-    text-decoration: none;
-    transition: background-color var(--quick);
-  }
-
-  .older-posts a:hover {
-    background: var(--hover);
-  }
-
-  .older-posts .title {
-    font-weight: 600;
-    color: var(--ink-strong);
-  }
-
-  .posts-foot {
-    display: flex;
-    justify-content: flex-end;
-  }
-
-  .feed-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-size: var(--text-xs);
-    color: var(--ink-soft);
-    text-decoration: none;
-  }
-
-  .feed-link:hover {
-    color: var(--ink-strong);
   }
 
   @media (max-width: 56rem) {

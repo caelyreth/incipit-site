@@ -71,12 +71,6 @@ ${faq}
 ## Changelog
 
 ${rawChangelog('en')}
-
----
-
-## Blog
-
-${sectionRaw('blog')}
 `
 
   return new Response(body, {

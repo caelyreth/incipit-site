@@ -1,5 +1,4 @@
 import { slugs } from '#lib/content/library.server.ts'
-import { posts } from '#lib/content/posts.server.ts'
 import { baseLocale, htmlLang, locales } from '#lib/i18n/locale.ts'
 import { localizeHref } from '#lib/paraglide/runtime.js'
 import { platforms } from '#lib/release/platforms.ts'
@@ -16,10 +15,8 @@ interface SitemapItem {
   readonly lastmod?: string
 }
 
-async function items(): Promise<SitemapItem[]> {
-  const allPosts = await posts(baseLocale)
+function items(): SitemapItem[] {
   const releaseDay = release.date?.slice(0, 10)
-  const latestPost = allPosts[0]?.date
   return [
     { path: '/', lastmod: releaseDay },
     { path: '/download', lastmod: releaseDay },
@@ -28,11 +25,6 @@ async function items(): Promise<SitemapItem[]> {
     ...platforms.map((platform) => ({ path: `/welcome/${platform}` })),
     { path: '/docs' },
     ...slugs('docs').map((slug) => ({ path: `/docs/${slug}` })),
-    { path: '/blog', lastmod: latestPost },
-    ...allPosts.map((post) => ({
-      path: `/blog/${post.slug}`,
-      lastmod: post.date,
-    })),
     { path: '/faq' },
     { path: '/donate' },
   ]
@@ -59,7 +51,7 @@ ${alternates}
 }
 
 export const GET: RequestHandler = async () => {
-  const list = await items()
+  const list = items()
   const body = `<?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${list.map(entry).join('\n')}
