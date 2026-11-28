@@ -76,21 +76,24 @@
     </a>
 
     <nav
+      id="mobile-nav"
       class={['pages', open && 'open']}
       aria-label={m.chrome_menu(undefined, { locale })}
     >
-      <ul>
-        {#each navigation as section (section.id)}
-          <li>
-            <a
-              href={localizeHref(section.path, { locale })}
-              aria-current={current === section.id ? 'page' : undefined}
-            >
-              {sectionLabel(section.id, locale)}
-            </a>
-          </li>
-        {/each}
-      </ul>
+      <div class="pages-inner">
+        <ul>
+          {#each navigation as section (section.id)}
+            <li>
+              <a
+                href={localizeHref(section.path, { locale })}
+                aria-current={current === section.id ? 'page' : undefined}
+              >
+                {sectionLabel(section.id, locale)}
+              </a>
+            </li>
+          {/each}
+        </ul>
+      </div>
     </nav>
 
     <div class="tools">
@@ -132,6 +135,7 @@
         type="button"
         class="toggle"
         aria-expanded={open}
+        aria-controls="mobile-nav"
         aria-label={open
           ? m.chrome_close(undefined, { locale })
           : m.chrome_menu(undefined, { locale })}
@@ -192,6 +196,10 @@
 
   .pages {
     flex: 1;
+  }
+
+  .pages-inner {
+    display: contents;
   }
 
   .pages ul {
@@ -287,18 +295,56 @@
       top: 100%;
       right: 0;
       left: 0;
-      display: none;
-      padding: 0.5rem var(--pad) 1rem;
-      border-bottom: 1px solid var(--hairline);
+      display: grid;
+      grid-template-rows: 0fr;
+      border-bottom: 1px solid transparent;
       background: var(--sheet);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        grid-template-rows 260ms var(--ease),
+        opacity 200ms ease,
+        border-color 260ms var(--ease),
+        visibility 0ms linear 260ms;
     }
 
     .pages.open {
+      grid-template-rows: 1fr;
+      border-bottom-color: var(--hairline);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      box-shadow: 0 12px 24px -14px rgb(0 0 0 / 0.16);
+      transition:
+        grid-template-rows 260ms var(--ease),
+        opacity 200ms ease,
+        border-color 260ms var(--ease),
+        visibility 0ms linear 0ms;
+    }
+
+    .pages-inner {
       display: block;
+      min-height: 0;
+      overflow: hidden;
     }
 
     .pages ul {
       flex-direction: column;
+      padding: 0.5rem var(--pad) 1rem;
+      transform: translateY(-6px);
+      transition: transform 260ms var(--ease);
+    }
+
+    .pages.open ul {
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pages,
+      .pages ul {
+        transition: none;
+      }
     }
 
     .pages a {
